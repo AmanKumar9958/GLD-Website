@@ -39,7 +39,8 @@ export default {
       fontFamily: {
         sans: ['Inter', ...fontFamily.sans],
         heading: ['Outfit', ...fontFamily.sans],
-        body: ['Inter', ...fontFamily.sans]
+        body: ['Inter', ...fontFamily.sans],
+        mono: ['"JetBrains Mono"', ...fontFamily.mono]
       },
       boxShadow: {
         'subtle': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05)',
