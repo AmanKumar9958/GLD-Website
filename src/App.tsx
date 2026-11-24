@@ -12,6 +12,9 @@ import { TestList } from './pages/tests/TestList'
 import { TestInstructions } from './pages/tests/TestInstructions'
 import { ExamRoom } from './pages/tests/ExamRoom'
 import { TestResult } from './pages/tests/TestResult'
+import { TypingTestList } from './pages/typing/TypingTestList'
+import { TypingArena } from './pages/typing/TypingArena'
+import { TypingResult } from './pages/typing/TypingResult'
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation()
@@ -23,7 +26,10 @@ const ScrollToTop: React.FC = () => {
 
 const AppContent: React.FC = () => {
   const location = useLocation()
-  const isExam = location.pathname.startsWith('/tests/exam/')
+  const isExam =
+    location.pathname.startsWith('/tests/exam/') ||
+    location.pathname.startsWith('/typing-tests/arena/') ||
+    location.pathname.startsWith('/typing-tests/practice')
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900">
@@ -39,6 +45,10 @@ const AppContent: React.FC = () => {
           <Route path="/tests/:id" element={<TestInstructions />} />
           <Route path="/tests/exam/:id" element={<ExamRoom />} />
           <Route path="/tests/result/:attemptId" element={<TestResult />} />
+          <Route path="/typing-tests" element={<TypingTestList />} />
+          <Route path="/typing-tests/practice" element={<TypingArena />} />
+          <Route path="/typing-tests/arena/:id" element={<TypingArena />} />
+          <Route path="/typing-tests/result/:attemptId" element={<TypingResult />} />
         </Routes>
       </main>
       {!isExam && <Footer />}
