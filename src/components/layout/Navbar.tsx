@@ -13,7 +13,8 @@ import {
   Phone,
   Home as HomeIcon,
   HelpCircle,
-  FileText
+  FileText,
+  Keyboard
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
@@ -48,6 +49,7 @@ const Navbar: React.FC = () => {
     { path: '/', label: 'Home' },
     { path: '/courses', label: 'Courses' },
     { path: '/tests', label: 'Mock Tests', badge: 'CBT' },
+    { path: '/typing-tests', label: 'Typing Lab', badge: 'NEW' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' },
   ]
@@ -105,7 +107,8 @@ const Navbar: React.FC = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 p-1 rounded-full border border-slate-200/60">
             {navItems.map(({ path, label, badge }) => {
-              const isActive = location.pathname === path
+              const isActive =
+                path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)
               return (
                 <Link
                   key={path}
@@ -164,7 +167,16 @@ const Navbar: React.FC = () => {
                       className="flex items-center gap-2 px-4 py-2.5 text-slate-700 hover:bg-slate-50 font-medium"
                     >
                       <FileText className="w-3.5 h-3.5 text-accent-gold" />
-                      <span>My Tests & History</span>
+                      <span>My Tests &amp; History</span>
+                    </Link>
+
+                    <Link
+                      to="/typing-tests"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2.5 text-slate-700 hover:bg-slate-50 font-medium"
+                    >
+                      <Keyboard className="w-3.5 h-3.5 text-amber-500" />
+                      <span>Typing Skill Lab</span>
                     </Link>
 
                     <button
