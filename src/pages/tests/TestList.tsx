@@ -14,7 +14,8 @@ import {
   ChevronRight,
   TrendingUp,
   FileCheck2,
-  ShieldCheck
+  ShieldCheck,
+  Keyboard
 } from 'lucide-react'
 import { fetchPublishedTests, fetchStudentAttempts, grantAttemptAccess } from '../../services/testService'
 import { MockTest, TestAttempt } from '../../types/test'
@@ -149,7 +150,7 @@ export const TestList: React.FC = () => {
     <div className="min-h-screen bg-paper-light text-slate-900 pt-20 sm:pt-24 pb-20 md:pb-12">
       {/* ── HEADER / BANNER ── */}
       <section className="relative py-12 sm:py-16 bg-white border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-3xl">
             <div className="badge-gold mb-3.5">
               <Sparkles className="w-3.5 h-3.5 text-accent-gold" />
@@ -162,6 +163,27 @@ export const TestList: React.FC = () => {
               Timed computer-based examinations adhering strictly to current government recruiting patterns. Features negative marking, real-time question palette, and bilingual solution explanations.
             </p>
           </div>
+
+          <Link
+            to="/typing-tests"
+            className="shrink-0 bg-[#F5F3EE] hover:bg-white text-[#141517] px-5 py-4 border border-[#141517]/20 border-b-[3px] border-b-[#141517] flex items-center gap-4 transition-all group max-w-sm rounded-lg"
+          >
+            <div className="p-2.5 bg-[#141517] text-[#F5F3EE] rounded">
+              <Keyboard className="w-5 h-5" />
+            </div>
+            <div className="flex-1">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#D94E1F]">
+                Skill Exam Arena
+              </span>
+              <h2 className="font-heading font-bold text-base text-[#141517]">
+                Typing Speed &amp; Skill Lab
+              </h2>
+              <p className="font-mono text-[11px] text-[#5E5C56] mt-0.5">
+                SSC CHSL &bull; CGL DEST &bull; Court Drills
+              </p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#D94E1F] group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </section>
 
