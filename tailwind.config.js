@@ -9,31 +9,48 @@ export default {
     extend: {
       colors: {
         paper: {
-          light: '#FAF9F6',
-          DEFAULT: '#F8FAFC',
-          warm: '#F5F2EB',
-          dark: '#0A1128',
-          card: '#FFFFFF'
+          light: '#F7F4EE',
+          DEFAULT: '#F7F4EE',
+          warm: '#EFEBE2',
+          recessed: '#EFEBE2',
+          dark: '#141416',
+          card: '#FCFBF8'
+        },
+        ink: {
+          primary: '#18181B',
+          secondary: '#52504A',
+          muted: '#736E66',
+          hairline: 'rgba(24, 24, 27, 0.10)',
+        },
+        arena: {
+          bg: '#141416',
+          surface: '#1C1C1F',
+          raised: '#26262A',
+          text: '#EFECE6',
+          secondary: '#A6A29A',
+          muted: '#858179',
         },
         primary: {
-          50: '#F0F4FA',
-          100: '#D9E3F3',
-          DEFAULT: '#0A1128',
-          light: '#14234C',
-          dark: '#050A1A',
-          charcoal: '#0F172A',
+          50: '#FDF8F2',
+          100: '#F8E8D4',
+          DEFAULT: '#18181B',
+          light: '#27272A',
+          dark: '#141416',
+          charcoal: '#18181B',
         },
         accent: {
-          amber: '#F59E0B',
-          gold: '#D97706',
-          emerald: '#059669',
-          mint: '#10B981',
-          blue: '#2563EB',
-          crimson: '#DC2626'
+          amber: '#B45309',
+          gold: '#B45309',
+          ochre: '#B45309',
+          vermilion: '#C2410C',
+          emerald: '#15803D',
+          mint: '#4CC38A',
+          blue: '#1D4ED8',
+          crimson: '#B91C1C'
         },
         border: {
-          subtle: '#E2E8F0',
-          medium: '#CBD5E1'
+          subtle: 'rgba(24, 24, 27, 0.10)',
+          medium: 'rgba(24, 24, 27, 0.18)'
         }
       },
       fontFamily: {
@@ -42,11 +59,19 @@ export default {
         body: ['Inter', ...fontFamily.sans],
         mono: ['"JetBrains Mono"', ...fontFamily.mono]
       },
+      opacity: {
+        12: '0.12',
+        14: '0.14',
+        18: '0.18',
+        35: '0.35',
+        45: '0.45',
+        55: '0.55',
+        65: '0.65',
+      },
       boxShadow: {
-        'subtle': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05)',
-        'premium': '0 10px 30px -10px rgba(10, 17, 40, 0.08), 0 4px 6px -2px rgba(10, 17, 40, 0.04)',
-        'elevated': '0 20px 40px -15px rgba(10, 17, 40, 0.12)',
-        'gold-glow': '0 0 25px -5px rgba(245, 158, 11, 0.3)'
+        'subtle': '0 1px 2px 0 rgba(24, 24, 27, 0.05)',
+        'premium': '0 4px 12px -2px rgba(24, 24, 27, 0.06), 0 1px 3px 0 rgba(24, 24, 27, 0.04)',
+        'elevated': '0 12px 28px -8px rgba(24, 24, 27, 0.10)',
       }
     },
   },
