@@ -32,7 +32,7 @@ const AppContent: React.FC = () => {
     location.pathname.startsWith('/typing-tests/practice')
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-gray-900">
+    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#18181B]">
       <ScrollToTop />
       {!isExam && <Navbar />}
       <main className="flex-1">
