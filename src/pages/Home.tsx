@@ -1,130 +1,117 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import {
   ArrowRight,
   BookOpen,
   Computer,
   Briefcase,
-  GraduationCap,
   Users,
-  Award,
-  Clock,
   CheckCircle2,
-  ChevronRight,
-  Play,
   Smartphone,
-  Star,
-  Zap,
-  Bell,
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  HelpCircle,
-  FileText
+  Award,
+  ClipboardCheck,
+  Keyboard
 } from 'lucide-react'
 import { fetchPublishedTests } from '../services/testService'
 import { MockTest } from '../types/test'
+import { HeroWorkbenchPreview } from '../components/home/HeroWorkbenchPreview'
 
 const courseCategories = [
   {
     id: 'academics',
     index: '01',
     icon: BookOpen,
-    title: 'Academic Foundation',
+    title: 'School & Foundation',
     badge: 'Classes 8th to 12th',
-    desc: 'Uncompromising conceptual grounding in School Boards, Science (PCB), and Arts with structured daily problem-solving.',
-    highlights: ['Class 8th–10th All Subjects', 'Class 11th & 12th PCB (Medical/Board)', 'Class 11th & 12th Arts Stream'],
-    accent: '#2563EB',
-    bgBadge: 'bg-blue-50 text-blue-800 border-blue-200'
+    desc: 'Structured classroom grounding in CBSE & State board subjects, Science (PCB), and Arts with regular chapter tests.',
+    highlights: [
+      'Classes 8th–10th All Subjects',
+      'Classes 11th & 12th Science (PCB)',
+      'Classes 11th & 12th Arts Stream'
+    ],
   },
   {
     id: 'competitive',
     index: '02',
     icon: Briefcase,
     title: 'Competitive Exams & CBT',
-    badge: 'Job & Court Aspirants',
-    desc: 'Targeted preparation for High Court, Supreme Court, SSC, Banking, and State PSCs with authentic CBT mock series.',
-    highlights: ['Supreme Court & High Court Exams', 'SSC CGL, CHSL, MTS & GD', 'Banking, Railways & State PSCs'],
-    accent: '#D97706',
-    bgBadge: 'bg-amber-50 text-amber-900 border-amber-200'
+    badge: 'Government & Court Exams',
+    desc: 'Focused coaching for Supreme Court, High Court, SSC, Banking, and Railways paired with full-length CBT mock tests.',
+    highlights: [
+      'Supreme Court & High Court JCA / Clerk',
+      'SSC CGL, CHSL, MTS & GD',
+      'Banking, Railways & State PSCs'
+    ],
   },
   {
     id: 'technical',
     index: '03',
     icon: Computer,
-    title: 'Practical & Tech Skills',
+    title: 'Practical & Computer Skills',
     badge: 'Career Readiness',
-    desc: 'Empowering students with hands-on digital literacy, DCA/ADCA certifications, and spoken English confidence.',
-    highlights: ['Computer Applications (DCA / ADCA)', 'Spoken English & Communication', 'Professional Personality Building'],
-    accent: '#059669',
-    bgBadge: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+    desc: 'Hands-on computer lab sessions covering office software, DCA/ADCA diplomas, touch typing, and spoken English.',
+    highlights: [
+      'Computer Applications (DCA / ADCA)',
+      'English & Hindi Typing Speed Drills',
+      'Spoken English & Communication'
+    ],
   },
 ]
 
-const stats = [
-  { value: '500+', label: 'Students Mentored', desc: 'Across School & Competitive streams' },
-  { value: '10+', label: 'Years of Legacy', desc: 'Consistent guidance in academic excellence' },
-  { value: '100%', label: 'Real CBT Accuracy', desc: 'Identical UI to official government test portals' },
-  { value: '4.9/5', label: 'Student Rating', desc: 'Trusted by parents and exam aspirants' },
-]
-
-const bentoFeatures = [
+const studyFeatures = [
   {
-    tag: '01 / METHODOLOGY',
-    title: 'Concept-First Pedagogy',
-    desc: 'We strictly reject rote memorization. Every concept is broken down from foundational first principles to advanced application.',
+    tag: '01',
+    title: 'Concept-first classroom teaching',
+    desc: 'Every chapter begins with core principles and solved examples before moving to shortcut methods and timed drills.',
     icon: Award,
-    span: 'lg:col-span-6'
   },
   {
-    tag: '02 / TECHNOLOGY',
-    title: 'Authentic CBT Examination Engine',
-    desc: 'Train under realistic exam pressure. Real-time countdown timer, negative marking calculation, sectional switching, and comprehensive solution keys.',
-    icon: Zap,
-    span: 'lg:col-span-6'
+    tag: '02',
+    title: 'Authentic CBT examination engine',
+    desc: 'Timed countdowns, section switching, negative marking, and question-by-question keys matching real recruitment portals.',
+    icon: ClipboardCheck,
   },
   {
-    tag: '03 / MENTORSHIP',
-    title: 'Small Batches & Individual Care',
-    desc: 'Limited batch capacity ensures our educators know every student by name, monitoring individual weak areas and pace.',
+    tag: '03',
+    title: 'Exam-grade typing skill lab',
+    desc: 'Calculates Net WPM, KDPH, and SSC full/half mistakes using word-alignment diffing without cascading errors.',
+    icon: Keyboard,
+  },
+  {
+    tag: '04',
+    title: 'Small batches and doubt support',
+    desc: 'Dedicated faculty track weekly progress in classroom batches so weak topics are addressed early.',
     icon: Users,
-    span: 'lg:col-span-4'
   },
   {
-    tag: '04 / RESOURCES',
-    title: 'Curated Study Modules',
-    desc: 'Concise, high-yield study material, formula sheets, previous year solved papers, and regular weekend revision modules.',
+    tag: '05',
+    title: 'Curated notes and study modules',
+    desc: 'Concise formula sheets, solved previous-year question sets, and weekend revision tests across streams.',
     icon: BookOpen,
-    span: 'lg:col-span-4'
   },
   {
-    tag: '05 / ACCESSIBILITY',
-    title: 'Offline Campus + Android App',
-    desc: 'Attend interactive in-person lectures at our campus or practice mock tests anywhere on our native Android mobile application.',
+    tag: '06',
+    title: 'Offline campus plus Android app',
+    desc: 'Learn in person at our Badarpur campus and continue CBT mock tests anytime on our Android application.',
     icon: Smartphone,
-    span: 'lg:col-span-4'
   }
 ]
 
-const testimonials = [
+const trainingFlow = [
   {
-    quote: 'The CBT mock test interface on GLD is exactly like the actual Supreme Court and SSC exams. It helped me eliminate my exam anxiety and improve my speed significantly.',
-    author: 'Priya Kumari',
-    target: 'Supreme Court JCA Aspirant',
-    rating: 5
+    step: '01 / Classroom',
+    title: 'Concept lectures & notes',
+    detail: 'Structured offline classes in Badarpur covering school board syllabi, mathematics, reasoning, and general studies.',
   },
   {
-    quote: 'GLD teachers make complex Physics and Biology concepts so easy to understand for Class 12th. The personal attention in small batches is something you never get in giant coaching factories.',
-    author: 'Rahul Sharma',
-    target: 'Class 12th (PCB Board Topper)',
-    rating: 5
+    step: '02 / Simulation',
+    title: 'Timed CBT & typing practice',
+    detail: 'Switch directly from printed exercises to our web and Android mock exams with negative marking and speed diffs.',
   },
   {
-    quote: 'Joined the Computer Applications and English Speaking course. The practical computer sessions gave me the confidence I needed for my office job interviews.',
-    author: 'Ankit Kumar',
-    target: 'DCA & Spoken English Graduate',
-    rating: 5
+    step: '03 / Review',
+    title: 'Sectional analysis & solutions',
+    detail: 'Compare multiple test attempts, inspect omitted or mistyped words, and fix recurring errors with faculty.',
   }
 ]
 
@@ -147,221 +134,190 @@ const Home: React.FC = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-paper-light text-slate-900 pt-20 sm:pt-24 pb-16 md:pb-0">
-      {/* ── 1. HERO SECTION (Editorial Power & Institutional Prestige) ── */}
-      <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-slate-200/80">
-        {/* Subtle Architectural Grid Texture */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-60 pointer-events-none" />
+    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-16 md:pb-0">
+      {/* ── 1. HERO SECTION (Asymmetric Split + Interactive Workbench) ── */}
+      <section className="border-b border-[#18181B]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-5 space-y-6">
+              <p className="font-mono text-xs text-[#736E66]">
+                Badarpur, New Delhi &bull; Campus &amp; Exam Portal
+              </p>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            {/* Top Badge */}
-            {/* <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-slate-100 text-xs font-semibold tracking-wider uppercase mb-6 shadow-sm"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-amber animate-pulse" />
-              <span>GLD Shikshalaya &bull; Premier Academy & CBT Testing Center</span>
-            </motion.div> */}
+              <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] tracking-[-0.025em] leading-[1.08]">
+                Where school foundation meets competitive readiness
+              </h1>
 
-            {/* Editorial Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="font-heading font-black text-4xl sm:text-6xl lg:text-7xl text-slate-950 tracking-tight leading-[1.08] mb-6"
-            >
-              Where Academic Foundation Meets{' '}
-              <span className="underline decoration-accent-amber decoration-wavy decoration-from-font underline-offset-6">
-                Competitive Mastery
-              </span>
-            </motion.h1>
+              <p className="text-base text-[#52504A] leading-relaxed max-w-lg">
+                Classroom coaching for Classes 8th to 12th, timed CBT mock tests for SSC and Court exams, and precision typing practice in one quiet workspace.
+              </p>
 
-            {/* Subheading */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
-            >
-              Proven academic coaching for 8th–12th boards, high-stakes government exam CBT mock tests, and practical tech certifications built to elevate student careers.
-            </motion.p>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <Link
+                  to="/tests"
+                  className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                >
+                  <span>Explore mock tests</span>
+                  <ArrowRight className="w-4 h-4 text-[#D97706]" strokeWidth={1.5} />
+                </Link>
 
-            {/* Action Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
-            >
-              <Link
-                to="/tests"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-primary-dark text-white font-bold text-sm tracking-wide shadow-premium hover:bg-primary transition-all duration-200 hover:-translate-y-0.5"
-              >
-                <Sparkles className="w-4 h-4 text-accent-gold" />
-                <span>Explore Mock Test Series</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                  CBT LIVE
-                </span>
-              </Link>
+                <Link
+                  to="/courses"
+                  className="h-11 px-6 rounded-lg bg-[#FCFBF8] hover:bg-[#EFEBE2] text-[#18181B] text-sm font-medium border border-[#18181B]/15 inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                >
+                  <span>Browse courses</span>
+                </Link>
+              </div>
+            </div>
 
-              <Link
-                to="/courses"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-slate-800 font-bold text-sm tracking-wide border border-slate-300/80 shadow-subtle hover:bg-slate-50 hover:border-slate-400 transition-all duration-200"
-              >
-                <span>Browse All Courses</span>
-                <ArrowRight className="w-4 h-4 text-slate-500" />
-              </Link>
-            </motion.div>
+            {/* Right Interactive Product Preview */}
+            <div className="lg:col-span-7">
+              <HeroWorkbenchPreview />
+            </div>
           </div>
 
-          {/* Proof Bar (BZI Swiss Minimal Grid) */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-14 sm:mt-20 pt-8 border-t border-slate-200/90 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8"
-          >
-            {stats.map((stat, idx) => (
-              <div key={idx} className="flex flex-col text-center sm:text-left">
-                <span className="font-heading font-black text-2xl sm:text-4xl text-slate-900 tracking-tight">
-                  {stat.value}
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-slate-800 mt-1">
-                  {stat.label}
-                </span>
-                <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
-                  {stat.desc}
-                </span>
-              </div>
-            ))}
-          </motion.div>
+          {/* Grounded Platform Specs Strip */}
+          <div className="mt-12 sm:mt-16 pt-6 border-t border-[#18181B]/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <span className="block font-mono text-xs text-[#736E66]">School classes</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+                8th to 12th (PCB &amp; Arts)
+              </span>
+            </div>
+            <div>
+              <span className="block font-mono text-xs text-[#736E66]">Exam simulation</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+                Sectional CBT mock series
+              </span>
+            </div>
+            <div>
+              <span className="block font-mono text-xs text-[#736E66]">Skill testing</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+                Net WPM, KDPH &amp; mistake diff
+              </span>
+            </div>
+            <div>
+              <span className="block font-mono text-xs text-[#736E66]">Offline center</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+                Hari Nagar Extn, Badarpur
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── 2. REFORGE-STYLE CBT MOCK TEST SPOTLIGHT ── */}
-      <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      {/* ── 2. FEATURED CBT MOCK TESTS ── */}
+      <section className="py-16 sm:py-20 bg-[#EFEBE2]/55 border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#18181B]/10">
             <div>
-              <div className="badge-gold mb-3">
-                <Zap className="w-3.5 h-3.5 text-amber-600" />
-                <span>ONLINE EXAMINATION PORTAL</span>
-              </div>
-              <h2 className="font-heading font-black text-3xl sm:text-4xl text-slate-950 tracking-tight">
-                All-India CBT Mock Test Series
+              <span className="font-mono text-xs text-[#B45309]">Online examination portal</span>
+              <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] mt-1">
+                All-India CBT mock test series
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-xl">
-                Experience the identical interface used in official government recruitment exams with timed question palettes, sectional cutoffs, and in-depth performance analytics.
+              <p className="text-[#52504A] text-sm sm:text-base mt-2 max-w-xl">
+                Timed examinations with question palettes, negative marking rules, and complete answer-key breakdowns.
               </p>
             </div>
 
             <Link
               to="/tests"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:text-accent-gold transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#18181B] hover:text-[#B45309] transition-colors shrink-0"
             >
-              <span>View All Available Mock Tests</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>View all mock tests</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </Link>
           </div>
 
-          {/* Test Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {loadingTests ? (
-              // Loading Skeleton
               [1, 2, 3].map((i) => (
                 <div key={i} className="academic-card p-6 animate-pulse space-y-4">
-                  <div className="h-5 bg-slate-200 rounded w-1/3" />
-                  <div className="h-6 bg-slate-200 rounded w-3/4" />
-                  <div className="h-4 bg-slate-100 rounded w-full" />
-                  <div className="h-10 bg-slate-200 rounded-xl" />
+                  <div className="h-4 bg-[#EFEBE2] rounded w-1/3" />
+                  <div className="h-6 bg-[#EFEBE2] rounded w-3/4" />
+                  <div className="h-12 bg-[#EFEBE2] rounded" />
+                  <div className="h-10 bg-[#EFEBE2] rounded-lg" />
                 </div>
               ))
             ) : featuredTests.length > 0 ? (
               featuredTests.map((test) => (
                 <div
                   key={test.id}
-                  className="academic-card p-6 sm:p-7 flex flex-col justify-between group hover:border-slate-300"
+                  className="academic-card p-6 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Header: Category & Difficulty */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 uppercase tracking-wider">
+                      <span className="font-mono text-xs text-[#52504A] px-2 py-0.5 rounded-[5px] bg-[#EFEBE2]">
                         {test.category || 'General'}
                       </span>
-                      <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                        {test.is_free ? 'Free Mock' : `₹${test.price}`}
+                      <span className="font-mono text-xs font-medium text-[#15803D]">
+                        {test.is_free ? 'Free' : `₹${test.price}`}
                       </span>
                     </div>
 
-                    {/* Test Title */}
-                    <h3 className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 group-hover:text-primary transition-colors leading-snug mb-2">
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B] leading-snug mb-2">
                       {test.title}
                     </h3>
 
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed mb-6">
-                      {test.description || 'Full-length computer based examination simulating the actual exam syllabus and time limit.'}
+                    <p className="text-sm text-[#52504A] line-clamp-2 leading-relaxed mb-5">
+                      {test.description || 'Full-length computer-based mock exam adhering to current recruiting patterns.'}
                     </p>
 
-                    {/* Meta Row */}
-                    <div className="grid grid-cols-3 gap-2 py-3 px-3.5 bg-slate-50 rounded-xl border border-slate-100 mb-6 text-center">
+                    <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#18181B]/10 mb-5 font-mono tabular-nums">
                       <div>
-                        <span className="block text-[10px] text-slate-400 font-medium uppercase">Time</span>
-                        <span className="text-xs font-bold text-slate-800">{test.duration_minutes} Mins</span>
+                        <span className="block text-xs text-[#736E66]">Time</span>
+                        <span className="text-sm font-medium text-[#18181B]">{test.duration_minutes}m</span>
                       </div>
                       <div>
-                        <span className="block text-[10px] text-slate-400 font-medium uppercase">Marks</span>
-                        <span className="text-xs font-bold text-slate-800">{test.total_marks}</span>
+                        <span className="block text-xs text-[#736E66]">Marks</span>
+                        <span className="text-sm font-medium text-[#18181B]">{test.total_marks}</span>
                       </div>
                       <div>
-                        <span className="block text-[10px] text-slate-400 font-medium uppercase">Negative</span>
-                        <span className="text-xs font-bold text-slate-800">{test.negative_marks > 0 ? `-${test.negative_marks}` : 'None'}</span>
+                        <span className="block text-xs text-[#736E66]">Negative</span>
+                        <span className="text-sm font-medium text-[#18181B]">
+                          {test.negative_marks > 0 ? `-${test.negative_marks}` : 'None'}
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Action Button */}
                   <Link
                     to={`/tests/${test.id}`}
-                    className="w-full py-3 rounded-xl bg-slate-900 text-white hover:bg-primary font-bold text-xs tracking-wider uppercase text-center transition-all duration-200 shadow-sm flex items-center justify-center gap-2 group-hover:shadow-md"
+                    className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] text-xs font-medium inline-flex items-center justify-between transition-colors duration-150"
                   >
-                    <span>Attempt Mock Test</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-accent-gold" />
+                    <span>Attempt mock test</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                   </Link>
                 </div>
               ))
             ) : (
-              // Fallback Default Mock Cards if no DB tests yet
               [
-                { title: 'Supreme Court JCA Mock Test #01', cat: 'Court Exams', time: '120 Mins', marks: '100' },
-                { title: 'SSC CGL Tier-1 Full Length Mock', cat: 'SSC', time: '60 Mins', marks: '200' },
-                { title: 'Patna High Court Clerk Practice Test', cat: 'High Court', time: '90 Mins', marks: '100' },
+                { title: 'Supreme Court JCA mock test', cat: 'Court Exams', time: '120m', marks: '100' },
+                { title: 'SSC CGL Tier-1 full length mock', cat: 'SSC', time: '60m', marks: '200' },
+                { title: 'Patna High Court clerk practice', cat: 'High Court', time: '90m', marks: '100' },
               ].map((item, idx) => (
                 <div key={idx} className="academic-card p-6 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-xs text-[#52504A] px-2 py-0.5 rounded-[5px] bg-[#EFEBE2]">
                         {item.cat}
                       </span>
-                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                        Full Syllabus
-                      </span>
+                      <span className="font-mono text-xs text-[#736E66]">{item.time} &bull; {item.marks} marks</span>
                     </div>
-                    <h3 className="font-heading font-extrabold text-lg text-slate-900 mb-2">
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B] mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-500 mb-4">
-                      Comprehensive test series with detailed bilingual solutions, rank analysis, and accuracy tracking.
+                    <p className="text-sm text-[#52504A] mb-5 leading-relaxed">
+                      Structured exam series with bilingual solutions, sectional breakdowns, and attempt history.
                     </p>
                   </div>
                   <Link
                     to="/tests"
-                    className="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs text-center uppercase"
+                    className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] text-xs font-medium inline-flex items-center justify-between transition-colors duration-150"
                   >
-                    Start Free Mock
+                    <span>Open mock tests</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                   </Link>
                 </div>
               ))
@@ -370,71 +326,61 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 3. MAVEN-STYLE COURSE PATHWAYS (The 3 Educational Pillars) ── */}
-      <section className="py-16 sm:py-24 bg-paper-light border-b border-slate-200/80">
+      {/* ── 3. COURSE PATHWAYS (Booklet Index Layout) ── */}
+      <section className="py-16 sm:py-20 bg-[#F7F4EE] border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <div className="badge-navy mb-3">
-              <BookOpen className="w-3.5 h-3.5 text-accent-amber" />
-              <span>STRUCTURED ACADEMIC STREAMS</span>
-            </div>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl text-slate-950 tracking-tight">
-              Educational Programs Tailored for Ambition
+          <div className="max-w-2xl mb-12">
+            <span className="font-mono text-xs text-[#B45309]">Structured academic streams</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] mt-1">
+              Educational programs built for clarity
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-2">
-              From school foundation batches to competitive exam accelerators and digital computer skills, our programs provide rigorous curriculum coverage with verified offline mentoring.
+            <p className="text-[#52504A] text-sm sm:text-base mt-2">
+              Three distinct tracks spanning school board subjects, competitive recruitment examinations, and practical computer literacy.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {courseCategories.map((cat) => {
               const Icon = cat.icon
               return (
                 <div
                   key={cat.id}
-                  className="academic-card p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+                  className="academic-card p-6 sm:p-7 flex flex-col justify-between"
                 >
-                  {/* Subtle Number Watermark */}
-                  <div className="absolute top-4 right-6 font-heading font-black text-6xl text-slate-100 select-none pointer-events-none">
-                    {cat.index}
-                  </div>
-
                   <div>
-                    {/* Category Icon & Pill */}
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
-                        <Icon size={24} className="text-accent-gold" />
+                    <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#18181B]/10">
+                      <div className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 text-[#52504A]" strokeWidth={1.5} />
+                        <span className="font-mono text-xs text-[#736E66]">{cat.index}</span>
                       </div>
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold border ${cat.bgBadge}`}>
+                      <span className="text-xs font-medium text-[#B45309]">
                         {cat.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-heading font-extrabold text-2xl text-slate-900 mb-3">
+                    <h3 className="font-heading font-semibold text-xl text-[#18181B] mb-2">
                       {cat.title}
                     </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                    <p className="text-[#52504A] text-sm leading-relaxed mb-6">
                       {cat.desc}
                     </p>
 
-                    {/* Highlights List */}
                     <div className="space-y-2.5 mb-8">
                       {cat.highlights.map((item) => (
-                        <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                        <div key={item} className="flex items-start gap-2.5 text-sm text-[#18181B]">
+                          <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" strokeWidth={1.5} />
                           <span>{item}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Card Bottom CTA */}
                   <Link
                     to="/courses"
-                    className="inline-flex items-center justify-between w-full pt-4 border-t border-slate-100 text-xs sm:text-sm font-bold text-slate-900 hover:text-primary transition-colors group"
+                    className="inline-flex items-center justify-between w-full pt-4 border-t border-[#18181B]/10 text-sm font-medium text-[#18181B] hover:text-[#B45309] transition-colors group"
                   >
-                    <span>View Full Syllabus & Timings</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                    <span>View full syllabus and timings</span>
+                    <ArrowRight className="w-4 h-4 text-[#736E66] group-hover:text-[#B45309]" strokeWidth={1.5} />
                   </Link>
                 </div>
               )
@@ -443,233 +389,179 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 4. SECTION-STYLE BENTO GRID: THE GLD PEDAGOGY DIFFERENCE ── */}
-      <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      {/* ── 4. INSTITUTIONAL METHODOLOGY (Ledger List Layout, not generic Bento) ── */}
+      <section className="py-16 sm:py-20 bg-[#FCFBF8] border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-gold">
-              INSTITUTIONAL RIGOR
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl text-slate-950 tracking-tight mt-2">
-              Why Serious Students Choose GLD
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-3">
-              We combine deep subject mastery with high-technology exam tools, giving students an unshakeable competitive edge.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 space-y-3">
+              <span className="font-mono text-xs text-[#B45309]">Pedagogy &amp; tooling</span>
+              <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B]">
+                Built for steady, measurable progress
+              </h2>
+              <p className="text-sm text-[#52504A] leading-relaxed">
+                Combining offline classroom discipline with computer-based examination software used across government recruitments.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {bentoFeatures.map((feat, idx) => {
-              const Icon = feat.icon
-              return (
-                <div
-                  key={idx}
-                  className={`academic-card p-7 sm:p-8 flex flex-col justify-between ${feat.span} bg-slate-50/50 hover:bg-white`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[11px] font-bold font-mono text-slate-400 tracking-wider">
-                        {feat.tag}
-                      </span>
-                      <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 text-primary-dark shadow-2xs">
-                        <Icon className="w-5 h-5 text-accent-gold" />
-                      </div>
+            <div className="lg:col-span-8 divide-y divide-[#18181B]/10 border-y border-[#18181B]/10">
+              {studyFeatures.map((feat) => {
+                const Icon = feat.icon
+                return (
+                  <div
+                    key={feat.tag}
+                    className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
+                  >
+                    <div className="sm:col-span-5 flex items-center gap-3">
+                      <span className="font-mono text-xs text-[#736E66] w-6 shrink-0">{feat.tag}</span>
+                      <Icon className="w-4 h-4 text-[#52504A] shrink-0" strokeWidth={1.5} />
+                      <h3 className="font-heading font-medium text-base text-[#18181B]">
+                        {feat.title}
+                      </h3>
                     </div>
-                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 mb-2">
-                      {feat.title}
-                    </h3>
+                    <p className="sm:col-span-7 text-sm text-[#52504A] leading-relaxed sm:pl-0 pl-9">
+                      {feat.desc}
+                    </p>
                   </div>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mt-3">
-                    {feat.desc}
-                  </p>
-                </div>
-              )
-            })}
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 5. ANDROID APP SPOTLIGHT (Preserved & Enhanced Mockup) ── */}
-      <section className="py-16 sm:py-24 bg-slate-950 text-white relative overflow-hidden">
-        {/* Subtle Background Glow */}
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* ── 5. ANDROID APP SPOTLIGHT (Dark Ink Surface, Zero Glow Blobs) ── */}
+      <section className="py-16 sm:py-20 bg-[#141416] text-[#EFECE6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <span className="font-mono text-xs text-[#D97706]">
+                Official Android application
+              </span>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>OFFICIAL ANDROID APP &bull; GOOGLE PLAY</span>
-              </div>
-
-              <h2 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
-                Practice Real CBT Tests On The Move
+              <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#EFECE6] leading-tight">
+                Continue your CBT mock tests on mobile
               </h2>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Download the official GLD Shikshalaya app to take full-length mock tests, review sectional question solutions, watch lecture recordings, and track your All-India rank anytime.
+              <p className="text-[#A6A29A] text-sm sm:text-base leading-relaxed max-w-xl">
+                Take full-length mock tests, inspect sectional accuracy, and sync your test attempts between our web portal and your Android device.
               </p>
 
-              {/* 4 Feature Points */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 text-left">
-                <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-accent-gold" />
-                    <span>Real-Time Exam Engine</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="p-4 rounded-xl bg-[#1C1C1F] border border-white/10">
+                  <h4 className="text-sm font-medium text-[#EFECE6]">
+                    Synchronized exam timer
                   </h4>
-                  <p className="text-[11px] text-slate-400 mt-1">Official timer, negative marking & question palette</p>
+                  <p className="text-xs text-[#A6A29A] mt-1">
+                    Sectional switching, negative marking, and question palette status.
+                  </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Instant Score Breakdown</span>
+                <div className="p-4 rounded-xl bg-[#1C1C1F] border border-white/10">
+                  <h4 className="text-sm font-medium text-[#EFECE6]">
+                    Detailed scorecards
                   </h4>
-                  <p className="text-[11px] text-slate-400 mt-1">Detailed answer key with step-by-step reasoning</p>
+                  <p className="text-xs text-[#A6A29A] mt-1">
+                    Question explanations, diagram zooming, and reattempt comparisons.
+                  </p>
                 </div>
               </div>
 
-              {/* Google Play CTA */}
-              <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <div className="pt-2">
                 <a
                   href="https://play.google.com/store/apps/details?id=com.solostackdev.gldshikshalaya"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3.5 bg-white hover:bg-slate-100 text-slate-950 px-6 py-3 rounded-2xl font-bold transition-all shadow-lg active:scale-95"
+                  className="inline-flex items-center gap-3 bg-[#EFECE6] hover:bg-white text-[#18181B] px-5 py-3 rounded-lg font-medium transition-colors duration-150"
                 >
-                  <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M3.6 1.48L14.37 12 3.6 22.52c-.38-.34-.6-.83-.6-1.37V2.85c0-.54.22-1.03.6-1.37z" />
                     <path fill="#FBBC04" d="M17.7 8.78L14.37 12l3.33 3.22 3.75-2.15c.67-.38.67-1.76 0-2.14l-3.75-2.15z" />
                     <path fill="#34A853" d="M14.37 12L3.6 22.52c.45.41 1.13.46 1.69.14l12.41-7.14L14.37 12z" />
                     <path fill="#EA4335" d="M17.7 8.78L5.29 1.64C4.73 1.32 4.05 1.37 3.6 1.78L14.37 12l3.33-3.22z" />
                   </svg>
                   <div className="text-left">
-                    <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-bold">GET IT ON</span>
-                    <span className="text-base font-extrabold text-slate-900 leading-tight">Google Play</span>
+                    <span className="block text-[11px] text-[#52504A] leading-none">Get it on</span>
+                    <span className="text-sm font-semibold text-[#18181B]">Google Play</span>
                   </div>
                 </a>
-
-                <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-slate-300">
-                  <div className="flex text-amber-400">
-                    {'★★★★★'}
-                  </div>
-                  <span className="font-bold">4.9 / 5.0 Rating</span>
-                </div>
               </div>
             </div>
 
-            {/* Right Phone Mockup */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-[270px] sm:w-[290px] bg-slate-900 rounded-[44px] p-2.5 border-[5px] border-slate-700 shadow-2xl relative">
-                {/* Punch Hole */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-black rounded-full border border-slate-700 z-30" />
+            {/* Clean App Interface Sample Panel */}
+            <div className="lg:col-span-5">
+              <div className="bg-[#1C1C1F] border border-white/12 rounded-xl p-5 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10 font-mono text-xs">
+                  <span className="text-[#EFECE6]">Supreme Court JCA Mock</span>
+                  <span className="text-[#D97706] tabular-nums">45:12</span>
+                </div>
 
-                <div className="rounded-[34px] overflow-hidden bg-slate-950 text-white select-none text-left p-3.5 space-y-3">
-                  <div className="pt-2 flex justify-between items-center text-[10px] text-slate-400">
-                    <span>10:30 AM</span>
-                    <span className="text-emerald-400 font-bold">5G &bull; 98%</span>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                    <div className="flex justify-between text-[10px]">
-                      <span className="text-red-400 font-bold">● LIVE CBT</span>
-                      <span className="font-mono text-amber-300">⏱ 45:12</span>
+                <div className="space-y-3">
+                  <span className="font-mono text-xs text-[#858179]">Question 14 of 100 &bull; General Studies</span>
+                  <p className="text-sm text-[#EFECE6] leading-relaxed">
+                    Which article of the Constitution provides for a High Court for each state?
+                  </p>
+                  <div className="space-y-2 pt-1 text-xs">
+                    <div className="p-3 rounded-lg bg-[#26262A] text-[#A6A29A] flex justify-between">
+                      <span>Article 50</span>
                     </div>
-                    <p className="text-xs font-bold text-white mt-1">Supreme Court JCA Mock #01</p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-2 text-xs">
-                    <span className="text-[10px] text-slate-400">Question 14 of 100</span>
-                    <p className="text-slate-200 text-[11px] leading-snug">
-                      Which article of the Constitution provides for the independence of the Judiciary?
-                    </p>
-                    <div className="space-y-1.5 pt-1">
-                      <div className="p-2 rounded-lg bg-slate-800/80 text-[10px] text-slate-300">Article 50</div>
-                      <div className="p-2 rounded-lg bg-emerald-950/70 border border-emerald-500/60 text-[10px] text-emerald-300 font-bold flex justify-between">
-                        <span>Article 214</span>
-                        <span>✓</span>
-                      </div>
+                    <div className="p-3 rounded-lg bg-[#1E2E24] border border-[#4CC38A]/40 text-[#EFECE6] font-medium flex justify-between">
+                      <span>Article 214</span>
+                      <span className="text-[#4CC38A] font-mono">Selected</span>
                     </div>
-                  </div>
-
-                  <div className="py-2 text-center">
-                    <div className="w-20 h-1 bg-slate-700 rounded-full mx-auto" />
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ── 6. DESIGNLAB-STYLE AUTHENTIC TESTIMONIALS ── */}
-      <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      {/* ── 6. LEARNING WORKFLOW (Factual Three-Stage Format) ── */}
+      <section className="py-16 sm:py-20 bg-[#F7F4EE] border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-gold">
-              REAL EXPERIENCES
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl text-slate-950 tracking-tight mt-2">
-              Words From Our Achievers
+          <div className="max-w-2xl mb-10">
+            <span className="font-mono text-xs text-[#B45309]">Study cadence</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] mt-1">
+              How students prepare at GLD Shikshalaya
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="academic-card p-7 sm:p-8 flex flex-col justify-between bg-paper-light hover:bg-white"
-              >
-                <div>
-                  <div className="flex text-amber-400 mb-4">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-slate-700 text-xs sm:text-sm leading-relaxed italic mb-6">
-                    "{t.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-200/60">
-                  <h4 className="font-heading font-bold text-sm text-slate-900">
-                    {t.author}
-                  </h4>
-                  <span className="text-[11px] font-medium text-slate-500">
-                    {t.target}
-                  </span>
-                </div>
+            {trainingFlow.map((item) => (
+              <div key={item.step} className="academic-card p-6 space-y-3">
+                <span className="font-mono text-xs text-[#736E66] block">{item.step}</span>
+                <h3 className="font-heading font-semibold text-lg text-[#18181B]">{item.title}</h3>
+                <p className="text-sm text-[#52504A] leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 7. BZI-STYLE INSTITUTIONAL CLOSING CTA ── */}
-      <section className="py-16 sm:py-20 bg-paper-warm text-slate-900">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <h2 className="font-heading font-black text-3xl sm:text-5xl text-slate-950 tracking-tight">
-            Build Your Academic & Career Trajectory
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            Visit our physical campus for personalized academic counseling, or register online to begin your CBT mock test practice right now.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+      {/* ── 7. CLOSING CTA ── */}
+      <section className="py-16 sm:py-20 bg-[#EFEBE2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl space-y-2">
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B]">
+              Visit our Badarpur campus or start practicing online
+            </h2>
+            <p className="text-sm sm:text-base text-[#52504A] leading-relaxed">
+              Speak with faculty about upcoming school or competitive batches, or jump straight into a timed mock exam or typing drill.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-primary-dark text-white font-bold text-sm shadow-md hover:bg-primary transition-all"
+              className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] text-sm font-medium inline-flex items-center justify-center transition-colors duration-150"
             >
-              Book Free Counseling / Visit Us
+              Book campus counseling
             </Link>
             <Link
-              to="/tests"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-slate-800 font-bold text-sm border border-slate-300 shadow-2xs hover:bg-slate-50 transition-all"
+              to="/typing-tests/practice"
+              className="h-11 px-6 rounded-lg bg-[#FCFBF8] hover:bg-white text-[#18181B] text-sm font-medium border border-[#18181B]/15 inline-flex items-center justify-center transition-colors duration-150"
             >
-              Start Free Mock Test
+              Try free typing drill
             </Link>
           </div>
         </div>
