@@ -1,18 +1,11 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import {
   Users,
   Target,
   Award,
-  HeartHandshake,
-  Sparkles,
   ShieldCheck,
-  Compass,
-  Lightbulb,
-  GraduationCap,
-  Building,
-  CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  ClipboardCheck
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -20,23 +13,23 @@ const About: React.FC = () => {
   const pillars = [
     {
       icon: Users,
-      title: 'Individual Student Mentorship',
-      description: 'We reject one-size-fits-all coaching. Mentors track individual student problem-solving patterns, clearing conceptual doubts in small batches.'
+      title: 'Individual mentorship',
+      description: 'Small classroom batches allow mentors to track how each student solves problems and resolve doubts early.'
     },
     {
       icon: Target,
-      title: 'Concept-First Pedagogy',
-      description: 'Formula sheets without understanding lead to failure. We drill the fundamental core of physics, maths, and reasoning before advancing to speed tricks.'
+      title: 'Concept-first teaching',
+      description: 'Students master the core reasoning behind physics, mathematics, and grammar before drilling timed speed techniques.'
     },
     {
-      icon: Sparkles,
-      title: 'Integrated CBT Technology',
-      description: 'Students practice in an exact replica of official government test portals, eliminating real exam-day nervousness.'
+      icon: ClipboardCheck,
+      title: 'Integrated CBT & typing portal',
+      description: 'Candidates practice on an interface modeled after official government tests so exam day feels familiar.'
     },
     {
       icon: Award,
-      title: 'Holistic Career Confidence',
-      description: 'Beyond textbook syllabus, we groom students in spoken communication, interview composure, and professional ethics.'
+      title: 'Communication readiness',
+      description: 'Alongside syllabus mastery, we support spoken English fluency and interview presentation.'
     }
   ]
 
@@ -44,71 +37,64 @@ const About: React.FC = () => {
     {
       year: '2014',
       title: 'Foundation of GLD Shikshalaya',
-      description: 'Established with a simple mission: bringing disciplined, high-quality board and competitive education to students.'
+      description: 'Established to bring disciplined, small-batch board and competitive exam coaching to students.'
     },
     {
       year: '2018',
-      title: 'Computer Lab & Skills Wing',
-      description: 'Expanded campus facilities to include hands-on computer workstations for DCA/ADCA certifications and digital literacy.'
+      title: 'Computer lab & skills wing',
+      description: 'Added dedicated workstations for DCA/ADCA courses and practical office literacy.'
     },
     {
       year: '2022',
-      title: 'CBT Examination Portal',
-      description: 'Pioneered custom online mock testing engines simulating official SSC, High Court, and Banking recruiting patterns.'
+      title: 'CBT examination portal',
+      description: 'Built online mock examination tools for SSC, High Court, and banking test patterns.'
     },
     {
       year: '2026',
-      title: 'Official Android Mobile App',
-      description: 'Launched our Google Play app, bringing CBT testing, video lectures, and instant solutions to thousands of mobile learners.'
+      title: 'Android app & typing lab',
+      description: 'Expanded online testing with our Google Play app and SSC-grade typing skill assessments.'
     }
   ]
 
   return (
-    <div className="min-h-screen bg-paper-light text-slate-900 pt-20 sm:pt-24 pb-20 md:pb-12">
-      {/* ── HERO BANNER ── */}
-      <section className="relative py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20 md:pb-12">
+      {/* ── HEADER ── */}
+      <section className="py-12 sm:py-16 border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="badge-navy mb-4">
-              <Building className="w-3.5 h-3.5 text-accent-gold" />
-              <span>THE GLD SHIKSHALAYA STORY</span>
-            </div>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl text-slate-950 tracking-tight leading-tight">
-              An Educational Legacy Built on Care & Discipline
+          <div className="max-w-3xl space-y-3">
+            <span className="font-mono text-xs text-[#B45309]">The GLD Shikshalaya story</span>
+            <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] tracking-tight leading-tight">
+              An academic institution built on discipline and direct mentorship
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-              GLD is not a corporate factory. It is an institution rooted in mentorship, where student potential is nurtured with structured learning, personal accountability, and state-of-the-art testing tools.
+            <p className="text-[#52504A] text-base leading-relaxed">
+              GLD Shikshalaya focuses on structured learning, personal accountability in small batches, and practical examination tools rather than oversized crowded classrooms.
             </p>
           </div>
         </div>
       </section>
 
       {/* ── CORE PILLARS ── */}
-      <section className="py-16 sm:py-20 bg-paper-light border-b border-slate-200/80">
+      <section className="py-14 sm:py-16 border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-gold">
-              OUR FOUNDATION
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl text-slate-950 tracking-tight mt-1">
-              Guiding Principles of Our Academy
+          <div className="max-w-2xl mb-10">
+            <span className="font-mono text-xs text-[#B45309]">Our foundation</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+              Guiding principles of our campus
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map((p, idx) => {
+            {pillars.map((p) => {
               const Icon = p.icon
               return (
-                <div key={idx} className="academic-card p-6 sm:p-7 flex flex-col justify-between">
-                  <div>
-                    <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-5">
-                      <Icon className="w-6 h-6 text-accent-gold" />
-                    </div>
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-slate-900 mb-2">
+                <div key={p.title} className="academic-card p-6 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <Icon className="w-5 h-5 text-[#B45309]" strokeWidth={1.5} />
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B]">
                       {p.title}
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+                  <p className="text-sm text-[#52504A] leading-relaxed">
                     {p.description}
                   </p>
                 </div>
@@ -118,30 +104,28 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* ── JOURNEY ROADMAP ── */}
-      <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      {/* ── JOURNEY TIMELINE (Preserving 2014 until verified) ── */}
+      <section className="py-14 sm:py-16 bg-[#FCFBF8] border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-gold">
-              OVER A DECADE OF IMPACT
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl text-slate-950 tracking-tight mt-1">
-              The Journey of GLD Shikshalaya
+          <div className="max-w-2xl mb-10">
+            <span className="font-mono text-xs text-[#B45309]">Institutional milestones</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+              How GLD Shikshalaya evolved
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {milestones.map((m, idx) => (
-              <div key={idx} className="academic-card p-6 sm:p-7 flex flex-col justify-between bg-paper-light hover:bg-white">
+            {milestones.map((m) => (
+              <div key={m.year} className="p-6 rounded-xl bg-[#F7F4EE] border border-[#18181B]/10 flex flex-col justify-between space-y-4">
                 <div>
-                  <span className="font-heading font-black text-3xl text-accent-gold block mb-3">
+                  <span className="font-mono text-2xl font-semibold text-[#B45309] block mb-2">
                     {m.year}
                   </span>
-                  <h3 className="font-heading font-bold text-base sm:text-lg text-slate-900 mb-2">
+                  <h3 className="font-heading font-semibold text-base text-[#18181B]">
                     {m.title}
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed mt-2">
+                <p className="text-xs sm:text-sm text-[#52504A] leading-relaxed">
                   {m.description}
                 </p>
               </div>
@@ -151,26 +135,26 @@ const About: React.FC = () => {
       </section>
 
       {/* ── FACULTY COMMITMENT ── */}
-      <section className="py-16 sm:py-20 bg-slate-950 text-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-16 bg-[#141416] text-[#EFECE6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-accent-gold text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>THE GLDIAN PLEDGE</span>
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-[#D97706]">
+              <ShieldCheck className="w-4 h-4" strokeWidth={1.5} />
+              <span>The GLD commitment</span>
             </div>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
-              Our Promise to Every Student & Parent
+            <h2 className="font-heading font-semibold text-3xl sm:text-4xl text-[#EFECE6] leading-tight">
+              Transparent guidance for every student and parent
             </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              We promise transparent guidance, rigorous academic standards, and honest progress appraisals. From your initial counseling session to the day you crack your target exam or board marksheet, GLD stands right behind you.
+            <p className="text-[#A6A29A] text-sm sm:text-base leading-relaxed">
+              We focus on clear concept building, regular assessment feedback, and realistic mock testing from your initial batch counseling right up to exam day.
             </p>
-            <div className="pt-3">
+            <div className="pt-2">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-slate-950 font-bold text-xs tracking-wider uppercase hover:bg-slate-100 transition-all shadow-md active:scale-98"
+                className="h-11 px-6 rounded-lg bg-[#EFECE6] hover:bg-white text-[#18181B] font-medium text-sm inline-flex items-center gap-2 transition-colors"
               >
-                <span>Visit Campus & Meet Faculty</span>
-                <ArrowRight size={14} />
+                <span>Visit campus and meet faculty</span>
+                <ArrowRight size={16} strokeWidth={1.5} />
               </Link>
             </div>
           </div>
