@@ -117,125 +117,120 @@ export const TypingTestList: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE] text-[#141517] pt-20 sm:pt-24 pb-24 md:pb-16">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-24 md:pb-16">
       {/* ── EDITORIAL MASTHEAD & TACTILE PRACTICE CONSOLE ── */}
-      <section className="border-b border-[#141517]/15">
+      <section className="border-b border-[#18181B]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           {/* Top Index Rule Line */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 border-b border-[#141517]/12 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E5C56]">
-            <span>GLD Type Specimen &amp; Skill Examiner // 04</span>
-            <span>5 Keystrokes = 1 Word &bull; SSC &amp; Court Evaluation Standard</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 border-b border-[#18181B]/10 font-mono text-xs text-[#736E66]">
+            <span>GLD Type Specimen &amp; Skill Examiner</span>
+            <span>5 keystrokes = 1 word &bull; SSC &amp; Court evaluation rules</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             {/* Left: Editorial Display Typography */}
             <div className="lg:col-span-7 space-y-5">
-              <h1 className="font-heading font-extrabold text-4xl sm:text-6xl tracking-[-0.035em] leading-[1.02] text-[#141517]">
-                Measure every keystroke under real exam pressure.
+              <h1 className="font-heading font-semibold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.06] text-[#18181B]">
+                Measure every keystroke under real exam pressure
               </h1>
 
-              <p className="text-[#4E4C47] text-sm sm:text-base leading-relaxed max-w-xl">
-                Built for SSC CHSL, CGL DEST, and Court Clerk candidates. Unlike generic speed
-                widgets, our word-alignment engine isolates omitted words, extra insertions,
-                transpositions, and spacing half-mistakes without cascading penalties.
+              <p className="text-[#52504A] text-sm sm:text-base leading-relaxed max-w-xl">
+                Built for SSC CHSL, CGL DEST, and Court Clerk candidates. Our word-alignment engine isolates omitted words, extra insertions, transpositions, and spacing half-mistakes without cascading penalties.
               </p>
 
-              {/* Subtle Inline Telemetry Strip (either Student Personal Bests or Engine Specs) */}
+              {/* Inline Telemetry Strip */}
               {personalSummary ? (
-                <div className="pt-2 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#141517]/10">
+                <div className="pt-4 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#18181B]/10 font-mono tabular-nums">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
-                      Personal Peak
+                    <span className="block text-xs text-[#736E66]">
+                      Personal peak
                     </span>
-                    <span className="font-mono text-xl font-bold text-[#D94E1F]">
-                      {personalSummary.bestNetWpm} <span className="text-xs text-[#141517]">WPM</span>
+                    <span className="text-xl font-semibold text-[#C2410C]">
+                      {personalSummary.bestNetWpm} <span className="text-xs text-[#18181B]">WPM</span>
                     </span>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
-                      Avg. Accuracy
+                    <span className="block text-xs text-[#736E66]">
+                      Avg. accuracy
                     </span>
-                    <span className="font-mono text-xl font-bold text-[#141517]">
+                    <span className="text-xl font-semibold text-[#18181B]">
                       {personalSummary.avgAcc}%
                     </span>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
+                    <span className="block text-xs text-[#736E66]">
                       Peak KDPH
                     </span>
-                    <span className="font-mono text-xl font-bold text-[#141517]">
+                    <span className="text-xl font-semibold text-[#18181B]">
                       {personalSummary.bestKdph.toLocaleString()}
                     </span>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
-                      Logged Drills
+                    <span className="block text-xs text-[#736E66]">
+                      Logged drills
                     </span>
-                    <span className="font-mono text-xl font-bold text-[#141517]">
+                    <span className="text-xl font-semibold text-[#18181B]">
                       {personalSummary.count}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="pt-2 grid grid-cols-3 gap-6 border-t border-[#141517]/10 max-w-lg">
+                <div className="pt-4 grid grid-cols-3 gap-6 border-t border-[#18181B]/10 max-w-lg font-mono">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
-                      Timer Drift
+                    <span className="block text-xs text-[#736E66]">
+                      Timer drift
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#141517]">0ms Monotonic</span>
+                    <span className="text-sm font-medium text-[#18181B]">0ms monotonic</span>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
-                      Error Logic
+                    <span className="block text-xs text-[#736E66]">
+                      Error logic
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#141517]">Full &amp; Half (0.5×)</span>
+                    <span className="text-sm font-medium text-[#18181B]">Full &amp; half (0.5&times;)</span>
                   </div>
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#6D6A63]">
-                      Arena Modes
+                    <span className="block text-xs text-[#736E66]">
+                      Arena modes
                     </span>
-                    <span className="font-mono text-sm font-bold text-[#141517]">Flow + Exam Split</span>
+                    <span className="text-sm font-medium text-[#18181B]">Flow + exam split</span>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Right: Tactile Mechanical Keycap Bench (No glow, crisp industrial unit) */}
+            {/* Right: Tactile Mechanical Keycap Bench */}
             <div className="lg:col-span-5">
-              <div className="bg-[#1A1B1E] text-[#F5F3EE] p-6 sm:p-7 rounded-xl border border-[#141517] shadow-[0_14px_0_-6px_#CFCAC0]">
-                {/* Top Instrument Strip */}
-                <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-[#D94E1F]" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8A49B]">
-                      Free Practice Deck
+              <div className="bg-[#141416] text-[#EFECE6] p-6 sm:p-7 rounded-xl border border-[#18181B] shadow-elevated">
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10 font-mono text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#C2410C]" />
+                    <span className="text-[#A6A29A]">
+                      Free practice deck
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#7D7970]">NO LOGIN NEEDED</span>
+                  <span className="text-[#858179]">No login needed</span>
                 </div>
 
-                {/* Readout Screen */}
-                <div className="bg-[#111214] border border-white/10 rounded-lg px-4 py-3.5 mb-5 flex items-baseline justify-between">
+                <div className="bg-[#1C1C1F] border border-white/10 rounded-lg px-4 py-3.5 mb-5 flex items-baseline justify-between">
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-[#7D7970]">
-                      Session Clock
+                    <span className="block font-mono text-xs text-[#858179]">
+                      Session clock
                     </span>
-                    <span className="font-mono text-3xl font-bold tracking-tight text-[#F5F3EE] tabular-nums">
+                    <span className="font-mono text-3xl font-semibold tracking-tight text-[#EFECE6] tabular-nums">
                       {String(quickMinutes).padStart(2, '0')}:00
                     </span>
                   </div>
                   <div className="text-right font-mono">
-                    <span className="block text-[10px] uppercase tracking-wider text-[#7D7970]">
+                    <span className="block text-xs text-[#858179]">
                       Layout
                     </span>
-                    <span className="text-xs font-semibold text-[#E8E4DB]">Inline + Split</span>
+                    <span className="text-xs font-medium text-[#EFECE6]">Flow + Split</span>
                   </div>
                 </div>
 
-                {/* Physical Sculpted Keycaps for Duration */}
                 <div className="mb-5">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8A81] mb-2.5">
-                    Select Keycap Timer
+                  <span className="block font-mono text-xs text-[#A6A29A] mb-2.5">
+                    Select keycap timer
                   </span>
                   <div className="grid grid-cols-4 gap-2.5">
                     {[1, 3, 5, 10].map((mins) => {
@@ -245,10 +240,10 @@ export const TypingTestList: React.FC = () => {
                           key={mins}
                           type="button"
                           onClick={() => setQuickMinutes(mins)}
-                          className={`font-mono text-xs font-bold py-2.5 rounded-lg transition-all cursor-pointer select-none ${
+                          className={`font-mono text-xs font-semibold py-2.5 rounded-lg transition-colors cursor-pointer select-none ${
                             active
-                              ? 'bg-[#D94E1F] text-white border border-[#F0683A] border-b-[4px] border-b-[#9E320F] translate-y-0 active:translate-y-[2px] active:border-b-[2px]'
-                              : 'bg-[#2A2C32] text-[#D8D4CC] border border-[#3B3E46] border-b-[4px] border-b-[#111214] hover:bg-[#32353C] active:translate-y-[2px] active:border-b-[2px]'
+                              ? 'bg-[#C2410C] text-white border border-[#EA580C] border-b-[4px] border-b-[#7C2D12] active:translate-y-[1px]'
+                              : 'bg-[#26262A] text-[#EFECE6] border border-white/12 border-b-[4px] border-b-black hover:bg-[#2E2E33] active:translate-y-[1px]'
                           }`}
                         >
                           {mins}m
@@ -258,16 +253,15 @@ export const TypingTestList: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Tactile Return Key CTA */}
                 <button
                   type="button"
                   onClick={() => navigate(`/typing-tests/practice?duration=${quickMinutes}`)}
-                  className="w-full py-3.5 px-5 rounded-lg bg-[#F5F3EE] hover:bg-white text-[#141517] border border-[#E5E0D5] border-b-[4px] border-b-[#B5AFA2] active:translate-y-[2px] active:border-b-[2px] font-mono text-xs font-extrabold uppercase tracking-[0.12em] flex items-center justify-between transition-all cursor-pointer"
+                  className="w-full py-3 px-5 rounded-lg bg-[#F7F4EE] hover:bg-white text-[#18181B] border border-[#EFEBE2] border-b-[4px] border-b-[#B5AFA2] active:translate-y-[1px] font-mono text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
                 >
-                  <span>Start {quickMinutes}-Min Drill</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#D94E1F]">
-                    <span>ENTER</span>
-                    <CornerDownLeft className="w-3.5 h-3.5" />
+                  <span>Start {quickMinutes}-min drill</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#C2410C]">
+                    <span>Enter</span>
+                    <CornerDownLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </span>
                 </button>
               </div>
@@ -276,10 +270,9 @@ export const TypingTestList: React.FC = () => {
         </div>
       </section>
 
-      {/* ── EXAM PASSAGE DIRECTORY (SWISS LEDGER STYLE) ── */}
+      {/* ── EXAM PASSAGE DIRECTORY ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        {/* Controls Toolbar: Underline Tabs + Minimalist Rule Search */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-4 border-b border-[#141517]/15">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-3 border-b border-[#18181B]/12">
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
             {categories.map(([cat, count]) => {
               const isActive = selectedCategory === cat
@@ -287,76 +280,72 @@ export const TypingTestList: React.FC = () => {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`relative pb-3 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2 ${
+                  className={`relative pb-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2 ${
                     isActive
-                      ? 'text-[#141517]'
-                      : 'text-[#6E6B64] hover:text-[#141517]'
+                      ? 'text-[#18181B]'
+                      : 'text-[#52504A] hover:text-[#18181B]'
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className="font-mono text-[11px] text-[#8E8A81]">{count}</span>
+                  <span className="font-mono text-xs text-[#736E66]">{count}</span>
                   {isActive && (
-                    <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#D94E1F]" />
+                    <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#C2410C]" />
                   )}
                 </button>
               )
             })}
           </div>
 
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#7D7970] absolute left-0 top-2" />
+          <div className="relative w-full md:w-72 pb-1">
+            <Search className="w-4 h-4 text-[#736E66] absolute left-0 top-2" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter passages by exam or text..."
-              className="w-full pl-6 pr-2 py-1.5 bg-transparent border-b border-[#141517]/25 focus:border-[#D94E1F] text-sm text-[#141517] placeholder-[#8E8A81] focus:outline-none transition-colors"
+              placeholder="Search passages"
+              className="w-full pl-6 pr-2 py-1.5 bg-transparent border-b border-[#18181B]/20 focus:border-[#C2410C] text-sm text-[#18181B] placeholder-[#736E66] focus:outline-none transition-colors"
             />
           </div>
         </div>
 
-        {/* Directory Column Headers (Desktop) */}
         {!isLoading && filteredTests.length > 0 && (
-          <div className="hidden lg:grid lg:grid-cols-12 gap-4 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#78746C] border-b border-[#141517]/10">
-            <div className="col-span-2">Specimen / Rules</div>
-            <div className="col-span-5">Exam Passage &amp; Excerpt</div>
-            <div className="col-span-3">Targets &amp; Tolerance</div>
+          <div className="hidden lg:grid lg:grid-cols-12 gap-4 px-4 py-3 font-mono text-xs text-[#736E66] border-b border-[#18181B]/10">
+            <div className="col-span-2">Specimen &amp; rules</div>
+            <div className="col-span-5">Exam passage &amp; excerpt</div>
+            <div className="col-span-3">Targets &amp; tolerance</div>
             <div className="col-span-2 text-right">Session</div>
           </div>
         )}
 
-        {/* Loading Skeleton Rows */}
         {isLoading && (
-          <div className="divide-y divide-[#141517]/10">
+          <div className="divide-y divide-[#18181B]/10">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="py-6 px-4 animate-pulse flex items-center justify-between gap-6">
                 <div className="space-y-2.5 flex-1">
-                  <div className="h-3 bg-[#E3DFD6] rounded w-28" />
-                  <div className="h-5 bg-[#DCD7CC] rounded w-2/3" />
-                  <div className="h-3 bg-[#E6E2D9] rounded w-1/2" />
+                  <div className="h-3 bg-[#EFEBE2] rounded w-28" />
+                  <div className="h-5 bg-[#EFEBE2] rounded w-2/3" />
+                  <div className="h-3 bg-[#EFEBE2] rounded w-1/2" />
                 </div>
-                <div className="h-9 bg-[#DCD7CC] rounded w-32" />
+                <div className="h-9 bg-[#EFEBE2] rounded w-32" />
               </div>
             ))}
           </div>
         )}
 
-        {/* Empty State */}
         {!isLoading && filteredTests.length === 0 && (
-          <div className="py-16 text-center border-b border-[#141517]/10">
-            <Keyboard className="w-10 h-10 text-[#8E8A81] mx-auto mb-3" />
-            <h3 className="font-heading font-bold text-lg text-[#141517]">No Matching Passages</h3>
-            <p className="text-xs text-[#6E6B64] mt-1">
+          <div className="py-16 text-center border-b border-[#18181B]/10">
+            <Keyboard className="w-10 h-10 text-[#736E66] mx-auto mb-3" strokeWidth={1.5} />
+            <h3 className="font-heading font-semibold text-lg text-[#18181B]">No matching passages</h3>
+            <p className="text-xs text-[#52504A] mt-1">
               {searchQuery
-                ? `Nothing matches "${searchQuery}". Try another exam keyword or use the Free Practice Deck above.`
+                ? `Nothing matches "${searchQuery}". Try another keyword or use the free practice deck above.`
                 : 'No official typing sets published in this category yet.'}
             </p>
           </div>
         )}
 
-        {/* SPECIMEN DIRECTORY ROWS */}
         {!isLoading && filteredTests.length > 0 && (
-          <div className="divide-y divide-[#141517]/12 border-b border-[#141517]/15">
+          <div className="divide-y divide-[#18181B]/10 border-b border-[#18181B]/12">
             {filteredTests.map((test, index) => {
               const wordCount = test.passage_text.trim().split(/\s+/).length
               const latestAttempt = latestAttemptMap[test.id]
@@ -366,62 +355,60 @@ export const TypingTestList: React.FC = () => {
               return (
                 <div
                   key={test.id}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-4 items-center px-3 sm:px-4 py-6 hover:bg-[#FAF9F5] transition-colors group"
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-4 items-center px-3 sm:px-4 py-6 hover:bg-[#FCFBF8] transition-colors group"
                 >
-                  {/* Col 1: Index + Category + Strictness */}
                   <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs font-bold text-[#8E8A81]">
+                      <span className="font-mono text-xs text-[#736E66] tabular-nums">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141517]">
+                      <span className="font-mono text-xs font-medium text-[#18181B]">
                         {test.category}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                       <span
-                        className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 border ${
+                        className={`px-2 py-0.5 rounded-[5px] border ${
                           isStrict
-                            ? 'border-[#141517]/30 text-[#141517] bg-[#EAE6DC]'
-                            : 'border-emerald-700/30 text-emerald-800 bg-emerald-50/70'
+                            ? 'border-[#18181B]/18 text-[#18181B] bg-[#EFEBE2]'
+                            : 'border-[#15803D]/25 text-[#15803D] bg-[#EDF5EE]'
                         }`}
                       >
-                        {isStrict ? 'Strict Exam' : 'Practice'}
+                        {isStrict ? 'Strict exam' : 'Practice'}
                       </span>
 
                       {!test.allow_backspace && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 border border-[#D94E1F]/40 text-[#B83A10] bg-[#D94E1F]/10">
-                          <Lock className="w-2.5 h-2.5" /> No BS
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] border border-[#C2410C]/35 text-[#C2410C] bg-[#FDF8F2]">
+                          <Lock className="w-3 h-3" strokeWidth={1.5} /> No BS
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Col 2: Title + Real Passage Excerpt */}
                   <div className="lg:col-span-5 space-y-1.5 pr-2">
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#141517] group-hover:text-[#D94E1F] transition-colors leading-snug">
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B] group-hover:text-[#C2410C] transition-colors leading-snug">
                       {test.title}
                     </h3>
-                    <p className="font-mono text-[11px] text-[#66635B] line-clamp-1">
+                    <p className="font-mono text-xs text-[#52504A] line-clamp-1">
                       “{test.passage_text.slice(0, 110)}…”
                     </p>
                     {latestAttempt && (
-                      <div className="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono">
+                      <div className="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
                         <span
-                          className={`inline-flex items-center gap-1 font-bold ${
-                            latestAttempt.passed ? 'text-emerald-700' : 'text-[#B83A10]'
+                          className={`inline-flex items-center gap-1 font-medium ${
+                            latestAttempt.passed ? 'text-[#15803D]' : 'text-[#C2410C]'
                           }`}
                         >
                           {latestAttempt.passed ? (
-                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                           ) : (
-                            <XCircle className="w-3.5 h-3.5" />
+                            <XCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
                           )}
                           Last: {latestAttempt.net_wpm} WPM ({latestAttempt.accuracy_percentage}%)
                         </span>
                         {bestWpm !== undefined && bestWpm > latestAttempt.net_wpm && (
-                          <span className="text-[#78746C]">Peak: {bestWpm}</span>
+                          <span className="text-[#736E66]">Peak {bestWpm}</span>
                         )}
                         <button
                           type="button"
@@ -429,51 +416,49 @@ export const TypingTestList: React.FC = () => {
                             grantTypingAttemptAccess(latestAttempt.id)
                             navigate(`/typing-tests/result/${latestAttempt.id}`)
                           }}
-                          className="inline-flex items-center gap-0.5 text-[#141517] underline decoration-[#141517]/30 hover:decoration-[#D94E1F] hover:text-[#D94E1F] font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-0.5 text-[#18181B] underline decoration-[#18181B]/30 hover:text-[#C2410C] font-medium cursor-pointer"
                         >
-                          Diff Report <ArrowUpRight className="w-3 h-3" />
+                          Diff report <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                         </button>
                       </div>
                     )}
                   </div>
 
-                  {/* Col 3: Tabular Numeric Specs (Zero Boxes) */}
-                  <div className="lg:col-span-3 grid grid-cols-4 lg:grid-cols-3 gap-3 font-mono border-t lg:border-t-0 pt-3 lg:pt-0 border-[#141517]/10">
+                  <div className="lg:col-span-3 grid grid-cols-4 lg:grid-cols-3 gap-3 font-mono border-t lg:border-t-0 pt-3 lg:pt-0 border-[#18181B]/10 tabular-nums">
                     <div>
-                      <span className="block text-[10px] uppercase text-[#8E8A81]">Clock</span>
-                      <span className="text-sm font-bold text-[#141517] tabular-nums">
+                      <span className="block text-xs text-[#736E66]">Clock</span>
+                      <span className="text-sm font-semibold text-[#18181B]">
                         {test.duration_minutes}m
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] uppercase text-[#8E8A81]">Cutoff</span>
-                      <span className="text-sm font-bold text-[#141517] tabular-nums">
-                        {test.target_wpm} <span className="text-[10px] font-normal">wpm</span>
+                      <span className="block text-xs text-[#736E66]">Cutoff</span>
+                      <span className="text-sm font-semibold text-[#18181B]">
+                        {test.target_wpm} <span className="text-xs font-normal">wpm</span>
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] uppercase text-[#8E8A81]">Max Err</span>
-                      <span className="text-sm font-bold text-[#141517] tabular-nums">
+                      <span className="block text-xs text-[#736E66]">Max err</span>
+                      <span className="text-sm font-semibold text-[#18181B]">
                         &le;{test.max_error_percentage}%
                       </span>
                     </div>
                     <div className="lg:hidden">
-                      <span className="block text-[10px] uppercase text-[#8E8A81]">Words</span>
-                      <span className="text-sm font-bold text-[#141517] tabular-nums">{wordCount}</span>
+                      <span className="block text-xs text-[#736E66]">Words</span>
+                      <span className="text-sm font-semibold text-[#18181B]">{wordCount}</span>
                     </div>
                   </div>
 
-                  {/* Col 4: Tactile Action Button */}
                   <div className="lg:col-span-2 flex lg:justify-end items-center gap-3">
-                    <span className="hidden lg:inline font-mono text-[11px] text-[#8E8A81]">
+                    <span className="hidden lg:inline font-mono text-xs text-[#736E66] tabular-nums">
                       {wordCount}w
                     </span>
                     <button
                       onClick={() => handleStartExamTest(test)}
-                      className="w-full lg:w-auto px-4 py-2.5 rounded-lg bg-[#141517] hover:bg-[#D94E1F] text-[#F5F3EE] border border-[#141517] border-b-[3px] border-b-black active:translate-y-[1px] font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full lg:w-auto h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#C2410C] text-[#F7F4EE] border border-[#18181B] border-b-[3px] border-b-black active:translate-y-[1px] font-mono text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       <span>{latestAttempt ? 'Retake' : 'Begin'}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
@@ -482,72 +467,72 @@ export const TypingTestList: React.FC = () => {
           </div>
         )}
 
-        {/* ARCHIVAL LOGBOOK: TYPING HISTORY */}
+        {/* EXAMINATION LOGBOOK */}
         {user && attempts.length > 0 && (
-          <div className="mt-14 pt-8 border-t border-[#141517]/20">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <div className="mt-14 pt-8 border-t border-[#18181B]/15">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78746C]">
-                  Recorded Sessions
+                <span className="font-mono text-xs text-[#736E66]">
+                  Recorded sessions
                 </span>
-                <h3 className="font-heading font-extrabold text-2xl text-[#141517]">
-                  Examination Logbook
+                <h3 className="font-heading font-semibold text-2xl text-[#18181B] mt-0.5">
+                  Typing examination logbook
                 </h3>
               </div>
-              <span className="font-mono text-xs text-[#6E6B64]">
+              <span className="font-mono text-xs text-[#52504A] tabular-nums">
                 Showing {Math.min(15, attempts.length)} of {attempts.length} records
               </span>
             </div>
 
-            <div className="overflow-x-auto bg-[#FAF9F5] border border-[#141517]/15">
+            <div className="overflow-x-auto bg-[#FCFBF8] border border-[#18181B]/12 rounded-xl">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#141517]/15 font-mono text-[10px] uppercase tracking-wider text-[#6E6B64] bg-[#EFECE4]">
-                    <th className="py-3 px-4">Test Passage</th>
-                    <th className="py-3 px-4">Net WPM</th>
-                    <th className="py-3 px-4">Gross / KDPH</th>
-                    <th className="py-3 px-4">Acc / Error %</th>
-                    <th className="py-3 px-4">Mistakes (F/H)</th>
-                    <th className="py-3 px-4">Verdict</th>
-                    <th className="py-3 px-4">Date</th>
-                    <th className="py-3 px-4 text-right">Proof Sheet</th>
+                  <tr className="border-b border-[#18181B]/10 font-mono text-[#52504A] bg-[#EFEBE2]">
+                    <th className="py-3 px-4 font-medium">Test passage</th>
+                    <th className="py-3 px-4 font-medium">Net WPM</th>
+                    <th className="py-3 px-4 font-medium">Gross / KDPH</th>
+                    <th className="py-3 px-4 font-medium">Acc / error %</th>
+                    <th className="py-3 px-4 font-medium">Mistakes (F/H)</th>
+                    <th className="py-3 px-4 font-medium">Verdict</th>
+                    <th className="py-3 px-4 font-medium">Date</th>
+                    <th className="py-3 px-4 font-medium text-right">Proof sheet</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141517]/10 font-mono">
+                <tbody className="divide-y divide-[#18181B]/10 font-mono tabular-nums">
                   {attempts.slice(0, 15).map((att) => {
                     const testObj = tests.find((t) => t.id === att.typing_test_id)
                     return (
-                      <tr key={att.id} className="hover:bg-white transition-colors">
-                        <td className="py-3.5 px-4 font-sans font-semibold text-[#141517] max-w-xs truncate">
-                          {testObj?.title || 'Typing Test'}
+                      <tr key={att.id} className="hover:bg-[#F7F4EE] transition-colors">
+                        <td className="py-3.5 px-4 font-sans font-medium text-[#18181B] max-w-xs truncate">
+                          {testObj?.title || 'Typing test'}
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-[#D94E1F] text-sm tabular-nums">
+                        <td className="py-3.5 px-4 font-semibold text-[#C2410C] text-sm">
                           {att.net_wpm}
                         </td>
-                        <td className="py-3.5 px-4 text-[#4E4C47] tabular-nums">
+                        <td className="py-3.5 px-4 text-[#52504A]">
                           {att.gross_wpm} / {att.kdph}
                         </td>
-                        <td className="py-3.5 px-4 tabular-nums">
-                          <span className="font-bold text-[#141517]">{att.accuracy_percentage}%</span>
-                          <span className="text-[#78746C] ml-1.5">({att.error_percentage}% err)</span>
+                        <td className="py-3.5 px-4">
+                          <span className="font-medium text-[#18181B]">{att.accuracy_percentage}%</span>
+                          <span className="text-[#736E66] ml-1.5">({att.error_percentage}% err)</span>
                         </td>
-                        <td className="py-3.5 px-4 tabular-nums">
-                          <span className="text-[#B83A10] font-bold">{att.full_mistakes}F</span>
+                        <td className="py-3.5 px-4">
+                          <span className="text-[#B91C1C] font-medium">{att.full_mistakes}F</span>
                           {' / '}
-                          <span className="text-amber-700 font-bold">{att.half_mistakes}H</span>
+                          <span className="text-[#B45309] font-medium">{att.half_mistakes}H</span>
                         </td>
                         <td className="py-3.5 px-4">
                           <span
-                            className={`inline-block text-[10px] font-bold uppercase px-2 py-0.5 border ${
+                            className={`inline-block text-[11px] font-medium px-2 py-0.5 rounded-[5px] border ${
                               att.passed
-                                ? 'border-emerald-700/30 text-emerald-800 bg-emerald-50/70'
-                                : 'border-[#D94E1F]/40 text-[#B83A10] bg-[#D94E1F]/10'
+                                ? 'border-[#15803D]/25 text-[#15803D] bg-[#EDF5EE]'
+                                : 'border-[#C2410C]/35 text-[#C2410C] bg-[#FDF8F2]'
                             }`}
                           >
-                            {att.passed ? 'Qualified' : 'Below Cutoff'}
+                            {att.passed ? 'Qualified' : 'Below cutoff'}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-[#6E6B64]">
+                        <td className="py-3.5 px-4 text-[#52504A]">
                           {new Date(att.submitted_at).toLocaleDateString()}
                         </td>
                         <td className="py-3.5 px-4 text-right">
@@ -557,12 +542,12 @@ export const TypingTestList: React.FC = () => {
                                 grantTypingAttemptAccess(att.id)
                                 navigate(`/typing-tests/result/${att.id}`)
                               }}
-                              className="inline-flex items-center gap-1 text-xs font-bold text-[#141517] hover:text-[#D94E1F] underline decoration-[#141517]/25 cursor-pointer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#18181B] hover:text-[#C2410C] underline decoration-[#18181B]/25 cursor-pointer"
                             >
-                              Inspect <ArrowUpRight className="w-3 h-3" />
+                              Inspect <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                             </button>
                           ) : (
-                            <span className="text-[#8E8A81]">Archived</span>
+                            <span className="text-[#736E66]">Archived</span>
                           )}
                         </td>
                       </tr>
