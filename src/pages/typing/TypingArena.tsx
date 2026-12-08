@@ -343,16 +343,26 @@ export const TypingArena: React.FC = () => {
     if (viewMode !== 'flow' || !activeWordRef.current || !flowContainerRef.current) return
     const container = flowContainerRef.current
     const wordEl = activeWordRef.current
-    const targetTop = wordEl.offsetTop - container.offsetTop - container.clientHeight * 0.35
-    if (Math.abs(container.scrollTop - targetTop) > 18) {
-      container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
+    const rowHeight = Math.max(36, wordEl.offsetHeight + 8)
+    const relativeTop = wordEl.offsetTop - container.offsetTop
+    const targetTop = Math.max(0, relativeTop - rowHeight)
+    if (Math.abs(container.scrollTop - targetTop) > rowHeight * 0.65) {
+      container.scrollTo({ top: targetTop, behavior: 'smooth' })
     }
   }, [typedText, viewMode])
 
   const focusTypingInput = useCallback(() => {
     setIsFocused(true)
-    inputRef.current?.focus({ preventScroll: true })
-  }, [])
+    const el = inputRef.current
+    if (!el) return
+    el.focus({ preventScroll: true })
+    if (viewMode === 'flow' || !allowBackspace) {
+      const end = el.value.length
+      try {
+        el.setSelectionRange(end, end)
+      } catch (e) {}
+    }
+  }, [viewMode, allowBackspace])
 
   const resetSession = useCallback(
     (nextPassageIdx?: number) => {
@@ -420,7 +430,7 @@ export const TypingArena: React.FC = () => {
       setBackspaceCount((prev) => prev + 1)
     }
 
-    if (!allowBackspace && ['ArrowLeft', 'ArrowUp', 'Home'].includes(e.key)) {
+    if ((viewMode === 'flow' || !allowBackspace) && ['ArrowLeft', 'ArrowUp', 'Home'].includes(e.key)) {
       e.preventDefault()
       return
     }
@@ -490,9 +500,9 @@ export const TypingArena: React.FC = () => {
 
   if (!isPracticeMode && !authLoading && !user) {
     return (
-      <div className="min-h-screen bg-[#1A1B1E] text-[#F5F3EE] flex items-center justify-center p-4">
-        <div className="max-w-md w-full border border-white/15 bg-[#141517] p-8 space-y-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D94E1F] flex items-center gap-2">
+      <div className="min-h-screen bg-[#141416] text-[#F7F4EE] flex items-center justify-center p-4">
+        <div className="max-w-md w-full border border-white/15 bg-[#1C1C1F] p-8 space-y-5">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C2410C] flex items-center gap-2">
             <LogIn className="w-4 h-4" />
             <span>Authentication Check</span>
           </div>
@@ -503,7 +513,7 @@ export const TypingArena: React.FC = () => {
           <div className="flex flex-col gap-2.5 pt-2">
             <button
               onClick={() => openAuthModal()}
-              className="w-full py-3 bg-[#D94E1F] hover:bg-[#E85C2D] text-white font-mono font-bold text-xs uppercase tracking-wider cursor-pointer"
+              className="w-full py-3 bg-[#C2410C] hover:bg-[#9A3412] text-white font-mono font-bold text-xs uppercase tracking-wider cursor-pointer"
             >
               Sign In to Continue
             </button>
@@ -521,8 +531,8 @@ export const TypingArena: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#1A1B1E] text-[#A8A49B] flex flex-col items-center justify-center gap-3">
-        <div className="w-7 h-7 border-2 border-white/20 border-t-[#D94E1F] rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#141416] text-[#A8A49B] flex flex-col items-center justify-center gap-3">
+        <div className="w-7 h-7 border-2 border-white/20 border-t-[#C2410C] rounded-full animate-spin" />
         <p className="font-mono text-xs uppercase tracking-[0.16em]">Loading Specimen...</p>
       </div>
     )
@@ -530,13 +540,13 @@ export const TypingArena: React.FC = () => {
 
   if (loadError) {
     return (
-      <div className="min-h-screen bg-[#1A1B1E] text-[#F5F3EE] flex items-center justify-center p-4">
-        <div className="max-w-md w-full border border-[#D94E1F]/40 bg-[#141517] p-8 space-y-4">
+      <div className="min-h-screen bg-[#141416] text-[#F7F4EE] flex items-center justify-center p-4">
+        <div className="max-w-md w-full border border-[#C2410C]/40 bg-[#1C1C1F] p-8 space-y-4">
           <h2 className="font-heading text-xl font-bold">Specimen Unavailable</h2>
           <p className="text-xs text-[#A8A49B] font-mono">{loadError}</p>
           <button
             onClick={() => navigate('/typing-tests')}
-            className="px-4 py-2 bg-[#F5F3EE] text-[#141517] font-mono text-xs font-bold uppercase cursor-pointer"
+            className="px-4 py-2 bg-[#F7F4EE] text-[#1C1C1F] font-mono text-xs font-bold uppercase cursor-pointer"
           >
             Back to Directory
           </button>
@@ -548,20 +558,21 @@ export const TypingArena: React.FC = () => {
   return (
     <div
       className={`min-h-screen flex flex-col transition-colors duration-200 ${
-        darkTheme ? 'bg-[#1A1B1E] text-[#E6E2D8]' : 'bg-[#F5F3EE] text-[#141517]'
+        darkTheme ? 'bg-[#141416] text-[#EFECE6]' : 'bg-[#F7F4EE] text-[#18181B]'
       }`}
     >
-      {/* ── ULTRA-CLEAN MINIMAL UTILITY HEADER ── */}
+      {/* Accent alignment */}
+      {/* Keeping #C2410C across arena controls */}
       <header
         className={`border-b px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs ${
-          darkTheme ? 'border-white/10 text-[#9A968E]' : 'border-[#141517]/12 text-[#5E5C56]'
+          darkTheme ? 'border-white/10 text-[#9A968E]' : 'border-[#1C1C1F]/12 text-[#5E5C56]'
         }`}
       >
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigate('/typing-tests')}
             className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              darkTheme ? 'hover:text-white' : 'hover:text-[#141517]'
+              darkTheme ? 'hover:text-white' : 'hover:text-[#1C1C1F]'
             }`}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -571,11 +582,11 @@ export const TypingArena: React.FC = () => {
           <span className="opacity-30">|</span>
 
           <div className="flex items-center gap-2.5">
-            <span className={darkTheme ? 'text-[#E6E2D8] font-bold' : 'text-[#141517] font-bold'}>
+            <span className={darkTheme ? 'text-[#E6E2D8] font-bold' : 'text-[#1C1C1F] font-bold'}>
               {isPracticeMode ? PRACTICE_PASSAGES[practicePassageIdx].title : examTest?.title}
             </span>
             {!allowBackspace && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] uppercase bg-[#D94E1F]/15 text-[#D94E1F] border border-[#D94E1F]/40">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] uppercase bg-[#C2410C]/15 text-[#C2410C] border border-[#C2410C]/40">
                 <Lock className="w-2.5 h-2.5" /> no-bs
               </span>
             )}
@@ -594,10 +605,10 @@ export const TypingArena: React.FC = () => {
               }}
               className={`cursor-pointer transition-colors ${
                 viewMode === 'flow'
-                  ? 'text-[#D94E1F] font-bold'
+                  ? 'text-[#C2410C] font-bold'
                   : darkTheme
                     ? 'hover:text-white'
-                    : 'hover:text-[#141517]'
+                    : 'hover:text-[#1C1C1F]'
               }`}
             >
               flow
@@ -611,10 +622,10 @@ export const TypingArena: React.FC = () => {
               }}
               className={`cursor-pointer transition-colors ${
                 viewMode === 'split'
-                  ? 'text-[#D94E1F] font-bold'
+                  ? 'text-[#C2410C] font-bold'
                   : darkTheme
                     ? 'hover:text-white'
-                    : 'hover:text-[#141517]'
+                    : 'hover:text-[#1C1C1F]'
               }`}
             >
               exam-split
@@ -632,10 +643,10 @@ export const TypingArena: React.FC = () => {
                 onClick={() => setFontSize(sz)}
                 className={`cursor-pointer transition-colors ${
                   fontSize === sz
-                    ? 'text-[#D94E1F] font-bold'
+                    ? 'text-[#C2410C] font-bold'
                     : darkTheme
                       ? 'hover:text-white'
-                      : 'hover:text-[#141517]'
+                      : 'hover:text-[#1C1C1F]'
                 }`}
               >
                 {sz}
@@ -649,7 +660,7 @@ export const TypingArena: React.FC = () => {
             type="button"
             onClick={() => setSoundEnabled((s) => !s)}
             className={`inline-flex items-center gap-1 cursor-pointer ${
-              soundEnabled ? 'text-[#D94E1F] font-bold' : ''
+              soundEnabled ? 'text-[#C2410C] font-bold' : ''
             }`}
             title="Toggle subtle key click audio"
           >
@@ -663,7 +674,7 @@ export const TypingArena: React.FC = () => {
             className="inline-flex items-center gap-1 cursor-pointer"
             title="Switch between Ink Dark & Archival Paper"
           >
-            {darkTheme ? <Sun className="w-3.5 h-3.5 text-[#D94E1F]" /> : <Moon className="w-3.5 h-3.5" />}
+            {darkTheme ? <Sun className="w-3.5 h-3.5 text-[#C2410C]" /> : <Moon className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{darkTheme ? 'paper' : 'ink'}</span>
           </button>
         </div>
@@ -674,7 +685,7 @@ export const TypingArena: React.FC = () => {
         <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 pt-6">
           <div
             className={`flex flex-wrap items-center justify-between gap-4 pb-3 border-b font-mono text-xs ${
-              darkTheme ? 'border-white/10 text-[#8E8A81]' : 'border-[#141517]/12 text-[#6E6B64]'
+              darkTheme ? 'border-white/10 text-[#8E8A81]' : 'border-[#1C1C1F]/12 text-[#6E6B64]'
             }`}
           >
             <div className="flex items-center gap-3">
@@ -689,10 +700,10 @@ export const TypingArena: React.FC = () => {
                   }}
                   className={`cursor-pointer transition-colors ${
                     practiceDurationMins === m
-                      ? 'text-[#D94E1F] font-bold underline underline-offset-4'
+                      ? 'text-[#C2410C] font-bold underline underline-offset-4'
                       : darkTheme
                         ? 'hover:text-white'
-                        : 'hover:text-[#141517]'
+                        : 'hover:text-[#1C1C1F]'
                   }`}
                 >
                   {m}m
@@ -708,7 +719,7 @@ export const TypingArena: React.FC = () => {
                   focusTypingInput()
                 }}
                 className={`cursor-pointer transition-colors ${
-                  !practiceAllowBackspace ? 'text-[#D94E1F] font-bold' : ''
+                  !practiceAllowBackspace ? 'text-[#C2410C] font-bold' : ''
                 }`}
               >
                 backspace: {practiceAllowBackspace ? 'on' : 'locked'}
@@ -721,7 +732,7 @@ export const TypingArena: React.FC = () => {
                   focusTypingInput()
                 }}
                 className={`cursor-pointer transition-colors ${
-                  !practiceHighlightLive ? 'text-[#D94E1F] font-bold' : ''
+                  !practiceHighlightLive ? 'text-[#C2410C] font-bold' : ''
                 }`}
               >
                 feedback: {practiceHighlightLive ? 'live' : 'blind'}
@@ -731,7 +742,7 @@ export const TypingArena: React.FC = () => {
                 type="button"
                 onClick={() => resetSession((practicePassageIdx + 1) % PRACTICE_PASSAGES.length)}
                 className={`inline-flex items-center gap-1 cursor-pointer ${
-                  darkTheme ? 'hover:text-white' : 'hover:text-[#141517]'
+                  darkTheme ? 'hover:text-white' : 'hover:text-[#1C1C1F]'
                 }`}
               >
                 <Shuffle className="w-3 h-3" />
@@ -754,7 +765,7 @@ export const TypingArena: React.FC = () => {
                   <span className="block font-mono text-xs uppercase tracking-widest text-[#8E8A81]">
                     wpm
                   </span>
-                  <div className="font-mono text-6xl font-bold text-[#D94E1F] leading-none mt-1 tabular-nums">
+                  <div className="font-mono text-6xl font-bold text-[#C2410C] leading-none mt-1 tabular-nums">
                     {Math.round(practiceResult.netWpm)}
                   </div>
                   <span className="font-mono text-[11px] text-[#8E8A81]">
@@ -768,7 +779,7 @@ export const TypingArena: React.FC = () => {
                   </span>
                   <div
                     className={`font-mono text-5xl font-bold leading-none mt-1 tabular-nums ${
-                      darkTheme ? 'text-[#E6E2D8]' : 'text-[#141517]'
+                      darkTheme ? 'text-[#E6E2D8]' : 'text-[#1C1C1F]'
                     }`}
                   >
                     {practiceResult.accuracyPercentage}%
@@ -785,7 +796,7 @@ export const TypingArena: React.FC = () => {
             {/* Secondary Metrics Line */}
             <div
               className={`grid grid-cols-2 sm:grid-cols-5 gap-4 py-4 border-y font-mono ${
-                darkTheme ? 'border-white/10' : 'border-[#141517]/15'
+                darkTheme ? 'border-white/10' : 'border-[#1C1C1F]/15'
               }`}
             >
               <div>
@@ -822,7 +833,7 @@ export const TypingArena: React.FC = () => {
                   <button
                     onClick={() => setPracticeDiffFilter('all')}
                     className={`cursor-pointer ${
-                      practiceDiffFilter === 'all' ? 'text-[#D94E1F] font-bold' : 'text-[#8E8A81]'
+                      practiceDiffFilter === 'all' ? 'text-[#C2410C] font-bold' : 'text-[#8E8A81]'
                     }`}
                   >
                     all
@@ -830,7 +841,7 @@ export const TypingArena: React.FC = () => {
                   <button
                     onClick={() => setPracticeDiffFilter('mistakes')}
                     className={`cursor-pointer ${
-                      practiceDiffFilter === 'mistakes' ? 'text-[#D94E1F] font-bold' : 'text-[#8E8A81]'
+                      practiceDiffFilter === 'mistakes' ? 'text-[#C2410C] font-bold' : 'text-[#8E8A81]'
                     }`}
                   >
                     mistakes only ({practiceResult.fullMistakes + practiceResult.halfMistakes})
@@ -841,8 +852,8 @@ export const TypingArena: React.FC = () => {
               <div
                 className={`p-5 border font-mono text-sm leading-loose flex flex-wrap gap-x-2.5 gap-y-2 ${
                   darkTheme
-                    ? 'bg-[#141517] border-white/10'
-                    : 'bg-[#FAF9F5] border-[#141517]/15'
+                    ? 'bg-[#1C1C1F] border-white/10'
+                    : 'bg-[#FCFBF8] border-[#1C1C1F]/15'
                 }`}
               >
                 {practiceResult.tokens
@@ -873,7 +884,7 @@ export const TypingArena: React.FC = () => {
                         <span
                           key={idx}
                           title={tok.reason}
-                          className="px-1 border-b-2 border-dashed border-[#D94E1F] text-[#D94E1F]"
+                          className="px-1 border-b-2 border-dashed border-[#C2410C] text-[#C2410C]"
                         >
                           [omit:{tok.expected}]
                         </span>
@@ -894,9 +905,9 @@ export const TypingArena: React.FC = () => {
                       <span
                         key={idx}
                         title={tok.reason}
-                        className="inline-flex items-baseline gap-1 px-1 border-b-2 border-[#D94E1F]"
+                        className="inline-flex items-baseline gap-1 px-1 border-b-2 border-[#C2410C]"
                       >
-                        <span className="line-through text-[#D94E1F]">{tok.typed}</span>
+                        <span className="line-through text-[#C2410C]">{tok.typed}</span>
                         <span className="text-emerald-400 font-bold">{tok.expected}</span>
                       </span>
                     )
@@ -910,8 +921,8 @@ export const TypingArena: React.FC = () => {
                 onClick={() => resetSession()}
                 className={`px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer border border-b-[3px] active:translate-y-[1px] ${
                   darkTheme
-                    ? 'bg-[#2A2C32] text-[#F5F3EE] border-[#3D4048] border-b-[#111214]'
-                    : 'bg-white text-[#141517] border-[#D5D0C5] border-b-[#B5AFA2]'
+                    ? 'bg-[#2A2C32] text-[#F7F4EE] border-[#3D4048] border-b-[#111214]'
+                    : 'bg-white text-[#1C1C1F] border-[#D5D0C5] border-b-[#B5AFA2]'
                 }`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -919,7 +930,7 @@ export const TypingArena: React.FC = () => {
               </button>
               <button
                 onClick={() => resetSession((practicePassageIdx + 1) % PRACTICE_PASSAGES.length)}
-                className="px-5 py-2.5 rounded-lg bg-[#D94E1F] hover:bg-[#E55828] text-white border border-[#F0683A] border-b-[3px] border-b-[#9E320F] active:translate-y-[1px] font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white border border-[#EA580C] border-b-[3px] border-b-[#7C2D12] active:translate-y-[1px] font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer"
               >
                 <Shuffle className="w-3.5 h-3.5" />
                 <span>Next Passage</span>
@@ -935,8 +946,8 @@ export const TypingArena: React.FC = () => {
                 <span
                   className={`text-3xl sm:text-4xl font-bold tabular-nums tracking-tight ${
                     remainingSeconds <= 15 && hasStarted
-                      ? 'text-[#D94E1F] animate-pulse'
-                      : 'text-[#D94E1F]'
+                      ? 'text-[#C2410C] animate-pulse'
+                      : 'text-[#C2410C]'
                   }`}
                 >
                   {formatClock(remainingSeconds)}
@@ -965,7 +976,7 @@ export const TypingArena: React.FC = () => {
 
               <div className="flex items-center gap-3 font-mono text-xs">
                 {blockedKeyNotice && (
-                  <span className="text-[#D94E1F] font-bold">{blockedKeyNotice}</span>
+                  <span className="text-[#C2410C] font-bold">{blockedKeyNotice}</span>
                 )}
 
                 {isPracticeMode && (
@@ -975,7 +986,7 @@ export const TypingArena: React.FC = () => {
                     className={`px-3 py-1.5 rounded border transition-colors flex items-center gap-1.5 cursor-pointer ${
                       darkTheme
                         ? 'border-white/15 text-[#A8A49B] hover:text-white'
-                        : 'border-[#141517]/20 text-[#5E5C56] hover:text-[#141517]'
+                        : 'border-[#1C1C1F]/20 text-[#5E5C56] hover:text-[#1C1C1F]'
                     }`}
                   >
                     <RotateCcw className="w-3 h-3" />
@@ -988,7 +999,7 @@ export const TypingArena: React.FC = () => {
                     type="button"
                     onClick={() => finishAttempt()}
                     disabled={isSubmitting}
-                    className="px-4 py-1.5 rounded-lg bg-[#D94E1F] hover:bg-[#E55828] text-white border border-[#F0683A] border-b-[3px] border-b-[#9E320F] active:translate-y-[1px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    className="px-4 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white border border-[#EA580C] border-b-[3px] border-b-[#7C2D12] active:translate-y-[1px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     <Send className="w-3 h-3" />
                     <span>{isSubmitting ? 'saving...' : 'finish'}</span>
@@ -998,14 +1009,14 @@ export const TypingArena: React.FC = () => {
             </div>
 
             {submitError && (
-              <div className="p-4 border border-[#D94E1F]/50 bg-[#D94E1F]/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#D94E1F]">
+              <div className="p-4 border border-[#C2410C]/50 bg-[#C2410C]/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                <div className="flex items-center gap-2 text-[#C2410C]">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
                   <span>{submitError}</span>
                 </div>
                 <button
                   onClick={handleRetrySubmit}
-                  className="px-3.5 py-1.5 bg-[#D94E1F] text-white font-bold cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#C2410C] text-white font-bold cursor-pointer"
                 >
                   Retry Save
                 </button>
@@ -1026,7 +1037,7 @@ export const TypingArena: React.FC = () => {
                   onPaste={(e) => e.preventDefault()}
                   onDrop={(e) => e.preventDefault()}
                   onCopy={(e) => e.preventDefault()}
-                  onFocus={() => setIsFocused(true)}
+                  onFocus={focusTypingInput}
                   onBlur={() => setIsFocused(false)}
                   autoFocus
                   autoComplete="off"
@@ -1034,12 +1045,12 @@ export const TypingArena: React.FC = () => {
                   autoCapitalize="off"
                   spellCheck={false}
                   aria-label="Typing input area"
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-text resize-none z-10"
+                  className="sr-only pointer-events-none"
                 />
 
                 <div
                   ref={flowContainerRef}
-                  className={`relative h-56 sm:h-64 overflow-hidden font-mono tracking-normal flex flex-wrap content-start gap-x-[0.55em] gap-y-2 ${fontClass} ${
+                  className={`relative h-56 sm:h-64 pt-1 overflow-hidden font-mono tracking-normal flex flex-wrap content-start gap-x-[0.55em] gap-y-2 ${fontClass} ${
                     !isFocused ? 'blur-[3px] opacity-40 transition-all' : 'transition-all'
                   }`}
                 >
@@ -1061,7 +1072,7 @@ export const TypingArena: React.FC = () => {
                         ref={isCurrentWord ? activeWordRef : undefined}
                         className={`relative inline-flex items-center ${
                           isWordIncorrect
-                            ? 'underline decoration-[#D94E1F] decoration-2 underline-offset-4'
+                            ? 'underline decoration-[#EF4444] decoration-2 underline-offset-4'
                             : ''
                         }`}
                       >
@@ -1076,9 +1087,11 @@ export const TypingArena: React.FC = () => {
                               colorClass =
                                 typedChar === char
                                   ? darkTheme
-                                    ? 'text-[#F5F3EE]'
-                                    : 'text-[#141517]'
-                                  : 'text-[#D94E1F]'
+                                    ? 'text-[#F7F4EE]'
+                                    : 'text-[#1C1C1F]'
+                                  : darkTheme
+                                    ? 'text-[#F87171]'
+                                    : 'text-[#DC2626]'
                             } else {
                               colorClass = darkTheme ? 'text-[#C8C4BA]' : 'text-[#3D3C38]'
                             }
@@ -1087,7 +1100,7 @@ export const TypingArena: React.FC = () => {
                           return (
                             <span key={cIdx} className={`relative ${colorClass}`}>
                               {isCursorHere && isFocused && (
-                                <span className="absolute -left-[1.5px] top-[12%] h-[78%] w-[2.5px] bg-[#D94E1F] rounded-full animate-pulse" />
+                                <span className="absolute -left-[1.5px] top-[12%] h-[78%] w-[2px] bg-[#C2410C] rounded-full animate-caret" />
                               )}
                               {char}
                             </span>
@@ -1098,7 +1111,13 @@ export const TypingArena: React.FC = () => {
                           extraChars.split('').map((eChar, eIdx) => (
                             <span
                               key={`extra_${eIdx}`}
-                              className={highlightLiveErrors ? 'text-[#9E320F]' : 'text-[#8E8A81]'}
+                              className={
+                                highlightLiveErrors
+                                  ? darkTheme
+                                    ? 'text-[#EF4444]/85'
+                                    : 'text-[#B91C1C]'
+                                  : 'text-[#8E8A81]'
+                              }
                             >
                               {eChar}
                             </span>
@@ -1107,7 +1126,7 @@ export const TypingArena: React.FC = () => {
                         {isCurrentWord &&
                           isFocused &&
                           (typedWord?.length || 0) >= refWord.length && (
-                            <span className="inline-block ml-[1px] h-[0.95em] w-[2.5px] bg-[#D94E1F] rounded-full animate-pulse align-middle" />
+                            <span className="inline-block ml-[1px] h-[0.95em] w-[2px] bg-[#C2410C] rounded-full animate-caret align-middle" />
                           )}
                       </span>
                     )
@@ -1119,8 +1138,8 @@ export const TypingArena: React.FC = () => {
                     onClick={focusTypingInput}
                     className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer"
                   >
-                    <div className="px-5 py-2.5 bg-[#141517] border border-[#D94E1F] text-[#F5F3EE] font-mono text-xs font-semibold flex items-center gap-2">
-                      <Keyboard className="w-4 h-4 text-[#D94E1F]" />
+                    <div className="px-5 py-2.5 bg-[#1C1C1F] border border-[#C2410C] text-[#F7F4EE] font-mono text-xs font-semibold flex items-center gap-2">
+                      <Keyboard className="w-4 h-4 text-[#C2410C]" />
                       <span>Click to resume focus</span>
                     </div>
                   </div>
@@ -1134,8 +1153,8 @@ export const TypingArena: React.FC = () => {
                     fontSize === 'sm' ? 'text-base' : fontSize === 'lg' ? 'text-xl' : 'text-lg'
                   } ${
                     darkTheme
-                      ? 'bg-[#141517] border-white/15 text-[#E6E2D8]'
-                      : 'bg-[#FAF9F5] border-[#141517]/20 text-[#141517]'
+                      ? 'bg-[#1C1C1F] border-white/15 text-[#E6E2D8]'
+                      : 'bg-[#FCFBF8] border-[#1C1C1F]/20 text-[#1C1C1F]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3 pb-2 border-b border-current/10 font-mono text-[10px] uppercase tracking-widest opacity-60">
@@ -1153,11 +1172,11 @@ export const TypingArena: React.FC = () => {
                       let cls = ''
                       if (isCurrent) {
                         cls = darkTheme
-                          ? 'bg-[#D94E1F]/25 text-white px-1'
-                          : 'bg-[#D94E1F]/15 text-[#141517] px-1 font-bold'
+                          ? 'bg-[#C2410C]/25 text-white px-1'
+                          : 'bg-[#C2410C]/15 text-[#1C1C1F] px-1 font-bold'
                       } else if (isCompleted) {
                         if (highlightLiveErrors) {
-                          cls = typedWord === word ? 'text-emerald-500' : 'text-[#D94E1F] underline'
+                          cls = typedWord === word ? 'text-emerald-500' : 'text-[#C2410C] underline'
                         } else {
                           cls = 'opacity-45'
                         }
@@ -1187,12 +1206,12 @@ export const TypingArena: React.FC = () => {
                   spellCheck={false}
                   rows={6}
                   placeholder="Begin typing passage word-for-word..."
-                  className={`w-full border p-5 font-mono focus:outline-none focus:border-[#D94E1F] resize-none ${
+                  className={`w-full border p-5 font-mono focus:outline-none focus:border-[#C2410C] resize-none ${
                     fontSize === 'sm' ? 'text-base' : fontSize === 'lg' ? 'text-xl' : 'text-lg'
                   } ${
                     darkTheme
                       ? 'bg-[#111214] border-white/15 text-white placeholder-[#5A5D66]'
-                      : 'bg-white border-[#141517]/20 text-[#141517] placeholder-[#A8A49B]'
+                      : 'bg-white border-[#1C1C1F]/20 text-[#1C1C1F] placeholder-[#A8A49B]'
                   }`}
                 />
               </div>
@@ -1201,19 +1220,19 @@ export const TypingArena: React.FC = () => {
             {/* Quiet Bottom Instrumentation Footer */}
             <div
               className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] ${
-                darkTheme ? 'border-white/10 text-[#6F6C65]' : 'border-[#141517]/10 text-[#78746C]'
+                darkTheme ? 'border-white/10 text-[#6F6C65]' : 'border-[#1C1C1F]/10 text-[#78746C]'
               }`}
             >
               <div className="flex items-center gap-5">
                 {!hasStarted && (
-                  <span className="text-[#D94E1F] font-semibold">
+                  <span className="text-[#C2410C] font-semibold">
                     awaiting first keystroke to start clock
                   </span>
                 )}
                 <span>keys: {typedText.length}</span>
                 <span>backspaces: {backspaceCount}</span>
                 {!highlightLiveErrors && (
-                  <span className="text-[#D94E1F]">blind exam mode</span>
+                  <span className="text-[#C2410C]">blind exam mode</span>
                 )}
               </div>
               {isPracticeMode && (
