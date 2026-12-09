@@ -2,22 +2,18 @@ import React, { useEffect, useState, useMemo } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import confetti from 'canvas-confetti'
 import {
-  Award,
   CheckCircle2,
   XCircle,
-  Clock,
-  Target,
   ArrowLeft,
   RotateCcw,
   BookOpen,
   Check,
   X,
   Lightbulb,
-  Sparkles,
   ShieldAlert,
   History,
   ChevronRight,
-  TrendingUp
+  Target
 } from 'lucide-react'
 import { fetchAttemptDetails, isAttemptAccessGranted, fetchStudentAttempts, grantAttemptAccess } from '../../services/testService'
 import { MockTest, TestQuestion, TestAttempt } from '../../types/test'
@@ -42,35 +38,15 @@ export const TestResult: React.FC = () => {
   // Anti-Copy and Content Protection
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Prevent Ctrl+C / Cmd+C (Copy)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+      if ((e.ctrlKey || e.metaKey) && ['c', 'u', 'p', 's'].includes(e.key.toLowerCase())) {
         e.preventDefault()
       }
-      // Prevent Ctrl+U / Cmd+U (View source)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
-        e.preventDefault()
-      }
-      // Prevent Ctrl+P / Cmd+P (Print to PDF)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
-        e.preventDefault()
-      }
-      // Prevent Ctrl+S / Cmd+S (Save webpage)
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-        e.preventDefault()
-      }
-      // Prevent F12 / DevTools
       if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'i')) {
         e.preventDefault()
       }
     }
-
-    const preventContext = (e: MouseEvent) => {
-      e.preventDefault()
-    }
-
-    const preventCopy = (e: ClipboardEvent) => {
-      e.preventDefault()
-    }
+    const preventContext = (e: MouseEvent) => e.preventDefault()
+    const preventCopy = (e: ClipboardEvent) => e.preventDefault()
 
     window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('contextmenu', preventContext)
@@ -89,20 +65,18 @@ export const TestResult: React.FC = () => {
       return
     }
 
-    // 1. Block opening via copied URL in a new window / tab / incognito
     if (!isAttemptAccessGranted(attemptId)) {
       setAccessDeniedReason(
-        'Direct URL access is blocked to protect test integrity and prevent question sharing. Opening test solutions by copying the URL into another window or tab is restricted. Please view your results directly from your "My Attempts" section.'
+        'Direct URL access is blocked to protect test integrity and prevent question sharing. Please open your results directly from the Examination History section.'
       )
       setIsLoading(false)
       return
     }
 
-    // 2. Wait for auth initialization
     if (authLoading) return
 
     if (!user) {
-      setAccessDeniedReason('Authentication Required. Please sign in to your account to view this examination attempt.')
+      setAccessDeniedReason('Please sign in to your student account to view this examination attempt.')
       setIsLoading(false)
       return
     }
@@ -112,9 +86,8 @@ export const TestResult: React.FC = () => {
         setIsLoading(true)
         const data = await fetchAttemptDetails(attemptId!)
 
-        // 4. Verify that this attempt belongs to the logged-in student
         if (!user || data.attempt.user_id !== user.id) {
-          setAccessDeniedReason('Access Denied. You do not have permission to view another student\'s examination attempt.')
+          setAccessDeniedReason('Access denied. You do not have permission to view another student attempt.')
           return
         }
 
@@ -122,7 +95,6 @@ export const TestResult: React.FC = () => {
         setTest(data.test)
         setQuestions(data.questions)
 
-        // Load all attempts made by this student for this specific test
         try {
           const userAttempts = await fetchStudentAttempts(user.id)
           const testAttempts = userAttempts
@@ -133,18 +105,17 @@ export const TestResult: React.FC = () => {
           console.error('Failed to load all student attempts for test:', attErr)
         }
 
-        // If score is >= 40%, trigger celebratory confetti
         const pct = (data.attempt.score / data.attempt.total_marks) * 100
         if (pct >= 40) {
           confetti({
-            particleCount: 80,
-            spread: 70,
+            particleCount: 70,
+            spread: 65,
             origin: { y: 0.6 },
           })
         }
       } catch (err) {
         console.error('Failed to load attempt details:', err)
-        setAccessDeniedReason('Unable to load attempt details. You may not be authorized to view this record.')
+        setAccessDeniedReason('Unable to load attempt details.')
       } finally {
         setIsLoading(false)
       }
@@ -152,14 +123,12 @@ export const TestResult: React.FC = () => {
     load()
   }, [attemptId, user, authLoading, navigate])
 
-  // Unique sections
   const sections = useMemo(() => {
     const set = new Set(['All'])
     questions.forEach((q) => set.add(q.section_name || 'General'))
     return Array.from(set)
   }, [questions])
 
-  // Section-wise breakdown calculation
   const sectionAnalytics = useMemo(() => {
     if (!attempt || !questions.length) return []
 
@@ -192,7 +161,6 @@ export const TestResult: React.FC = () => {
     }))
   }, [attempt, questions, test])
 
-  // Filtered questions for solutions tab
   const filteredSolutionQuestions = useMemo(() => {
     if (!attempt) return []
 
@@ -219,20 +187,20 @@ export const TestResult: React.FC = () => {
 
   if (accessDeniedReason) {
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-paper-light flex items-center justify-center p-4">
-        <div className="academic-card max-w-md w-full p-8 text-center space-y-5 shadow-xl border border-slate-200">
-          <div className="w-16 h-16 rounded-3xl bg-red-50 text-red-600 flex items-center justify-center mx-auto border border-red-200">
-            <ShieldAlert className="w-8 h-8" />
+      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] flex items-center justify-center p-4">
+        <div className="academic-card max-w-md w-full p-8 text-center space-y-5">
+          <div className="w-12 h-12 rounded-xl bg-[#FEF2F2] text-[#B91C1C] flex items-center justify-center mx-auto border border-[#B91C1C]/20">
+            <ShieldAlert className="w-6 h-6" strokeWidth={1.5} />
           </div>
           <div>
-            <h2 className="font-heading font-black text-xl text-slate-900">Access Restricted</h2>
-            <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">{accessDeniedReason}</p>
+            <h2 className="font-heading font-semibold text-xl text-[#18181B]">Access restricted</h2>
+            <p className="text-xs sm:text-sm text-[#52504A] mt-2 leading-relaxed">{accessDeniedReason}</p>
           </div>
           <button
             onClick={() => navigate('/tests')}
-            className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-md active:scale-98 cursor-pointer"
+            className="w-full h-10 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] text-xs font-medium transition-colors cursor-pointer"
           >
-            Go to Tests & My Attempts
+            Go to mock tests
           </button>
         </div>
       </div>
@@ -241,10 +209,10 @@ export const TestResult: React.FC = () => {
 
   if (isLoading || !attempt || !test) {
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-paper-light flex items-center justify-center">
+      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-slate-900 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-semibold text-slate-600">Generating Comprehensive Scorecard...</p>
+          <div className="w-8 h-8 border-2 border-[#18181B] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-mono text-[#52504A]">Generating performance scorecard...</p>
         </div>
       </div>
     )
@@ -257,61 +225,61 @@ export const TestResult: React.FC = () => {
   const isLatestAttempt = allAttempts.length > 0 && attempt.id === allAttempts[allAttempts.length - 1].id
 
   return (
-    <div className="min-h-screen bg-paper-light text-slate-900 pt-20 sm:pt-24 pb-20 select-none">
-      {/* Top Banner Header */}
-      <section className="py-8 bg-white border-b border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => navigate('/tests')}
-                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-                title="Back to Tests"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
-                    Performance Scorecard
-                  </span>
-                  {allAttempts.length > 1 && (
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded border border-indigo-200">
-                      Attempt #{currentAttemptNumber} of {allAttempts.length} {isLatestAttempt && '(Latest Attempt)'}
-                    </span>
-                  )}
-                </div>
-                <h1 className="font-heading font-black text-2xl sm:text-3xl text-slate-950 mt-1">
-                  {test.title}
-                </h1>
-              </div>
-            </div>
-
-            <Link
-              to={`/tests/${test.id}`}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-primary text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all"
+    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20 select-none">
+      {/* Header */}
+      <section className="py-8 bg-[#FCFBF8] border-b border-[#18181B]/10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <button
+              onClick={() => navigate('/tests')}
+              className="p-2 rounded-lg bg-[#EFEBE2] hover:bg-[#18181B] hover:text-[#F7F4EE] text-[#18181B] transition-colors mt-0.5 cursor-pointer"
+              title="Back to tests"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-accent-gold" />
-              <span>Retake Examination</span>
-            </Link>
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap font-mono text-xs">
+                <span className="text-[#15803D]">Performance scorecard</span>
+                {allAttempts.length > 1 && (
+                  <>
+                    <span className="text-[#736E66]">&bull;</span>
+                    <span className="text-[#B45309]">
+                      Attempt #{currentAttemptNumber} of {allAttempts.length} {isLatestAttempt && '(Latest)'}
+                    </span>
+                  </>
+                )}
+              </div>
+              <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+                {test.title}
+              </h1>
+            </div>
           </div>
+
+          <Link
+            to={`/tests/${test.id}`}
+            className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors shrink-0"
+          >
+            <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Retake examination</span>
+          </Link>
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        {/* Attempt Quick-Switcher Banner (if multiple attempts) */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        {/* Attempt Switcher */}
         {allAttempts.length > 1 && (
-          <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div className="academic-card p-5 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-accent-gold" />
-                <span className="text-xs font-bold text-slate-900">Switch Between Your Attempts:</span>
-                <span className="text-[11px] text-slate-500 font-medium">({allAttempts.length} total recorded)</span>
+                <History className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+                <span className="text-xs font-semibold text-[#18181B]">
+                  Switch between your attempts ({allAttempts.length})
+                </span>
               </div>
-              <span className="text-[11px] text-slate-400">Click any attempt to view its full scorecard & solutions</span>
+              <span className="text-xs text-[#736E66]">Select an attempt to inspect its scorecard and solutions</span>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
               {allAttempts.map((att, idx) => {
                 const isCurrent = att.id === attempt.id
                 const isLatest = idx === allAttempts.length - 1
@@ -324,23 +292,21 @@ export const TestResult: React.FC = () => {
                         navigate(`/tests/result/${att.id}`)
                       }
                     }}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer border ${
                       isCurrent
-                        ? 'bg-slate-900 text-white shadow-sm ring-2 ring-primary/40'
-                        : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
+                        ? 'bg-[#18181B] text-[#F7F4EE] border-[#18181B]'
+                        : 'bg-[#F7F4EE] hover:bg-[#EFEBE2] text-[#18181B] border-[#18181B]/12'
                     }`}
                   >
-                    <span>Attempt #{idx + 1}: <strong className={isCurrent ? 'text-accent-gold' : 'text-slate-900'}>{att.score}/{att.total_marks}</strong></span>
-                    <span className="text-[10px] text-slate-400">({att.accuracy_percentage}%)</span>
+                    <span className="font-mono tabular-nums">
+                      #{idx + 1}: <strong>{att.score}/{att.total_marks}</strong> ({att.accuracy_percentage}%)
+                    </span>
                     {isLatest && (
-                      <span className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-wider ${
-                        isCurrent ? 'bg-amber-400 text-slate-950' : 'bg-indigo-100 text-indigo-700'
+                      <span className={`font-mono text-[11px] px-1.5 py-0.5 rounded ${
+                        isCurrent ? 'bg-[#B45309] text-white' : 'bg-[#EFEBE2] text-[#B45309]'
                       }`}>
                         Latest
                       </span>
-                    )}
-                    {isCurrent && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     )}
                   </button>
                 )
@@ -349,149 +315,121 @@ export const TestResult: React.FC = () => {
           </div>
         )}
 
-        {/* 3 Primary Score Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          {/* Total Marks */}
-          <div className="academic-card p-5 flex items-center gap-4">
-            <div className="p-3 rounded-2xl bg-slate-900 text-white shrink-0">
-              <Award className="w-7 h-7 text-accent-gold" />
+        {/* Primary Metrics Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="academic-card p-5 space-y-1">
+            <p className="font-mono text-xs text-[#736E66]">Final score</p>
+            <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
+              <span className="text-3xl font-semibold text-[#18181B]">{attempt.score}</span>
+              <span className="text-sm text-[#736E66]">/ {attempt.total_marks}</span>
             </div>
-            <div>
-              <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Final Score</p>
-              <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-3xl font-heading font-black text-slate-950">{attempt.score}</span>
-                <span className="text-xs text-slate-400 font-medium">/ {attempt.total_marks}</span>
-              </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Overall: {scorePct}%</p>
-            </div>
+            <p className="font-mono text-xs text-[#52504A] tabular-nums">Overall {scorePct}%</p>
           </div>
 
-          {/* Correct Count */}
-          <div className="academic-card p-5 flex items-center gap-4">
-            <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-700 shrink-0 border border-emerald-200">
-              <CheckCircle2 className="w-7 h-7" />
+          <div className="academic-card p-5 space-y-1">
+            <p className="font-mono text-xs text-[#736E66]">Correct answers</p>
+            <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
+              <span className="text-3xl font-semibold text-[#15803D]">{attempt.correct_count}</span>
+              <span className="text-sm text-[#736E66]">/ {attempt.total_questions} Qs</span>
             </div>
-            <div>
-              <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Correct Answers</p>
-              <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-3xl font-heading font-black text-emerald-700">
-                  {attempt.correct_count}
-                </span>
-                <span className="text-xs text-slate-400 font-medium">/ {attempt.total_questions} Qs</span>
-              </div>
-              <p className="text-[11px] text-emerald-700 font-bold mt-0.5">
-                +{(attempt.correct_count * (test.positive_marks || 1)).toFixed(1)} marks earned
-              </p>
-            </div>
-          </div>
-
-          {/* Incorrect Count */}
-          <div className="academic-card p-5 flex items-center gap-4">
-            <div className="p-3 rounded-2xl bg-red-50 text-red-600 shrink-0 border border-red-200">
-              <XCircle className="w-7 h-7" />
-            </div>
-            <div>
-              <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Incorrect Answers</p>
-              <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-3xl font-heading font-black text-red-600">
-                  {attempt.incorrect_count}
-                </span>
-                <span className="text-xs text-slate-400 font-medium">/ {attempt.total_questions} Qs</span>
-              </div>
-              <p className="text-[11px] text-red-600 font-bold mt-0.5">
-                -{(attempt.incorrect_count * (test.negative_marks || 0.25)).toFixed(1)} marks deducted
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Secondary Metrics Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          <div className="academic-card p-3.5 text-center">
-            <p className="text-[11px] text-slate-400 font-semibold uppercase">Accuracy Rate</p>
-            <p className="text-lg font-heading font-bold text-slate-900 mt-0.5">{attempt.accuracy_percentage}%</p>
-          </div>
-
-          <div className="academic-card p-3.5 text-center">
-            <p className="text-[11px] text-slate-400 font-semibold uppercase">Time Taken</p>
-            <p className="text-lg font-heading font-bold text-slate-900 mt-0.5">{formatTime(attempt.time_taken_seconds)}</p>
-          </div>
-
-          <div className="academic-card p-3.5 text-center">
-            <p className="text-[11px] text-slate-400 font-semibold uppercase">Total Attempted</p>
-            <p className="text-lg font-heading font-bold text-emerald-700 mt-0.5">
-              {attemptedCount} <span className="text-xs text-slate-400 font-normal">/{attempt.total_questions}</span>
+            <p className="font-mono text-xs text-[#15803D] tabular-nums">
+              +{(attempt.correct_count * (test.positive_marks || 1)).toFixed(1)} marks
             </p>
           </div>
 
-          <div className="academic-card p-3.5 text-center">
-            <p className="text-[11px] text-slate-400 font-semibold uppercase">Unattempted</p>
-            <p className="text-lg font-heading font-bold text-slate-500 mt-0.5">{attempt.unattempted_count}</p>
+          <div className="academic-card p-5 space-y-1">
+            <p className="font-mono text-xs text-[#736E66]">Incorrect answers</p>
+            <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
+              <span className="text-3xl font-semibold text-[#B91C1C]">{attempt.incorrect_count}</span>
+              <span className="text-sm text-[#736E66]">/ {attempt.total_questions} Qs</span>
+            </div>
+            <p className="font-mono text-xs text-[#B91C1C] tabular-nums">
+              -{(attempt.incorrect_count * (test.negative_marks || 0.25)).toFixed(1)} marks
+            </p>
+          </div>
+        </div>
+
+        {/* Secondary Metrics Ledger */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#18181B]/12 rounded-xl bg-[#FCFBF8] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono">
+          <div className="p-4">
+            <p className="text-xs text-[#736E66]">Accuracy</p>
+            <p className="text-lg font-semibold text-[#18181B] mt-0.5 tabular-nums">{attempt.accuracy_percentage}%</p>
+          </div>
+          <div className="p-4">
+            <p className="text-xs text-[#736E66]">Time taken</p>
+            <p className="text-lg font-semibold text-[#18181B] mt-0.5 tabular-nums">{formatTime(attempt.time_taken_seconds)}</p>
+          </div>
+          <div className="p-4">
+            <p className="text-xs text-[#736E66]">Attempted</p>
+            <p className="text-lg font-semibold text-[#15803D] mt-0.5 tabular-nums">
+              {attemptedCount} <span className="text-xs text-[#736E66] font-normal">/{attempt.total_questions}</span>
+            </p>
+          </div>
+          <div className="p-4">
+            <p className="text-xs text-[#736E66]">Unattempted</p>
+            <p className="text-lg font-semibold text-[#52504A] mt-0.5 tabular-nums">{attempt.unattempted_count}</p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-200 mb-6">
+        <div className="flex items-center gap-6 border-b border-[#18181B]/12">
           <button
             onClick={() => setActiveTab('analysis')}
-            className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'analysis'
-                ? 'border-slate-900 text-slate-900'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
+            className={`relative pb-3 text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer ${
+              activeTab === 'analysis' ? 'text-[#18181B]' : 'text-[#52504A] hover:text-[#18181B]'
             }`}
           >
-            <Target className="w-4 h-4 text-accent-gold" />
-            <span>Review & Analysis {allAttempts.length > 0 && `(${allAttempts.length} Attempts)`}</span>
+            <Target className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+            <span>Review &amp; analysis {allAttempts.length > 0 && `(${allAttempts.length})`}</span>
+            {activeTab === 'analysis' && (
+              <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#B45309]" />
+            )}
           </button>
 
           <button
             onClick={() => setActiveTab('solutions')}
-            className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'solutions'
-                ? 'border-slate-900 text-slate-900'
-                : 'border-transparent text-slate-500 hover:text-slate-700'
+            className={`relative pb-3 text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer ${
+              activeTab === 'solutions' ? 'text-[#18181B]' : 'text-[#52504A] hover:text-[#18181B]'
             }`}
           >
-            <BookOpen className="w-4 h-4 text-accent-gold" />
-            <span>Question Solutions & Keys ({questions.length})</span>
+            <BookOpen className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+            <span>Solutions &amp; keys ({questions.length})</span>
+            {activeTab === 'solutions' && (
+              <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#B45309]" />
+            )}
           </button>
         </div>
 
-        {/* Tab 1: All Attempts Marks Table + Section Breakdown */}
+        {/* Tab 1: Attempts + Sectional Table */}
         {activeTab === 'analysis' && (
-          <div className="space-y-6 mb-12">
-            {/* All Attempts Performance Comparison Table */}
-            <div className="academic-card p-6 sm:p-7">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-amber-50 text-accent-gold">
-                    <History className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-base text-slate-900">
-                      All Examination Attempts & Marks Record
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Detailed mark sheet of all {allAttempts.length} attempt(s) taken by you for this examination
-                    </p>
-                  </div>
+          <div className="space-y-6">
+            <div className="academic-card p-6">
+              <div className="flex items-center gap-2.5 mb-4">
+                <History className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+                <div>
+                  <h3 className="font-heading font-semibold text-base text-[#18181B]">
+                    All examination attempts
+                  </h3>
+                  <p className="text-xs text-[#52504A]">
+                    Marks breakdown across {allAttempts.length} attempt(s) for this examination
+                  </p>
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto border border-[#18181B]/10 rounded-lg">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                    <tr className="bg-[#EFEBE2] text-[#52504A] font-medium border-b border-[#18181B]/10">
                       <th className="py-3 px-4">Attempt</th>
                       <th className="py-3 px-4">Score</th>
-                      <th className="py-3 px-4">Correct / Incorrect</th>
+                      <th className="py-3 px-4">Correct / incorrect</th>
                       <th className="py-3 px-4 text-center">Accuracy</th>
-                      <th className="py-3 px-4 text-center">Time Taken</th>
-                      <th className="py-3 px-4">Submitted Date</th>
-                      <th className="py-3 px-4 text-right">Solutions & Review</th>
+                      <th className="py-3 px-4 text-center">Time</th>
+                      <th className="py-3 px-4">Submitted</th>
+                      <th className="py-3 px-4 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#18181B]/10">
                     {allAttempts.map((att, idx) => {
                       const isCurrent = att.id === attempt.id
                       const isLatest = idx === allAttempts.length - 1
@@ -501,53 +439,48 @@ export const TestResult: React.FC = () => {
                       return (
                         <tr
                           key={att.id}
-                          className={`transition-colors ${
-                            isCurrent ? 'bg-amber-50/50 font-semibold' : 'hover:bg-slate-50'
-                          }`}
+                          className={isCurrent ? 'bg-[#FDF8F2]' : 'hover:bg-[#F7F4EE]'}
                         >
-                          <td className="py-3.5 px-4 font-bold text-slate-900">
+                          <td className="py-3.5 px-4 font-medium text-[#18181B]">
                             <div className="flex items-center gap-2">
-                              <span>Attempt #{idx + 1}</span>
+                              <span className="font-mono">#{idx + 1}</span>
                               {isLatest && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 uppercase">
+                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#EFEBE2] text-[#B45309]">
                                   Latest
                                 </span>
                               )}
                               {isCurrent && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#EDF5EE] text-[#15803D]">
                                   Viewing
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 font-mono font-bold text-slate-900">
-                            <span className="text-sm">{att.score}</span>{' '}
-                            <span className="text-slate-400 font-normal">/{att.total_marks}</span>
-                            <span className="ml-1 text-[11px] text-slate-500 font-normal">
+                          <td className="py-3.5 px-4 font-mono font-semibold text-[#18181B] tabular-nums">
+                            {att.score} <span className="text-[#736E66] font-normal">/{att.total_marks}</span>
+                            <span className="ml-1.5 text-[#52504A] font-normal">
                               ({((att.score / att.total_marks) * 100).toFixed(1)}%)
                             </span>
                           </td>
-                          <td className="py-3.5 px-4">
-                            <span className="text-emerald-700 font-bold">+{att.correct_count}</span>
+                          <td className="py-3.5 px-4 font-mono tabular-nums">
+                            <span className="text-[#15803D]">+{att.correct_count}</span>
                             {' / '}
-                            <span className="text-red-600 font-bold">-{att.incorrect_count}</span>
-                            <span className="text-slate-400 ml-1">({att.unattempted_count} unattempted)</span>
+                            <span className="text-[#B91C1C]">-{att.incorrect_count}</span>
+                            <span className="text-[#736E66] ml-1.5">({att.unattempted_count} unattempted)</span>
                           </td>
-                          <td className="py-3.5 px-4 text-center">
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">
-                              {att.accuracy_percentage}%
-                            </span>
+                          <td className="py-3.5 px-4 text-center font-mono font-medium text-[#15803D] tabular-nums">
+                            {att.accuracy_percentage}%
                           </td>
-                          <td className="py-3.5 px-4 text-center font-mono text-slate-600">
+                          <td className="py-3.5 px-4 text-center font-mono text-[#52504A] tabular-nums">
                             {m}m {s}s
                           </td>
-                          <td className="py-3.5 px-4 text-slate-500">
+                          <td className="py-3.5 px-4 text-[#52504A] font-mono tabular-nums">
                             {new Date(att.submitted_at).toLocaleDateString()} {new Date(att.submitted_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             {isCurrent ? (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                                <CheckCircle2 className="w-3.5 h-3.5" /> Active Scorecard
+                              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D]">
+                                <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Active
                               </span>
                             ) : (
                               <button
@@ -555,10 +488,10 @@ export const TestResult: React.FC = () => {
                                   grantAttemptAccess(att.id)
                                   navigate(`/tests/result/${att.id}`)
                                 }}
-                                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-primary text-white font-bold transition-all text-[11px] cursor-pointer inline-flex items-center gap-1 shadow-2xs"
+                                className="px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] font-medium text-xs cursor-pointer inline-flex items-center gap-1 transition-colors"
                               >
-                                <span>Switch Attempt</span>
-                                <ChevronRight className="w-3 h-3 text-accent-gold" />
+                                <span>Switch</span>
+                                <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                               </button>
                             )}
                           </td>
@@ -570,67 +503,65 @@ export const TestResult: React.FC = () => {
               </div>
             </div>
 
-            {/* Section Performance Breakdown for Currently Viewed Attempt */}
-            <div className="academic-card p-6 sm:p-7">
-              <h3 className="font-heading font-bold text-base text-slate-900 mb-1">
-                Section-Wise Accuracy & Marks Distribution
+            <div className="academic-card p-6">
+              <h3 className="font-heading font-semibold text-base text-[#18181B] mb-1">
+                Section-wise accuracy &amp; marks
               </h3>
-              <p className="text-xs text-slate-500 mb-4">
-                Showing question breakdown for Attempt #{currentAttemptNumber} ({attempt.score}/{attempt.total_marks} marks)
+              <p className="text-xs text-[#52504A] mb-4">
+                Breakdown for attempt #{currentAttemptNumber} ({attempt.score}/{attempt.total_marks} marks)
               </p>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                    <th className="py-3 px-4">Section Name</th>
-                    <th className="py-3 px-4 text-center">Questions</th>
-                    <th className="py-3 px-4 text-center">Attempted</th>
-                    <th className="py-3 px-4 text-center">Correct</th>
-                    <th className="py-3 px-4 text-center">Incorrect</th>
-                    <th className="py-3 px-4 text-right">Net Marks</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {sectionAnalytics.map((sec, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70">
-                      <td className="py-3 px-4 font-bold text-slate-900">{sec.name}</td>
-                      <td className="py-3 px-4 text-center text-slate-600 font-mono">{sec.total}</td>
-                      <td className="py-3 px-4 text-center text-slate-600 font-mono">{sec.attempted}</td>
-                      <td className="py-3 px-4 text-center font-bold text-emerald-700 font-mono">+{sec.correct}</td>
-                      <td className="py-3 px-4 text-center font-bold text-red-600 font-mono">-{sec.incorrect}</td>
-                      <td className="py-3 px-4 text-right font-bold text-slate-900 font-mono">{sec.marks}</td>
+              <div className="overflow-x-auto border border-[#18181B]/10 rounded-lg">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="bg-[#EFEBE2] text-[#52504A] font-medium border-b border-[#18181B]/10">
+                      <th className="py-3 px-4">Section</th>
+                      <th className="py-3 px-4 text-center">Questions</th>
+                      <th className="py-3 px-4 text-center">Attempted</th>
+                      <th className="py-3 px-4 text-center">Correct</th>
+                      <th className="py-3 px-4 text-center">Incorrect</th>
+                      <th className="py-3 px-4 text-right">Net marks</th>
                     </tr>
-                  ))}
-                  <tr className="bg-slate-50 font-bold border-t border-slate-200">
-                    <td className="py-3 px-4 text-slate-900">Total Overall</td>
-                    <td className="py-3 px-4 text-center font-mono">{attempt.total_questions}</td>
-                    <td className="py-3 px-4 text-center font-mono">{attemptedCount}</td>
-                    <td className="py-3 px-4 text-center text-emerald-700 font-mono">+{attempt.correct_count}</td>
-                    <td className="py-3 px-4 text-center text-red-600 font-mono">-{attempt.incorrect_count}</td>
-                    <td className="py-3 px-4 text-right text-slate-900 font-mono">{attempt.score}</td>
-                  </tr>
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#18181B]/10">
+                    {sectionAnalytics.map((sec, idx) => (
+                      <tr key={idx}>
+                        <td className="py-3 px-4 font-medium text-[#18181B]">{sec.name}</td>
+                        <td className="py-3 px-4 text-center text-[#52504A] font-mono tabular-nums">{sec.total}</td>
+                        <td className="py-3 px-4 text-center text-[#52504A] font-mono tabular-nums">{sec.attempted}</td>
+                        <td className="py-3 px-4 text-center font-medium text-[#15803D] font-mono tabular-nums">+{sec.correct}</td>
+                        <td className="py-3 px-4 text-center font-medium text-[#B91C1C] font-mono tabular-nums">-{sec.incorrect}</td>
+                        <td className="py-3 px-4 text-right font-semibold text-[#18181B] font-mono tabular-nums">{sec.marks}</td>
+                      </tr>
+                    ))}
+                    <tr className="bg-[#EFEBE2]/60 font-semibold border-t border-[#18181B]/15">
+                      <td className="py-3 px-4 text-[#18181B]">Total</td>
+                      <td className="py-3 px-4 text-center font-mono tabular-nums">{attempt.total_questions}</td>
+                      <td className="py-3 px-4 text-center font-mono tabular-nums">{attemptedCount}</td>
+                      <td className="py-3 px-4 text-center text-[#15803D] font-mono tabular-nums">+{attempt.correct_count}</td>
+                      <td className="py-3 px-4 text-center text-[#B91C1C] font-mono tabular-nums">-{attempt.incorrect_count}</td>
+                      <td className="py-3 px-4 text-right text-[#18181B] font-mono tabular-nums">{attempt.score}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
         {/* Tab 2: Detailed Solutions */}
         {activeTab === 'solutions' && (
-          <div className="space-y-6 mb-12">
-            {/* Filter Controls */}
+          <div className="space-y-6">
             <div className="academic-card p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
                 {(['all', 'correct', 'incorrect', 'unattempted'] as const).map((filter) => (
                   <button
                     key={filter}
                     onClick={() => setSolutionFilter(filter)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${
                       solutionFilter === filter
-                        ? 'bg-primary-dark text-white shadow-2xs'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-[#18181B] text-[#F7F4EE]'
+                        : 'bg-[#EFEBE2] text-[#52504A] hover:text-[#18181B]'
                     }`}
                   >
                     {filter}
@@ -639,11 +570,11 @@ export const TestResult: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-slate-500 font-semibold">Section:</span>
+                <span className="text-[#52504A] font-medium">Section:</span>
                 <select
                   value={solutionSectionFilter}
                   onChange={(e) => setSolutionSectionFilter(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-primary bg-white"
+                  className="px-3 py-1.5 rounded-lg border border-[#18181B]/15 text-xs font-medium focus:outline-none focus:border-[#B45309] bg-[#F7F4EE]"
                 >
                   {sections.map((s) => (
                     <option key={s} value={s}>
@@ -654,10 +585,9 @@ export const TestResult: React.FC = () => {
               </div>
             </div>
 
-            {/* Questions List */}
             {filteredSolutionQuestions.length === 0 ? (
               <div className="text-center py-12 academic-card p-6">
-                <p className="text-xs text-slate-500">No questions match this filter criteria.</p>
+                <p className="text-sm text-[#52504A]">No questions match this filter.</p>
               </div>
             ) : (
               filteredSolutionQuestions.map((q) => {
@@ -668,72 +598,69 @@ export const TestResult: React.FC = () => {
                 const letters = ['A', 'B', 'C', 'D']
 
                 return (
-                  <div key={q.id} className="academic-card p-6 sm:p-7 space-y-4">
-                    {/* Header */}
-                    <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
+                  <div key={q.id} className="academic-card p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#18181B]/10 pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-[6px] bg-[#18181B] text-[#F7F4EE] font-mono font-medium text-xs flex items-center justify-center tabular-nums">
                           {globalIdx + 1}
                         </span>
-                        <span className="text-xs font-bold text-slate-700">
+                        <span className="text-xs font-medium text-[#52504A]">
                           {q.section_name || 'General'}
                         </span>
                       </div>
 
-                      <div>
+                      <div className="font-mono text-xs tabular-nums">
                         {!isAttempted ? (
-                          <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">
+                          <span className="px-2.5 py-1 rounded-[5px] bg-[#EFEBE2] text-[#52504A]">
                             Unattempted
                           </span>
                         ) : isCorrect ? (
-                          <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 flex items-center gap-1">
-                            <Check className="w-3.5 h-3.5" />
+                          <span className="px-2.5 py-1 rounded-[5px] bg-[#EDF5EE] text-[#15803D] border border-[#15803D]/20 inline-flex items-center gap-1 font-medium">
+                            <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                             <span>Correct (+{ans?.marks_awarded ?? (test.positive_marks || 1)})</span>
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-md bg-red-50 text-red-600 text-xs font-bold border border-red-200 flex items-center gap-1">
-                            <X className="w-3.5 h-3.5" />
+                          <span className="px-2.5 py-1 rounded-[5px] bg-[#FEF2F2] text-[#B91C1C] border border-[#B91C1C]/20 inline-flex items-center gap-1 font-medium">
+                            <X className="w-3.5 h-3.5" strokeWidth={1.75} />
                             <span>Incorrect ({ans?.marks_awarded ?? -(test.negative_marks || 0.25)})</span>
                           </span>
                         )}
                       </div>
                     </div>
 
-                    {/* Question text */}
-                    <div className="text-sm sm:text-base font-medium text-slate-900 leading-relaxed whitespace-pre-line">
+                    <div className="text-sm sm:text-base font-medium text-[#18181B] leading-relaxed whitespace-pre-line">
                       {q.question_text}
                     </div>
 
                     {q.question_image_url && (
-                      <div className="p-2 border border-slate-200 rounded-xl bg-slate-50 inline-block">
+                      <div className="p-2 border border-[#18181B]/12 rounded-lg bg-[#F7F4EE] inline-block">
                         <img src={q.question_image_url} alt="Question" className="max-h-52 rounded object-contain" />
                       </div>
                     )}
 
-                    {/* Options */}
                     <div className="space-y-2 pt-1">
                       {(q.options || []).map((opt, optIdx) => {
                         const isChosen = ans?.selected_option_index === optIdx
                         const isOfficialCorrect = q.correct_option_index === optIdx
 
-                        let borderClass = 'border-slate-200 bg-white'
-                        let badgeClass = 'bg-slate-100 text-slate-600'
+                        let borderClass = 'border-[#18181B]/12 bg-[#FCFBF8]'
+                        let badgeClass = 'bg-[#EFEBE2] text-[#52504A]'
                         let statusTag = null
 
                         if (isOfficialCorrect) {
-                          borderClass = 'border-emerald-500 bg-emerald-50/70 font-semibold'
-                          badgeClass = 'bg-emerald-600 text-white'
+                          borderClass = 'border-[#15803D]/40 bg-[#EDF5EE] font-medium'
+                          badgeClass = 'bg-[#15803D] text-white'
                           statusTag = (
-                            <span className="text-xs font-bold text-emerald-800 ml-auto flex items-center gap-1">
-                              <Check className="w-3.5 h-3.5" /> Correct Answer
+                            <span className="text-xs font-medium text-[#15803D] ml-auto flex items-center gap-1">
+                              <Check className="w-3.5 h-3.5" strokeWidth={1.75} /> Correct answer
                             </span>
                           )
                         } else if (isChosen && !isCorrect) {
-                          borderClass = 'border-red-300 bg-red-50/70 font-semibold'
-                          badgeClass = 'bg-red-600 text-white'
+                          borderClass = 'border-[#B91C1C]/40 bg-[#FEF2F2] font-medium'
+                          badgeClass = 'bg-[#B91C1C] text-white'
                           statusTag = (
-                            <span className="text-xs font-bold text-red-600 ml-auto flex items-center gap-1">
-                              <X className="w-3.5 h-3.5" /> Your Response
+                            <span className="text-xs font-medium text-[#B91C1C] ml-auto flex items-center gap-1">
+                              <X className="w-3.5 h-3.5" strokeWidth={1.75} /> Your response
                             </span>
                           )
                         }
@@ -741,28 +668,27 @@ export const TestResult: React.FC = () => {
                         return (
                           <div
                             key={optIdx}
-                            className={`p-3.5 rounded-xl border flex items-center gap-3 text-xs sm:text-sm ${borderClass}`}
+                            className={`p-3.5 rounded-lg border flex items-center gap-3 text-xs sm:text-sm ${borderClass}`}
                           >
                             <span
-                              className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${badgeClass}`}
+                              className={`w-6 h-6 rounded-[5px] flex items-center justify-center font-mono font-medium text-xs shrink-0 ${badgeClass}`}
                             >
                               {letters[optIdx]}
                             </span>
-                            <span className="text-slate-900 leading-normal">{opt}</span>
+                            <span className="text-[#18181B] leading-normal">{opt}</span>
                             {statusTag}
                           </div>
                         )
                       })}
                     </div>
 
-                    {/* Detailed Explanation */}
                     {q.explanation && (
-                      <div className="mt-3 p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-1 text-xs">
-                        <div className="flex items-center gap-1.5 font-bold text-amber-900">
-                          <Lightbulb className="w-4 h-4 text-accent-gold" />
-                          <span>Detailed Explanation:</span>
+                      <div className="p-4 rounded-lg bg-[#FDF8F2] border border-[#B45309]/25 space-y-1 text-xs sm:text-sm">
+                        <div className="flex items-center gap-1.5 font-medium text-[#B45309]">
+                          <Lightbulb className="w-4 h-4" strokeWidth={1.5} />
+                          <span>Explanation</span>
                         </div>
-                        <p className="text-slate-700 leading-relaxed whitespace-pre-line pl-5">
+                        <p className="text-[#52504A] leading-relaxed whitespace-pre-line pl-5">
                           {q.explanation}
                         </p>
                       </div>
