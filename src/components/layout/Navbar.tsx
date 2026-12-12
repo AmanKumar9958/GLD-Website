@@ -7,11 +7,11 @@ import {
   LogOut,
   ChevronDown,
   BookOpen,
-  Phone,
   Home as HomeIcon,
   FileText,
   Keyboard,
-  ClipboardCheck
+  ClipboardCheck,
+  FolderOpen
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
@@ -44,6 +44,7 @@ const Navbar: React.FC = () => {
     { path: '/courses', label: 'Courses' },
     { path: '/tests', label: 'Mock Tests' },
     { path: '/typing-tests', label: 'Typing Lab' },
+    { path: '/study-material', label: 'Study Material' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' },
   ]
@@ -165,6 +166,15 @@ const Navbar: React.FC = () => {
                     >
                       <Keyboard className="w-4 h-4 text-[#736E66]" strokeWidth={1.5} />
                       <span>Typing skill lab</span>
+                    </Link>
+
+                    <Link
+                      to="/study-material"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-[#52504A] hover:text-[#18181B] hover:bg-[#EFEBE2]/60 font-medium transition-colors"
+                    >
+                      <FolderOpen className="w-4 h-4 text-[#736E66]" strokeWidth={1.5} />
+                      <span>Study material &amp; papers</span>
                     </Link>
 
                     <button
@@ -356,9 +366,9 @@ const Navbar: React.FC = () => {
         {[
           { to: '/', label: 'Home', icon: HomeIcon, match: location.pathname === '/' },
           { to: '/courses', label: 'Courses', icon: BookOpen, match: location.pathname.startsWith('/courses') },
-          { to: '/tests', label: 'CBT Tests', icon: ClipboardCheck, match: location.pathname.startsWith('/tests') },
+          { to: '/tests', label: 'Tests', icon: ClipboardCheck, match: location.pathname.startsWith('/tests') },
           { to: '/typing-tests', label: 'Typing', icon: Keyboard, match: location.pathname.startsWith('/typing-tests') },
-          { to: '/contact', label: 'Contact', icon: Phone, match: location.pathname.startsWith('/contact') },
+          { to: '/study-material', label: 'Material', icon: FolderOpen, match: location.pathname.startsWith('/study-material') },
         ].map((item) => {
           const Icon = item.icon
           return (

@@ -8,6 +8,7 @@ const Footer: React.FC = () => {
     { path: '/courses', label: 'Academic courses' },
     { path: '/tests', label: 'Online CBT tests' },
     { path: '/typing-tests', label: 'Typing skill lab' },
+    { path: '/study-material', label: 'Study material & papers' },
     { path: '/about', label: 'About GLD' },
     { path: '/contact', label: 'Admissions and campus' }
   ]

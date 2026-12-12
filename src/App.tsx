@@ -15,6 +15,7 @@ import { TestResult } from './pages/tests/TestResult'
 import { TypingTestList } from './pages/typing/TypingTestList'
 import { TypingArena } from './pages/typing/TypingArena'
 import { TypingResult } from './pages/typing/TypingResult'
+import { StudyMaterial } from './pages/materials/StudyMaterial'
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation()
@@ -49,6 +50,7 @@ const AppContent: React.FC = () => {
           <Route path="/typing-tests/practice" element={<TypingArena />} />
           <Route path="/typing-tests/arena/:id" element={<TypingArena />} />
           <Route path="/typing-tests/result/:attemptId" element={<TypingResult />} />
+          <Route path="/study-material" element={<StudyMaterial />} />
         </Routes>
       </main>
       {!isExam && <Footer />}
