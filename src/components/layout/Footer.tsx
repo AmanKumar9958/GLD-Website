@@ -1,21 +1,22 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Youtube, Instagram, Facebook, Sparkles, MapPin, Phone, Mail } from 'lucide-react'
+import { Youtube, Instagram, Facebook, MapPin, Phone } from 'lucide-react'
 
 const Footer: React.FC = () => {
   const quickLinks = [
     { path: '/', label: 'Home' },
-    { path: '/courses', label: 'Academic Courses' },
-    { path: '/tests', label: 'Online CBT Tests' },
+    { path: '/courses', label: 'Academic courses' },
+    { path: '/tests', label: 'Online CBT tests' },
+    { path: '/typing-tests', label: 'Typing skill lab' },
     { path: '/about', label: 'About GLD' },
-    { path: '/contact', label: 'Admissions & Campus' }
+    { path: '/contact', label: 'Admissions and campus' }
   ]
 
   const testLinks = [
-    { path: '/tests', label: 'Supreme Court JCA Series' },
-    { path: '/tests', label: 'SSC CGL Full Mocks' },
-    { path: '/tests', label: 'Patna High Court Clerk' },
-    { path: '/tests', label: 'General Knowledge & Current Affairs' }
+    { path: '/tests', label: 'Supreme Court JCA series' },
+    { path: '/tests', label: 'SSC CGL full mocks' },
+    { path: '/tests', label: 'Patna High Court clerk' },
+    { path: '/typing-tests', label: 'SSC CHSL & CGL typing drills' }
   ]
 
   const socialLinks = [
@@ -25,26 +26,29 @@ const Footer: React.FC = () => {
   ]
 
   return (
-    <footer className="relative bg-slate-950 text-white overflow-hidden pt-16 sm:pt-20 pb-24 md:pb-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-12 mb-14">
-
+    <footer className="bg-[#141416] text-[#EFECE6] pt-16 pb-24 md:pb-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
           {/* Col 1: Brand & Description */}
           <div className="md:col-span-5 space-y-4">
-            <Link to="/" className="flex items-center gap-3 group inline-flex">
-              <img src="/icon.png" alt="GLD Logo" className="w-10 h-10 rounded-xl object-contain ring-1 ring-white/20" />
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <img
+                src="/icon.png"
+                alt="GLD Shikshalaya"
+                className="w-10 h-10 rounded-lg object-contain border border-white/15 bg-[#1C1C1F]"
+              />
               <div className="flex flex-col">
-                <span className="font-heading font-extrabold text-xl tracking-tight text-white group-hover:text-accent-gold transition-colors">
-                  GLD SHIKSHALAYA
+                <span className="font-heading font-semibold text-lg tracking-tight text-[#EFECE6] group-hover:text-[#D97706] transition-colors duration-150">
+                  GLD Shikshalaya
                 </span>
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider">
+                <span className="text-xs text-[#858179]">
                   Institute of Academic Excellence &bull; Est. 2014
                 </span>
               </div>
             </Link>
 
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Empowering students through rigorous conceptual foundation in School Boards (8th-12th), cutting-edge CBT mock tests for competitive examinations, and practical digital software skills.
+            <p className="text-[#A6A29A] text-sm leading-relaxed max-w-sm">
+              Offline classroom coaching for School Boards (8th–12th), computer-based mock examinations for competitive exams, and structured typing skill training.
             </p>
 
             {/* Google Play Badge */}
@@ -53,7 +57,7 @@ const Footer: React.FC = () => {
                 href="https://play.google.com/store/apps/details?id=com.solostackdev.gldshikshalaya"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 text-white px-4 py-2.5 rounded-xl border border-white/15 transition-all group"
+                className="inline-flex items-center gap-3 bg-[#1C1C1F] hover:bg-[#26262A] text-[#EFECE6] px-4 py-2.5 rounded-lg border border-white/12 transition-colors duration-150"
               >
                 <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M3.6 1.48L14.37 12 3.6 22.52c-.38-.34-.6-.83-.6-1.37V2.85c0-.54.22-1.03.6-1.37z" />
@@ -62,8 +66,8 @@ const Footer: React.FC = () => {
                   <path fill="#EA4335" d="M17.7 8.78L5.29 1.64C4.73 1.32 4.05 1.37 3.6 1.78L14.37 12l3.33-3.22z" />
                 </svg>
                 <div className="text-left">
-                  <span className="block text-[8px] uppercase tracking-wider text-slate-400 font-bold">GET IT ON</span>
-                  <span className="text-xs font-extrabold text-white">Google Play Store</span>
+                  <span className="block text-[11px] text-[#858179] leading-none">Get it on</span>
+                  <span className="text-xs font-semibold text-[#EFECE6]">Google Play</span>
                 </div>
               </a>
             </div>
@@ -71,13 +75,13 @@ const Footer: React.FC = () => {
 
           {/* Col 2: Navigation Links */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="font-heading font-bold text-white text-sm uppercase tracking-wider text-slate-300">
-              Quick Links
+            <h4 className="font-heading font-medium text-sm text-[#EFECE6]">
+              Quick links
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               {quickLinks.map(({ path, label }) => (
                 <li key={path}>
-                  <Link to={path} className="text-slate-400 hover:text-white transition-colors">
+                  <Link to={path} className="text-[#A6A29A] hover:text-[#EFECE6] transition-colors duration-150">
                     {label}
                   </Link>
                 </li>
@@ -85,15 +89,15 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Col 3: Mock Test Streams */}
+          {/* Col 3: Practice Portals */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="font-heading font-bold text-white text-sm uppercase tracking-wider text-slate-300">
-              CBT Test Series
+            <h4 className="font-heading font-medium text-sm text-[#EFECE6]">
+              Exam portals
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               {testLinks.map(({ path, label }) => (
                 <li key={label}>
-                  <Link to={path} className="text-slate-400 hover:text-white transition-colors">
+                  <Link to={path} className="text-[#A6A29A] hover:text-[#EFECE6] transition-colors duration-150">
                     {label}
                   </Link>
                 </li>
@@ -103,22 +107,18 @@ const Footer: React.FC = () => {
 
           {/* Col 4: Campus Contact & Social */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="font-heading font-bold text-white text-sm uppercase tracking-wider text-slate-300">
-              Campus & Support
+            <h4 className="font-heading font-medium text-sm text-[#EFECE6]">
+              Campus &amp; support
             </h4>
-            <div className="space-y-2 text-xs text-slate-400">
-              <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-accent-gold flex-shrink-0 mt-0.5" />
+            <div className="space-y-2.5 text-xs text-[#A6A29A]">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#858179] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                 <span>Gali 18 Hari Nagar Extn, Badarpur, New Delhi, Delhi 110044</span>
               </p>
-              <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <span>+91 9999302537</span>
+              <p className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#858179] flex-shrink-0" strokeWidth={1.5} />
+                <span className="font-mono">+91 9999302537</span>
               </p>
-              {/* <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                <span>info@gldinstitutions.com</span>
-              </p> */}
             </div>
 
             <div className="flex gap-2.5 pt-2">
@@ -129,22 +129,25 @@ const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="w-8 h-8 rounded-lg bg-[#1C1C1F] border border-white/10 flex items-center justify-center text-[#A6A29A] hover:text-[#EFECE6] hover:border-white/25 transition-colors duration-150"
                 >
-                  <Icon size={16} />
+                  <Icon size={16} strokeWidth={1.5} />
                 </a>
               ))}
             </div>
           </div>
-
         </div>
 
         {/* Footer Bottom Line */}
-        <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} GLD Shikshalaya. All rights reserved.</p>
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#858179]">
+          <p>&copy; {new Date().getFullYear()} GLD Shikshalaya. All rights reserved.</p>
           <div className="flex gap-4">
-            <span className="hover:text-slate-400 cursor-pointer">Terms & Conditions</span>
-            <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
+            <Link to="/contact" className="hover:text-[#A6A29A] transition-colors">
+              Terms and conditions
+            </Link>
+            <Link to="/contact" className="hover:text-[#A6A29A] transition-colors">
+              Privacy policy
+            </Link>
           </div>
         </div>
       </div>

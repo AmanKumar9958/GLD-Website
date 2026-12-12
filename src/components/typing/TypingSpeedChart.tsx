@@ -19,8 +19,8 @@ export const TypingSpeedChart: React.FC<TypingSpeedChartProps> = ({
       <div
         className={`h-44 border flex items-center justify-center font-mono text-xs ${
           dark
-            ? 'bg-[#141517] border-white/10 text-[#7D7970]'
-            : 'bg-[#FAF9F5] border-[#141517]/15 text-[#6E6B64]'
+            ? 'bg-[#1C1C1F] border-white/10 text-[#7D7970]'
+            : 'bg-[#FCFBF8] border-[#1C1C1F]/15 text-[#6E6B64]'
         }`}
       >
         Type for at least a few seconds to generate speed telemetry.
@@ -88,8 +88,8 @@ export const TypingSpeedChart: React.FC<TypingSpeedChartProps> = ({
       {/* Legend */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-[11px]">
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5 font-semibold text-[#D94E1F]">
-            <span className="w-3 h-0.5 bg-[#D94E1F] inline-block" />
+          <span className="flex items-center gap-1.5 font-medium text-[#C2410C]">
+            <span className="w-3 h-0.5 bg-[#C2410C] inline-block" />
             Net WPM
           </span>
           <span className={`flex items-center gap-1.5 font-medium ${dark ? 'text-[#8E8A81]' : 'text-[#6E6B64]'}`}>
@@ -104,8 +104,8 @@ export const TypingSpeedChart: React.FC<TypingSpeedChartProps> = ({
           ) : null}
         </div>
         {hoveredPoint ? (
-          <div className={`font-mono text-[11px] font-semibold ${dark ? 'text-[#F5F3EE]' : 'text-[#141517]'}`}>
-            {hoveredPoint.second}s &bull; Net: <span className="text-[#D94E1F]">{hoveredPoint.netWpm}</span> &bull; Gross: {hoveredPoint.grossWpm}
+          <div className={`font-mono text-[11px] font-semibold ${dark ? 'text-[#F7F4EE]' : 'text-[#1C1C1F]'}`}>
+            {hoveredPoint.second}s &bull; Net: <span className="text-[#C2410C]">{hoveredPoint.netWpm}</span> &bull; Gross: {hoveredPoint.grossWpm}
           </div>
         ) : (
           <span className={`text-[10px] ${dark ? 'text-[#6F6C65]' : 'text-[#8E8A81]'}`}>
@@ -117,13 +117,13 @@ export const TypingSpeedChart: React.FC<TypingSpeedChartProps> = ({
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className={`w-full h-44 sm:h-48 border ${
-          dark ? 'bg-[#141517] border-white/10' : 'bg-[#FAF9F5] border-[#141517]/15'
+          dark ? 'bg-[#1C1C1F] border-white/10' : 'bg-[#FCFBF8] border-[#1C1C1F]/15'
         }`}
       >
         <defs>
           <linearGradient id="netWpmGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#D94E1F" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#D94E1F" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="#C2410C" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#C2410C" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -182,8 +182,8 @@ export const TypingSpeedChart: React.FC<TypingSpeedChartProps> = ({
         <path
           d={netPath}
           fill="none"
-          stroke="#D94E1F"
-          strokeWidth="2.4"
+          stroke="#C2410C"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -218,7 +218,7 @@ export const TypingSpeedChart: React.FC<TypingSpeedChartProps> = ({
                     stroke={dark ? '#4B4E57' : '#B5AFA2'}
                     strokeWidth="1"
                   />
-                  <circle cx={cx} cy={cy} r="4.5" fill="#D94E1F" stroke="#FFFFFF" strokeWidth="1.5" />
+                  <circle cx={cx} cy={cy} r="4.5" fill="#C2410C" stroke="#FFFFFF" strokeWidth="1.5" />
                 </>
               )}
 
