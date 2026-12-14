@@ -397,19 +397,20 @@ export const ExamRoom: React.FC = () => {
                   {(currentQuestion.options || []).map((opt, optIdx) => {
                     const letters = ['A', 'B', 'C', 'D']
                     const isSelected = answers[currentQuestion.id]?.optionIndex === optIdx
+                    const optImg = currentQuestion.option_images?.[optIdx]?.trim()
 
                     return (
                       <div
                         key={optIdx}
                         onClick={() => handleSelectOption(optIdx)}
-                        className={`p-3.5 sm:p-4 rounded-lg border transition-colors cursor-pointer flex items-center gap-3.5 min-h-[48px] ${
+                        className={`p-3.5 sm:p-4 rounded-lg border transition-colors cursor-pointer flex items-start gap-3.5 min-h-[48px] ${
                           isSelected
                             ? 'bg-[#FDF8F2] border-[#B45309]'
                             : 'bg-[#FCFBF8] border-[#18181B]/12 hover:border-[#18181B]/25 hover:bg-[#F7F4EE]'
                         }`}
                       >
                         <div
-                          className={`w-7 h-7 rounded-[6px] flex items-center justify-center font-mono font-semibold text-xs shrink-0 transition-colors ${
+                          className={`w-7 h-7 rounded-[6px] flex items-center justify-center font-mono font-semibold text-xs shrink-0 mt-0.5 transition-colors ${
                             isSelected
                               ? 'bg-[#B45309] text-white'
                               : 'bg-[#EFEBE2] text-[#52504A]'
@@ -417,8 +418,21 @@ export const ExamRoom: React.FC = () => {
                         >
                           {letters[optIdx]}
                         </div>
-                        <div className="text-xs sm:text-sm font-medium text-[#18181B] leading-normal flex-1">
-                          {opt}
+                        <div className="flex-1 space-y-2 min-w-0">
+                          {opt && (
+                            <div className="text-xs sm:text-sm font-medium text-[#18181B] leading-normal">
+                              {opt}
+                            </div>
+                          )}
+                          {optImg && (
+                            <div className="p-2 border border-[#18181B]/10 rounded-md bg-[#F7F4EE] inline-block max-w-full">
+                              <img
+                                src={optImg}
+                                alt={`Option ${letters[optIdx]}`}
+                                className="max-h-40 max-w-full object-contain rounded"
+                              />
+                            </div>
+                          )}
                         </div>
                       </div>
                     )

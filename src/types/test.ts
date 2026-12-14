@@ -31,6 +31,7 @@ export interface TestQuestion {
   question_text: string
   question_image_url: string | null
   options: string[]
+  option_images?: (string | null)[] | null
   correct_option_index: number
   explanation: string | null
   positive_marks: number | null

@@ -642,6 +642,7 @@ export const TestResult: React.FC = () => {
                       {(q.options || []).map((opt, optIdx) => {
                         const isChosen = ans?.selected_option_index === optIdx
                         const isOfficialCorrect = q.correct_option_index === optIdx
+                        const optImg = q.option_images?.[optIdx]?.trim()
 
                         let borderClass = 'border-[#18181B]/12 bg-[#FCFBF8]'
                         let badgeClass = 'bg-[#EFEBE2] text-[#52504A]'
@@ -651,7 +652,7 @@ export const TestResult: React.FC = () => {
                           borderClass = 'border-[#15803D]/40 bg-[#EDF5EE] font-medium'
                           badgeClass = 'bg-[#15803D] text-white'
                           statusTag = (
-                            <span className="text-xs font-medium text-[#15803D] ml-auto flex items-center gap-1">
+                            <span className="text-xs font-medium text-[#15803D] ml-auto flex items-center gap-1 shrink-0">
                               <Check className="w-3.5 h-3.5" strokeWidth={1.75} /> Correct answer
                             </span>
                           )
@@ -659,7 +660,7 @@ export const TestResult: React.FC = () => {
                           borderClass = 'border-[#B91C1C]/40 bg-[#FEF2F2] font-medium'
                           badgeClass = 'bg-[#B91C1C] text-white'
                           statusTag = (
-                            <span className="text-xs font-medium text-[#B91C1C] ml-auto flex items-center gap-1">
+                            <span className="text-xs font-medium text-[#B91C1C] ml-auto flex items-center gap-1 shrink-0">
                               <X className="w-3.5 h-3.5" strokeWidth={1.75} /> Your response
                             </span>
                           )
@@ -668,14 +669,27 @@ export const TestResult: React.FC = () => {
                         return (
                           <div
                             key={optIdx}
-                            className={`p-3.5 rounded-lg border flex items-center gap-3 text-xs sm:text-sm ${borderClass}`}
+                            className={`p-3.5 rounded-lg border flex items-start gap-3 text-xs sm:text-sm ${borderClass}`}
                           >
                             <span
-                              className={`w-6 h-6 rounded-[5px] flex items-center justify-center font-mono font-medium text-xs shrink-0 ${badgeClass}`}
+                              className={`w-6 h-6 rounded-[5px] flex items-center justify-center font-mono font-medium text-xs shrink-0 mt-0.5 ${badgeClass}`}
                             >
                               {letters[optIdx]}
                             </span>
-                            <span className="text-[#18181B] leading-normal">{opt}</span>
+                            <div className="flex-1 space-y-2 min-w-0">
+                              {opt && (
+                                <span className="text-[#18181B] leading-normal block">{opt}</span>
+                              )}
+                              {optImg && (
+                                <div className="p-2 border border-[#18181B]/10 rounded-md bg-[#F7F4EE] inline-block max-w-full">
+                                  <img
+                                    src={optImg}
+                                    alt={`Option ${letters[optIdx]}`}
+                                    className="max-h-36 max-w-full object-contain rounded"
+                                  />
+                                </div>
+                              )}
+                            </div>
                             {statusTag}
                           </div>
                         )
