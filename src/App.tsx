@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Courses from './pages/Courses'
 import Contact from './pages/Contact'
+import PrivacyPolicy from './pages/PrivacyPolicy'
 import Footer from './components/layout/Footer'
 import { AuthProvider } from './context/AuthContext'
 import { AuthModal } from './components/auth/AuthModal'
@@ -42,6 +43,7 @@ const AppContent: React.FC = () => {
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/tests" element={<TestList />} />
           <Route path="/tests/:id" element={<TestInstructions />} />
           <Route path="/tests/exam/:id" element={<ExamRoom />} />

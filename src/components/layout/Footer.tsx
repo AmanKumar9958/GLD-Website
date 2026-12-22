@@ -146,7 +146,7 @@ const Footer: React.FC = () => {
             <Link to="/contact" className="hover:text-[#A6A29A] transition-colors">
               Terms and conditions
             </Link>
-            <Link to="/contact" className="hover:text-[#A6A29A] transition-colors">
+            <Link to="/privacy-policy" className="hover:text-[#A6A29A] transition-colors">
               Privacy policy
             </Link>
           </div>
