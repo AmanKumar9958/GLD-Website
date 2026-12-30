@@ -30,7 +30,11 @@ async function redisGet<T>(url: string, token: string, key: string): Promise<T |
     if (!res.ok) return null
     const json = await res.json()
     if (!json?.result) return null
-    return JSON.parse(json.result) as T
+    let parsed = typeof json.result === 'string' ? JSON.parse(json.result) : json.result
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed)
+    }
+    return parsed as T
   } catch {
     return null
   }
@@ -48,9 +52,8 @@ async function redisSet(
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
       },
-      body: JSON.stringify(JSON.stringify(value)),
+      body: JSON.stringify(value),
     })
   } catch {
     // Non-fatal: cache write failure should never fail the request
@@ -113,9 +116,9 @@ Deno.serve(async (req: Request) => {
 
       if (hasRedis) {
         const defaultKeys = [
-          'gld:v1:published_tests',
-          'gld:v1:published_typing_tests',
-          'gld:v1:published_documents',
+          'gld:v2:published_tests',
+          'gld:v2:published_typing_tests',
+          'gld:v2:published_documents',
         ]
         await redisDel(redisUrl, redisToken, payload.keys?.length ? payload.keys : defaultKeys)
       }
@@ -126,11 +129,11 @@ Deno.serve(async (req: Request) => {
     }
 
     let cacheKey = ''
-    if (resource === 'published_tests') cacheKey = 'gld:v1:published_tests'
-    else if (resource === 'published_typing_tests') cacheKey = 'gld:v1:published_typing_tests'
-    else if (resource === 'published_documents') cacheKey = 'gld:v1:published_documents'
-    else if (resource === 'test_with_questions' && testId) cacheKey = `gld:v1:test:${testId}`
-    else if (resource === 'typing_test' && testId) cacheKey = `gld:v1:typing_test:${testId}`
+    if (resource === 'published_tests') cacheKey = 'gld:v2:published_tests'
+    else if (resource === 'published_typing_tests') cacheKey = 'gld:v2:published_typing_tests'
+    else if (resource === 'published_documents') cacheKey = 'gld:v2:published_documents'
+    else if (resource === 'test_with_questions' && testId) cacheKey = `gld:v2:test:${testId}`
+    else if (resource === 'typing_test' && testId) cacheKey = `gld:v2:typing_test:${testId}`
     else {
       return new Response(JSON.stringify({ error: 'Invalid resource or missing testId' }), {
         status: 400,
