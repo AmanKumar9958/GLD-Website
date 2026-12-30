@@ -69,10 +69,10 @@ export const TestInstructions: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] flex items-center justify-center">
+      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-[#18181B] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-[#52504A]">Loading examination guidelines...</p>
+          <p className="text-xs font-mono text-[#52504A] dark:text-[#A6A29A]">Loading examination guidelines...</p>
         </div>
       </div>
     )
@@ -80,12 +80,12 @@ export const TestInstructions: React.FC = () => {
 
   if (!test) {
     return (
-      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] flex items-center justify-center p-4">
+      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex items-center justify-center p-4">
         <div className="academic-card p-8 text-center max-w-md space-y-4">
-          <AlertTriangle className="w-10 h-10 text-[#B91C1C] mx-auto" strokeWidth={1.5} />
-          <h2 className="font-heading font-semibold text-lg text-[#18181B]">Exam not found</h2>
-          <p className="text-sm text-[#52504A]">This mock test is either unpublished or does not exist.</p>
-          <Link to="/tests" className="inline-block px-5 py-2.5 rounded-lg bg-[#18181B] text-[#F7F4EE] text-xs font-medium">
+          <AlertTriangle className="w-10 h-10 text-[#B91C1C] dark:text-[#F87171] mx-auto" strokeWidth={1.5} />
+          <h2 className="font-heading font-semibold text-lg text-[#18181B] dark:text-[#EFECE6]">Exam not found</h2>
+          <p className="text-sm text-[#52504A] dark:text-[#A6A29A]">This mock test is either unpublished or does not exist.</p>
+          <Link to="/tests" className="inline-block px-5 py-2.5 rounded-lg bg-[#18181B] text-[#F7F4EE] dark:bg-[#EFECE6] dark:text-[#141416] text-xs font-medium">
             Back to mock tests
           </Link>
         </div>
@@ -94,23 +94,23 @@ export const TestInstructions: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-20">
       {/* Header */}
-      <section className="py-8 border-b border-[#18181B]/10 bg-[#FCFBF8]">
+      <section className="py-8 border-b border-[#18181B]/10 dark:border-white/10 bg-[#FCFBF8] dark:bg-[#1C1C1F]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="flex items-start gap-3.5">
             <button
               onClick={() => navigate('/tests')}
-              className="p-2 rounded-lg bg-[#EFEBE2] hover:bg-[#18181B] hover:text-[#F7F4EE] text-[#18181B] transition-colors mt-0.5 cursor-pointer"
+              className="p-2 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] hover:bg-[#18181B] hover:text-[#F7F4EE] text-[#18181B] dark:text-[#EFECE6] transition-colors mt-0.5 cursor-pointer"
               title="Back to tests"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             </button>
             <div>
-              <span className="font-mono text-xs text-[#B45309]">
+              <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">
                 {test.category} examination
               </span>
-              <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+              <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] dark:text-[#EFECE6] mt-1">
                 {test.title}
               </h1>
             </div>
@@ -120,51 +120,51 @@ export const TestInstructions: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         {/* 4 Key Specs Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#18181B]/12 rounded-xl bg-[#FCFBF8] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono">
+        <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#18181B]/12 dark:border-white/12 rounded-xl bg-[#FCFBF8] dark:bg-[#1C1C1F] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono">
           <div className="p-4 flex items-center gap-3">
-            <Clock className="w-4 h-4 text-[#B45309] shrink-0" strokeWidth={1.5} />
+            <Clock className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B] shrink-0" strokeWidth={1.5} />
             <div>
-              <p className="text-xs text-[#736E66]">Duration</p>
-              <p className="text-sm font-semibold text-[#18181B] tabular-nums">{test.duration_minutes} mins</p>
+              <p className="text-xs text-[#736E66] dark:text-[#858179]">Duration</p>
+              <p className="text-sm font-semibold text-[#18181B] dark:text-[#EFECE6] tabular-nums">{test.duration_minutes} mins</p>
             </div>
           </div>
 
           <div className="p-4 flex items-center gap-3">
-            <Award className="w-4 h-4 text-[#52504A] shrink-0" strokeWidth={1.5} />
+            <Award className="w-4 h-4 text-[#52504A] dark:text-[#A6A29A] shrink-0" strokeWidth={1.5} />
             <div>
-              <p className="text-xs text-[#736E66]">Total marks</p>
-              <p className="text-sm font-semibold text-[#18181B] tabular-nums">{test.total_marks}</p>
+              <p className="text-xs text-[#736E66] dark:text-[#858179]">Total marks</p>
+              <p className="text-sm font-semibold text-[#18181B] dark:text-[#EFECE6] tabular-nums">{test.total_marks}</p>
             </div>
           </div>
 
           <div className="p-4 flex items-center gap-3">
-            <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" strokeWidth={1.5} />
+            <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#4CC38A] shrink-0" strokeWidth={1.5} />
             <div>
-              <p className="text-xs text-[#736E66]">Correct</p>
-              <p className="text-sm font-semibold text-[#15803D] tabular-nums">+{test.positive_marks} marks</p>
+              <p className="text-xs text-[#736E66] dark:text-[#858179]">Correct</p>
+              <p className="text-sm font-semibold text-[#15803D] dark:text-[#4CC38A] tabular-nums">+{test.positive_marks} marks</p>
             </div>
           </div>
 
           <div className="p-4 flex items-center gap-3">
-            <ShieldAlert className="w-4 h-4 text-[#B91C1C] shrink-0" strokeWidth={1.5} />
+            <ShieldAlert className="w-4 h-4 text-[#B91C1C] dark:text-[#F87171] shrink-0" strokeWidth={1.5} />
             <div>
-              <p className="text-xs text-[#736E66]">Negative</p>
-              <p className="text-sm font-semibold text-[#B91C1C] tabular-nums">-{test.negative_marks}</p>
+              <p className="text-xs text-[#736E66] dark:text-[#858179]">Negative</p>
+              <p className="text-sm font-semibold text-[#B91C1C] dark:text-[#F87171] tabular-nums">-{test.negative_marks}</p>
             </div>
           </div>
         </div>
 
         {/* Section Breakdown Table */}
         <div className="academic-card p-6">
-          <h3 className="font-heading font-semibold text-base text-[#18181B] mb-4 flex items-center gap-2">
-            <FileSpreadsheet className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+          <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6] mb-4 flex items-center gap-2">
+            <FileSpreadsheet className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
             <span>Sectional question pattern ({sectionBreakdown.length} sections)</span>
           </h3>
 
-          <div className="overflow-x-auto border border-[#18181B]/10 rounded-lg">
+          <div className="overflow-x-auto border border-[#18181B]/10 dark:border-white/10 rounded-lg">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#EFEBE2] text-[#52504A] font-medium border-b border-[#18181B]/10">
+                <tr className="bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] font-medium border-b border-[#18181B]/10 dark:border-white/10">
                   <th className="py-2.5 px-4">Section name</th>
                   <th className="py-2.5 px-4 text-center">Questions</th>
                   <th className="py-2.5 px-4 text-right">Maximum marks</th>
@@ -173,15 +173,15 @@ export const TestInstructions: React.FC = () => {
               <tbody className="divide-y divide-[#18181B]/10">
                 {sectionBreakdown.map((sec, idx) => (
                   <tr key={idx}>
-                    <td className="py-3 px-4 font-medium text-[#18181B]">{sec.name}</td>
-                    <td className="py-3 px-4 text-center text-[#52504A] font-mono tabular-nums">{sec.count}</td>
-                    <td className="py-3 px-4 text-right font-mono font-medium text-[#18181B] tabular-nums">{sec.marks}</td>
+                    <td className="py-3 px-4 font-medium text-[#18181B] dark:text-[#EFECE6]">{sec.name}</td>
+                    <td className="py-3 px-4 text-center text-[#52504A] dark:text-[#A6A29A] font-mono tabular-nums">{sec.count}</td>
+                    <td className="py-3 px-4 text-right font-mono font-medium text-[#18181B] dark:text-[#EFECE6] tabular-nums">{sec.marks}</td>
                   </tr>
                 ))}
-                <tr className="bg-[#EFEBE2]/60 font-semibold border-t border-[#18181B]/15">
-                  <td className="py-3 px-4 text-[#18181B]">Total</td>
-                  <td className="py-3 px-4 text-center text-[#18181B] font-mono tabular-nums">{questions.length}</td>
-                  <td className="py-3 px-4 text-right text-[#18181B] font-mono tabular-nums">{test.total_marks}</td>
+                <tr className="bg-[#EFEBE2] dark:bg-[#26262A]/60 font-semibold border-t border-[#18181B]/15">
+                  <td className="py-3 px-4 text-[#18181B] dark:text-[#EFECE6]">Total</td>
+                  <td className="py-3 px-4 text-center text-[#18181B] dark:text-[#EFECE6] font-mono tabular-nums">{questions.length}</td>
+                  <td className="py-3 px-4 text-right text-[#18181B] dark:text-[#EFECE6] font-mono tabular-nums">{test.total_marks}</td>
                 </tr>
               </tbody>
             </table>
@@ -189,38 +189,38 @@ export const TestInstructions: React.FC = () => {
         </div>
 
         {/* Standard Examination Instructions */}
-        <div className="academic-card p-6 space-y-4 text-sm text-[#52504A] leading-relaxed">
-          <h3 className="font-heading font-semibold text-base text-[#18181B] flex items-center gap-2">
-            <Info className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+        <div className="academic-card p-6 space-y-4 text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
+          <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6] flex items-center gap-2">
+            <Info className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
             <span>Examination instructions</span>
           </h3>
 
           <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
-            <li>Total examination duration is <strong className="text-[#18181B]">{test.duration_minutes} minutes</strong>.</li>
+            <li>Total examination duration is <strong className="text-[#18181B] dark:text-[#EFECE6]">{test.duration_minutes} minutes</strong>.</li>
             <li>The exam automatically submits when the countdown clock reaches 00:00:00.</li>
             <li>Each question has four options with one official correct answer.</li>
             <li>Use the question palette to switch sections or jump directly to any question.</li>
             <li>You may change or clear any selected option prior to final submission.</li>
           </ul>
 
-          <div className="pt-4 border-t border-[#18181B]/10">
-            <p className="text-xs font-medium text-[#18181B] mb-3">Question palette status legend</p>
+          <div className="pt-4 border-t border-[#18181B]/10 dark:border-white/10">
+            <p className="text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-3">Question palette status legend</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
               <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#EDF5EE] border border-[#15803D]/20">
                 <span className="w-6 h-6 rounded-[5px] bg-[#15803D] text-white font-mono font-medium flex items-center justify-center">1</span>
-                <span className="font-medium text-[#18181B]">Answered</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Answered</span>
               </div>
               <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FEF2F2] border border-[#B91C1C]/20">
                 <span className="w-6 h-6 rounded-[5px] bg-[#B91C1C] text-white font-mono font-medium flex items-center justify-center">2</span>
-                <span className="font-medium text-[#18181B]">Not answered</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Not answered</span>
               </div>
               <div className="flex items-center gap-2 p-2.5 rounded-lg bg-purple-50 border border-purple-700/20">
                 <span className="w-6 h-6 rounded-[5px] bg-purple-700 text-white font-mono font-medium flex items-center justify-center">3</span>
-                <span className="font-medium text-[#18181B]">Marked review</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Marked review</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#EFEBE2] border border-[#18181B]/12">
-                <span className="w-6 h-6 rounded-[5px] bg-[#D6D1C7] text-[#18181B] font-mono font-medium flex items-center justify-center">4</span>
-                <span className="font-medium text-[#18181B]">Not visited</span>
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] border border-[#18181B]/12 dark:border-white/12">
+                <span className="w-6 h-6 rounded-[5px] bg-[#D6D1C7] text-[#18181B] dark:text-[#EFECE6] font-mono font-medium flex items-center justify-center">4</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Not visited</span>
               </div>
             </div>
           </div>
@@ -235,7 +235,7 @@ export const TestInstructions: React.FC = () => {
               onChange={(e) => setHasAgreed(e.target.checked)}
               className="mt-0.5 w-4 h-4 accent-[#18181B] rounded border-[#18181B]/30 cursor-pointer"
             />
-            <span className="text-xs sm:text-sm text-[#52504A] leading-normal select-none">
+            <span className="text-xs sm:text-sm text-[#52504A] dark:text-[#A6A29A] leading-normal select-none">
               I have read and understood all instructions above and agree to follow the examination rules sincerely.
             </span>
           </label>

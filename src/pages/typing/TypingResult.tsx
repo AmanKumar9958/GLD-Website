@@ -19,11 +19,13 @@ import {
 import { TypingAttempt, TypingTest, DiffTokenStatus } from '../../types/typing'
 import { TypingSpeedChart } from '../../components/typing/TypingSpeedChart'
 import { useAuth } from '../../context/AuthContext'
+import { useTheme } from '../../context/ThemeContext'
 
 export const TypingResult: React.FC = () => {
   const { attemptId } = useParams<{ attemptId: string }>()
   const navigate = useNavigate()
   const { user, loading: authLoading } = useAuth()
+  const { isDark } = useTheme()
 
   const [attempt, setAttempt] = useState<TypingAttempt | null>(null)
   const [test, setTest] = useState<TypingTest | null>(null)
@@ -117,11 +119,11 @@ export const TypingResult: React.FC = () => {
 
   if (accessDeniedReason || !attempt || !test) {
     return (
-      <div className="min-h-screen bg-[#F7F4EE] pt-24 pb-16 px-4 flex items-center justify-center">
-        <div className="max-w-md w-full bg-[#FCFBF8] border border-[#18181B]/12 rounded-xl p-8 text-center space-y-4">
-          <ShieldAlert className="w-8 h-8 text-[#C2410C] mx-auto" strokeWidth={1.5} />
-          <h2 className="font-heading font-semibold text-xl text-[#18181B]">Dossier restricted</h2>
-          <p className="text-xs text-[#52504A] leading-relaxed font-mono">{accessDeniedReason}</p>
+      <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] pt-24 pb-16 px-4 flex items-center justify-center">
+        <div className="max-w-md w-full bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/12 dark:border-white/12 rounded-xl p-8 text-center space-y-4">
+          <ShieldAlert className="w-8 h-8 text-[#C2410C] dark:text-[#FB923C] mx-auto" strokeWidth={1.5} />
+          <h2 className="font-heading font-semibold text-xl text-[#18181B] dark:text-[#EFECE6]">Dossier restricted</h2>
+          <p className="text-xs text-[#52504A] dark:text-[#A6A29A] leading-relaxed font-mono">{accessDeniedReason}</p>
           <button
             onClick={() => navigate('/typing-tests')}
             className="w-full h-10 rounded-lg bg-[#18181B] text-[#F7F4EE] font-mono text-xs font-medium cursor-pointer"
@@ -136,7 +138,7 @@ export const TypingResult: React.FC = () => {
   const totalErrorUnits = Number((attempt.full_mistakes + 0.5 * attempt.half_mistakes).toFixed(1))
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-20">
       {/* ── DARK INK TELEMETRY DOSSIER HEADER ── */}
       <section className="bg-[#141416] text-[#EFECE6] border-b border-white/10 py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -158,7 +160,7 @@ export const TypingResult: React.FC = () => {
                       <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Qualified cutoff
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[#C2410C] font-medium">
+                    <span className="inline-flex items-center gap-1 text-[#C2410C] dark:text-[#FB923C] font-medium">
                       <XCircle className="w-3.5 h-3.5" strokeWidth={1.5} /> Below cutoff
                     </span>
                   )}
@@ -220,7 +222,7 @@ export const TypingResult: React.FC = () => {
                     className={
                       attempt.error_percentage <= test.max_error_percentage
                         ? 'text-[#4CC38A]'
-                        : 'text-[#C2410C]'
+                        : 'text-[#C2410C] dark:text-[#FB923C]'
                     }
                   >
                     {attempt.error_percentage}%
@@ -234,7 +236,7 @@ export const TypingResult: React.FC = () => {
               <TypingSpeedChart
                 timeline={attempt.wpm_timeline || []}
                 targetWpm={test.target_wpm}
-                dark={true}
+                dark={isDark}
               />
             </div>
           </div>
@@ -243,33 +245,33 @@ export const TypingResult: React.FC = () => {
 
       {/* ── PROOFREADER SHEET & HISTORY LEDGER ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 border border-[#18181B]/12 rounded-xl bg-[#FCFBF8] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono tabular-nums">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 border border-[#18181B]/12 dark:border-white/12 rounded-xl bg-[#FCFBF8] dark:bg-[#1C1C1F] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono tabular-nums">
           {[
             { label: 'Total keys', val: attempt.total_keystrokes },
             { label: 'Correct keys', val: attempt.correct_keystrokes },
             { label: 'Wrong keys', val: attempt.incorrect_keystrokes },
             { label: 'Backspaces', val: attempt.backspace_count },
-            { label: 'Full mistakes', val: attempt.full_mistakes, highlight: 'text-[#B91C1C]' },
-            { label: 'Half (0.5×)', val: attempt.half_mistakes, highlight: 'text-[#B45309]' },
+            { label: 'Full mistakes', val: attempt.full_mistakes, highlight: 'text-[#B91C1C] dark:text-[#F87171]' },
+            { label: 'Half (0.5×)', val: attempt.half_mistakes, highlight: 'text-[#B45309] dark:text-[#F59E0B]' },
             { label: 'Penalty units', val: totalErrorUnits },
           ].map((stat) => (
             <div key={stat.label} className="p-4">
-              <span className="block text-xs text-[#736E66]">
+              <span className="block text-xs text-[#736E66] dark:text-[#858179]">
                 {stat.label}
               </span>
-              <span className={`text-xl font-semibold mt-1 block ${stat.highlight || 'text-[#18181B]'}`}>
+              <span className={`text-xl font-semibold mt-1 block ${stat.highlight || 'text-[#18181B] dark:text-[#EFECE6]'}`}>
                 {stat.val}
               </span>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#18181B]/12">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#18181B]/12 dark:border-white/12">
           <div className="flex items-center gap-6">
             <button
               onClick={() => setActiveTab('diff')}
               className={`relative pb-3 text-sm font-medium cursor-pointer ${
-                activeTab === 'diff' ? 'text-[#18181B]' : 'text-[#52504A] hover:text-[#18181B]'
+                activeTab === 'diff' ? 'text-[#18181B] dark:text-[#EFECE6]' : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
               }`}
             >
               Word-by-word proof sheet
@@ -281,7 +283,7 @@ export const TypingResult: React.FC = () => {
             <button
               onClick={() => setActiveTab('history')}
               className={`relative pb-3 text-sm font-medium cursor-pointer ${
-                activeTab === 'history' ? 'text-[#18181B]' : 'text-[#52504A] hover:text-[#18181B]'
+                activeTab === 'history' ? 'text-[#18181B] dark:text-[#EFECE6]' : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
               }`}
             >
               Previous attempts ({allAttempts.length})
@@ -294,7 +296,7 @@ export const TypingResult: React.FC = () => {
           {activeTab === 'diff' && (
             <button
               onClick={() => setShowRawTyped((s) => !s)}
-              className="pb-3 font-mono text-xs font-medium text-[#52504A] hover:text-[#C2410C] inline-flex items-center gap-1.5 cursor-pointer"
+              className="pb-3 font-mono text-xs font-medium text-[#52504A] dark:text-[#A6A29A] hover:text-[#C2410C] dark:text-[#FB923C] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{showRawTyped ? 'Hide raw transcript' : 'Show raw transcript'}</span>
@@ -319,8 +321,8 @@ export const TypingResult: React.FC = () => {
                     onClick={() => setTokenFilter(pill.key as any)}
                     className={`cursor-pointer transition-colors ${
                       tokenFilter === pill.key
-                        ? 'text-[#C2410C] font-semibold underline underline-offset-4'
-                        : 'text-[#52504A] hover:text-[#18181B]'
+                        ? 'text-[#C2410C] dark:text-[#FB923C] font-semibold underline underline-offset-4'
+                        : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
                     }`}
                   >
                     {pill.label}
@@ -328,7 +330,7 @@ export const TypingResult: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-[#52504A]">
+              <div className="flex items-center gap-4 text-xs text-[#52504A] dark:text-[#A6A29A]">
                 <span>
                   <span className="inline-block w-2.5 h-[2px] bg-[#C2410C] align-middle mr-1" /> Full
                 </span>
@@ -342,15 +344,15 @@ export const TypingResult: React.FC = () => {
             </div>
 
             {filteredTokens.length === 0 ? (
-              <div className="p-10 bg-[#FCFBF8] border border-[#18181B]/12 rounded-xl text-center font-mono text-xs text-[#52504A]">
+              <div className="p-10 bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/12 dark:border-white/12 rounded-xl text-center font-mono text-xs text-[#52504A] dark:text-[#A6A29A]">
                 Zero tokens match this filter.
               </div>
             ) : (
-              <div className="p-6 sm:p-8 bg-[#FCFBF8] border border-[#18181B]/12 rounded-xl font-mono text-sm sm:text-base leading-[2.2] flex flex-wrap gap-x-2.5 gap-y-2">
+              <div className="p-6 sm:p-8 bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/12 dark:border-white/12 rounded-xl font-mono text-sm sm:text-base leading-[2.2] flex flex-wrap gap-x-2.5 gap-y-2">
                 {filteredTokens.map((tok, idx) => {
                   if (tok.status === 'exact') {
                     return (
-                      <span key={idx} className="text-[#52504A]">
+                      <span key={idx} className="text-[#52504A] dark:text-[#A6A29A]">
                         {tok.expected}
                       </span>
                     )
@@ -360,11 +362,11 @@ export const TypingResult: React.FC = () => {
                       <span
                         key={idx}
                         title={tok.reason}
-                        className="inline-flex items-baseline gap-1.5 px-1.5 bg-[#FDF8F2] border-b-2 border-[#B45309]"
+                        className="inline-flex items-baseline gap-1.5 px-1.5 bg-[#FDF8F2] dark:bg-[#C2410C]/15 border-b-2 border-[#B45309]"
                       >
-                        <span className="line-through text-[#B45309]">{tok.typed}</span>
-                        <span className="text-[#15803D] font-semibold">{tok.expected}</span>
-                        <sup className="text-[10px] font-semibold text-[#B45309]">½</sup>
+                        <span className="line-through text-[#B45309] dark:text-[#F59E0B]">{tok.typed}</span>
+                        <span className="text-[#15803D] dark:text-[#4CC38A] font-semibold">{tok.expected}</span>
+                        <sup className="text-[10px] font-semibold text-[#B45309] dark:text-[#F59E0B]">½</sup>
                       </span>
                     )
                   }
@@ -373,7 +375,7 @@ export const TypingResult: React.FC = () => {
                       <span
                         key={idx}
                         title={tok.reason}
-                        className="px-1.5 bg-[#FEF2F2] border-b-2 border-dashed border-[#B91C1C] text-[#B91C1C]"
+                        className="px-1.5 bg-[#FEF2F2] border-b-2 border-dashed border-[#B91C1C] text-[#B91C1C] dark:text-[#F87171]"
                       >
                         [omit: {tok.expected}]
                       </span>
@@ -396,8 +398,8 @@ export const TypingResult: React.FC = () => {
                       title={tok.reason}
                       className="inline-flex items-baseline gap-1.5 px-1.5 bg-[#FEF2F2] border-b-2 border-[#B91C1C]"
                     >
-                      <span className="line-through text-[#B91C1C]">{tok.typed}</span>
-                      <span className="text-[#15803D] font-semibold">{tok.expected}</span>
+                      <span className="line-through text-[#B91C1C] dark:text-[#F87171]">{tok.typed}</span>
+                      <span className="text-[#15803D] dark:text-[#4CC38A] font-semibold">{tok.expected}</span>
                     </span>
                   )
                 })}
@@ -406,19 +408,19 @@ export const TypingResult: React.FC = () => {
 
             {showRawTyped && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-5 bg-[#FCFBF8] border border-[#18181B]/12 rounded-xl">
-                  <span className="block font-mono text-xs text-[#736E66] mb-2">
+                <div className="p-5 bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/12 dark:border-white/12 rounded-xl">
+                  <span className="block font-mono text-xs text-[#736E66] dark:text-[#858179] mb-2">
                     Original specimen text
                   </span>
-                  <p className="font-mono text-xs text-[#52504A] leading-relaxed whitespace-pre-wrap">
+                  <p className="font-mono text-xs text-[#52504A] dark:text-[#A6A29A] leading-relaxed whitespace-pre-wrap">
                     {test.passage_text}
                   </p>
                 </div>
-                <div className="p-5 bg-[#FCFBF8] border border-[#C2410C]/30 rounded-xl">
-                  <span className="block font-mono text-xs text-[#C2410C] mb-2">
+                <div className="p-5 bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#C2410C]/30 rounded-xl">
+                  <span className="block font-mono text-xs text-[#C2410C] dark:text-[#FB923C] mb-2">
                     Your raw transcript
                   </span>
-                  <p className="font-mono text-xs text-[#18181B] leading-relaxed whitespace-pre-wrap">
+                  <p className="font-mono text-xs text-[#18181B] dark:text-[#EFECE6] leading-relaxed whitespace-pre-wrap">
                     {attempt.typed_text || '(empty)'}
                   </p>
                 </div>
@@ -428,10 +430,10 @@ export const TypingResult: React.FC = () => {
         )}
 
         {activeTab === 'history' && (
-          <div className="overflow-x-auto bg-[#FCFBF8] border border-[#18181B]/12 rounded-xl">
+          <div className="overflow-x-auto bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/12 dark:border-white/12 rounded-xl">
             <table className="w-full text-left text-xs font-mono tabular-nums">
               <thead>
-                <tr className="border-b border-[#18181B]/10 bg-[#EFEBE2] text-[#52504A]">
+                <tr className="border-b border-[#18181B]/10 dark:border-white/10 bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A]">
                   <th className="py-3 px-4 font-medium">#</th>
                   <th className="py-3 px-4 font-medium">Net WPM</th>
                   <th className="py-3 px-4 font-medium">Gross / KDPH</th>
@@ -446,28 +448,28 @@ export const TypingResult: React.FC = () => {
                 {allAttempts.map((att, idx) => {
                   const isCurrent = att.id === attempt.id
                   return (
-                    <tr key={att.id} className={isCurrent ? 'bg-[#FDF8F2]' : 'hover:bg-[#F7F4EE]'}>
+                    <tr key={att.id} className={isCurrent ? 'bg-[#FDF8F2] dark:bg-[#C2410C]/15' : 'hover:bg-[#F7F4EE] dark:bg-[#141416]'}>
                       <td className="py-3.5 px-4 font-medium">
                         #{idx + 1}
                         {isCurrent && (
-                          <span className="ml-2 text-xs text-[#C2410C]">current</span>
+                          <span className="ml-2 text-xs text-[#C2410C] dark:text-[#FB923C]">current</span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-[#C2410C]">{att.net_wpm} WPM</td>
-                      <td className="py-3.5 px-4 text-[#52504A]">
+                      <td className="py-3.5 px-4 font-semibold text-[#C2410C] dark:text-[#FB923C]">{att.net_wpm} WPM</td>
+                      <td className="py-3.5 px-4 text-[#52504A] dark:text-[#A6A29A]">
                         {att.gross_wpm} / {att.kdph}
                       </td>
                       <td className="py-3.5 px-4 font-medium">{att.accuracy_percentage}%</td>
                       <td className="py-3.5 px-4">
-                        <span className="text-[#B91C1C] font-medium">{att.full_mistakes}F</span> /{' '}
-                        <span className="text-[#B45309] font-medium">{att.half_mistakes}H</span>
+                        <span className="text-[#B91C1C] dark:text-[#F87171] font-medium">{att.full_mistakes}F</span> /{' '}
+                        <span className="text-[#B45309] dark:text-[#F59E0B] font-medium">{att.half_mistakes}H</span>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className={att.passed ? 'text-[#15803D] font-medium' : 'text-[#C2410C] font-medium'}>
+                        <span className={att.passed ? 'text-[#15803D] dark:text-[#4CC38A] font-medium' : 'text-[#C2410C] dark:text-[#FB923C] font-medium'}>
                           {att.passed ? 'Qualified' : 'Below cutoff'}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-[#52504A]">
+                      <td className="py-3.5 px-4 text-[#52504A] dark:text-[#A6A29A]">
                         {new Date(att.submitted_at).toLocaleString()}
                       </td>
                       <td className="py-3.5 px-4 text-right">
@@ -477,7 +479,7 @@ export const TypingResult: React.FC = () => {
                               grantTypingAttemptAccess(att.id)
                               navigate(`/typing-tests/result/${att.id}`)
                             }}
-                            className="inline-flex items-center gap-0.5 font-medium underline decoration-[#18181B]/25 hover:text-[#C2410C] cursor-pointer"
+                            className="inline-flex items-center gap-0.5 font-medium underline decoration-[#18181B]/25 hover:text-[#C2410C] dark:text-[#FB923C] cursor-pointer"
                           >
                             Inspect <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                           </button>

@@ -187,14 +187,14 @@ export const TestResult: React.FC = () => {
 
   if (accessDeniedReason) {
     return (
-      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] flex items-center justify-center p-4">
+      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex items-center justify-center p-4">
         <div className="academic-card max-w-md w-full p-8 text-center space-y-5">
-          <div className="w-12 h-12 rounded-xl bg-[#FEF2F2] text-[#B91C1C] flex items-center justify-center mx-auto border border-[#B91C1C]/20">
+          <div className="w-12 h-12 rounded-xl bg-[#FEF2F2] dark:bg-[#B91C1C]/15 text-[#B91C1C] dark:text-[#F87171] flex items-center justify-center mx-auto border border-[#B91C1C]/20">
             <ShieldAlert className="w-6 h-6" strokeWidth={1.5} />
           </div>
           <div>
-            <h2 className="font-heading font-semibold text-xl text-[#18181B]">Access restricted</h2>
-            <p className="text-xs sm:text-sm text-[#52504A] mt-2 leading-relaxed">{accessDeniedReason}</p>
+            <h2 className="font-heading font-semibold text-xl text-[#18181B] dark:text-[#EFECE6]">Access restricted</h2>
+            <p className="text-xs sm:text-sm text-[#52504A] dark:text-[#A6A29A] mt-2 leading-relaxed">{accessDeniedReason}</p>
           </div>
           <button
             onClick={() => navigate('/tests')}
@@ -209,10 +209,10 @@ export const TestResult: React.FC = () => {
 
   if (isLoading || !attempt || !test) {
     return (
-      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] flex items-center justify-center">
+      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-[#18181B] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-[#52504A]">Generating performance scorecard...</p>
+          <p className="text-xs font-mono text-[#52504A] dark:text-[#A6A29A]">Generating performance scorecard...</p>
         </div>
       </div>
     )
@@ -225,31 +225,31 @@ export const TestResult: React.FC = () => {
   const isLatestAttempt = allAttempts.length > 0 && attempt.id === allAttempts[allAttempts.length - 1].id
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20 select-none">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-20 select-none">
       {/* Header */}
-      <section className="py-8 bg-[#FCFBF8] border-b border-[#18181B]/10">
+      <section className="py-8 bg-[#FCFBF8] dark:bg-[#1C1C1F] border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <button
               onClick={() => navigate('/tests')}
-              className="p-2 rounded-lg bg-[#EFEBE2] hover:bg-[#18181B] hover:text-[#F7F4EE] text-[#18181B] transition-colors mt-0.5 cursor-pointer"
+              className="p-2 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] hover:bg-[#18181B] hover:text-[#F7F4EE] text-[#18181B] dark:text-[#EFECE6] transition-colors mt-0.5 cursor-pointer"
               title="Back to tests"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             </button>
             <div>
               <div className="flex items-center gap-2 flex-wrap font-mono text-xs">
-                <span className="text-[#15803D]">Performance scorecard</span>
+                <span className="text-[#15803D] dark:text-[#4CC38A]">Performance scorecard</span>
                 {allAttempts.length > 1 && (
                   <>
-                    <span className="text-[#736E66]">&bull;</span>
-                    <span className="text-[#B45309]">
+                    <span className="text-[#736E66] dark:text-[#858179]">&bull;</span>
+                    <span className="text-[#B45309] dark:text-[#F59E0B]">
                       Attempt #{currentAttemptNumber} of {allAttempts.length} {isLatestAttempt && '(Latest)'}
                     </span>
                   </>
                 )}
               </div>
-              <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+              <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] dark:text-[#EFECE6] mt-1">
                 {test.title}
               </h1>
             </div>
@@ -271,12 +271,12 @@ export const TestResult: React.FC = () => {
           <div className="academic-card p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div className="flex items-center gap-2">
-                <History className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
-                <span className="text-xs font-semibold text-[#18181B]">
+                <History className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
+                <span className="text-xs font-semibold text-[#18181B] dark:text-[#EFECE6]">
                   Switch between your attempts ({allAttempts.length})
                 </span>
               </div>
-              <span className="text-xs text-[#736E66]">Select an attempt to inspect its scorecard and solutions</span>
+              <span className="text-xs text-[#736E66] dark:text-[#858179]">Select an attempt to inspect its scorecard and solutions</span>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
@@ -295,7 +295,7 @@ export const TestResult: React.FC = () => {
                     className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer border ${
                       isCurrent
                         ? 'bg-[#18181B] text-[#F7F4EE] border-[#18181B]'
-                        : 'bg-[#F7F4EE] hover:bg-[#EFEBE2] text-[#18181B] border-[#18181B]/12'
+                        : 'bg-[#F7F4EE] dark:bg-[#141416] hover:bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6] border-[#18181B]/12 dark:border-white/12'
                     }`}
                   >
                     <span className="font-mono tabular-nums">
@@ -303,7 +303,7 @@ export const TestResult: React.FC = () => {
                     </span>
                     {isLatest && (
                       <span className={`font-mono text-[11px] px-1.5 py-0.5 rounded ${
-                        isCurrent ? 'bg-[#B45309] text-white' : 'bg-[#EFEBE2] text-[#B45309]'
+                        isCurrent ? 'bg-[#B45309] text-white' : 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#B45309] dark:text-[#F59E0B]'
                       }`}>
                         Latest
                       </span>
@@ -318,68 +318,68 @@ export const TestResult: React.FC = () => {
         {/* Primary Metrics Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="academic-card p-5 space-y-1">
-            <p className="font-mono text-xs text-[#736E66]">Final score</p>
+            <p className="font-mono text-xs text-[#736E66] dark:text-[#858179]">Final score</p>
             <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
-              <span className="text-3xl font-semibold text-[#18181B]">{attempt.score}</span>
-              <span className="text-sm text-[#736E66]">/ {attempt.total_marks}</span>
+              <span className="text-3xl font-semibold text-[#18181B] dark:text-[#EFECE6]">{attempt.score}</span>
+              <span className="text-sm text-[#736E66] dark:text-[#858179]">/ {attempt.total_marks}</span>
             </div>
-            <p className="font-mono text-xs text-[#52504A] tabular-nums">Overall {scorePct}%</p>
+            <p className="font-mono text-xs text-[#52504A] dark:text-[#A6A29A] tabular-nums">Overall {scorePct}%</p>
           </div>
 
           <div className="academic-card p-5 space-y-1">
-            <p className="font-mono text-xs text-[#736E66]">Correct answers</p>
+            <p className="font-mono text-xs text-[#736E66] dark:text-[#858179]">Correct answers</p>
             <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
-              <span className="text-3xl font-semibold text-[#15803D]">{attempt.correct_count}</span>
-              <span className="text-sm text-[#736E66]">/ {attempt.total_questions} Qs</span>
+              <span className="text-3xl font-semibold text-[#15803D] dark:text-[#4CC38A]">{attempt.correct_count}</span>
+              <span className="text-sm text-[#736E66] dark:text-[#858179]">/ {attempt.total_questions} Qs</span>
             </div>
-            <p className="font-mono text-xs text-[#15803D] tabular-nums">
+            <p className="font-mono text-xs text-[#15803D] dark:text-[#4CC38A] tabular-nums">
               +{(attempt.correct_count * (test.positive_marks || 1)).toFixed(1)} marks
             </p>
           </div>
 
           <div className="academic-card p-5 space-y-1">
-            <p className="font-mono text-xs text-[#736E66]">Incorrect answers</p>
+            <p className="font-mono text-xs text-[#736E66] dark:text-[#858179]">Incorrect answers</p>
             <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
-              <span className="text-3xl font-semibold text-[#B91C1C]">{attempt.incorrect_count}</span>
-              <span className="text-sm text-[#736E66]">/ {attempt.total_questions} Qs</span>
+              <span className="text-3xl font-semibold text-[#B91C1C] dark:text-[#F87171]">{attempt.incorrect_count}</span>
+              <span className="text-sm text-[#736E66] dark:text-[#858179]">/ {attempt.total_questions} Qs</span>
             </div>
-            <p className="font-mono text-xs text-[#B91C1C] tabular-nums">
+            <p className="font-mono text-xs text-[#B91C1C] dark:text-[#F87171] tabular-nums">
               -{(attempt.incorrect_count * (test.negative_marks || 0.25)).toFixed(1)} marks
             </p>
           </div>
         </div>
 
         {/* Secondary Metrics Ledger */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#18181B]/12 rounded-xl bg-[#FCFBF8] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono">
+        <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#18181B]/12 dark:border-white/12 rounded-xl bg-[#FCFBF8] dark:bg-[#1C1C1F] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 font-mono">
           <div className="p-4">
-            <p className="text-xs text-[#736E66]">Accuracy</p>
-            <p className="text-lg font-semibold text-[#18181B] mt-0.5 tabular-nums">{attempt.accuracy_percentage}%</p>
+            <p className="text-xs text-[#736E66] dark:text-[#858179]">Accuracy</p>
+            <p className="text-lg font-semibold text-[#18181B] dark:text-[#EFECE6] mt-0.5 tabular-nums">{attempt.accuracy_percentage}%</p>
           </div>
           <div className="p-4">
-            <p className="text-xs text-[#736E66]">Time taken</p>
-            <p className="text-lg font-semibold text-[#18181B] mt-0.5 tabular-nums">{formatTime(attempt.time_taken_seconds)}</p>
+            <p className="text-xs text-[#736E66] dark:text-[#858179]">Time taken</p>
+            <p className="text-lg font-semibold text-[#18181B] dark:text-[#EFECE6] mt-0.5 tabular-nums">{formatTime(attempt.time_taken_seconds)}</p>
           </div>
           <div className="p-4">
-            <p className="text-xs text-[#736E66]">Attempted</p>
-            <p className="text-lg font-semibold text-[#15803D] mt-0.5 tabular-nums">
-              {attemptedCount} <span className="text-xs text-[#736E66] font-normal">/{attempt.total_questions}</span>
+            <p className="text-xs text-[#736E66] dark:text-[#858179]">Attempted</p>
+            <p className="text-lg font-semibold text-[#15803D] dark:text-[#4CC38A] mt-0.5 tabular-nums">
+              {attemptedCount} <span className="text-xs text-[#736E66] dark:text-[#858179] font-normal">/{attempt.total_questions}</span>
             </p>
           </div>
           <div className="p-4">
-            <p className="text-xs text-[#736E66]">Unattempted</p>
-            <p className="text-lg font-semibold text-[#52504A] mt-0.5 tabular-nums">{attempt.unattempted_count}</p>
+            <p className="text-xs text-[#736E66] dark:text-[#858179]">Unattempted</p>
+            <p className="text-lg font-semibold text-[#52504A] dark:text-[#A6A29A] mt-0.5 tabular-nums">{attempt.unattempted_count}</p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-6 border-b border-[#18181B]/12">
+        <div className="flex items-center gap-6 border-b border-[#18181B]/12 dark:border-white/12">
           <button
             onClick={() => setActiveTab('analysis')}
             className={`relative pb-3 text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer ${
-              activeTab === 'analysis' ? 'text-[#18181B]' : 'text-[#52504A] hover:text-[#18181B]'
+              activeTab === 'analysis' ? 'text-[#18181B] dark:text-[#EFECE6]' : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
             }`}
           >
-            <Target className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+            <Target className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
             <span>Review &amp; analysis {allAttempts.length > 0 && `(${allAttempts.length})`}</span>
             {activeTab === 'analysis' && (
               <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#B45309]" />
@@ -389,10 +389,10 @@ export const TestResult: React.FC = () => {
           <button
             onClick={() => setActiveTab('solutions')}
             className={`relative pb-3 text-sm font-medium transition-colors flex items-center gap-2 cursor-pointer ${
-              activeTab === 'solutions' ? 'text-[#18181B]' : 'text-[#52504A] hover:text-[#18181B]'
+              activeTab === 'solutions' ? 'text-[#18181B] dark:text-[#EFECE6]' : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
             }`}
           >
-            <BookOpen className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+            <BookOpen className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
             <span>Solutions &amp; keys ({questions.length})</span>
             {activeTab === 'solutions' && (
               <span className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#B45309]" />
@@ -405,21 +405,21 @@ export const TestResult: React.FC = () => {
           <div className="space-y-6">
             <div className="academic-card p-6">
               <div className="flex items-center gap-2.5 mb-4">
-                <History className="w-4 h-4 text-[#B45309]" strokeWidth={1.5} />
+                <History className="w-4 h-4 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
                 <div>
-                  <h3 className="font-heading font-semibold text-base text-[#18181B]">
+                  <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6]">
                     All examination attempts
                   </h3>
-                  <p className="text-xs text-[#52504A]">
+                  <p className="text-xs text-[#52504A] dark:text-[#A6A29A]">
                     Marks breakdown across {allAttempts.length} attempt(s) for this examination
                   </p>
                 </div>
               </div>
 
-              <div className="overflow-x-auto border border-[#18181B]/10 rounded-lg">
+              <div className="overflow-x-auto border border-[#18181B]/10 dark:border-white/10 rounded-lg">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-[#EFEBE2] text-[#52504A] font-medium border-b border-[#18181B]/10">
+                    <tr className="bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] font-medium border-b border-[#18181B]/10 dark:border-white/10">
                       <th className="py-3 px-4">Attempt</th>
                       <th className="py-3 px-4">Score</th>
                       <th className="py-3 px-4">Correct / incorrect</th>
@@ -439,47 +439,47 @@ export const TestResult: React.FC = () => {
                       return (
                         <tr
                           key={att.id}
-                          className={isCurrent ? 'bg-[#FDF8F2]' : 'hover:bg-[#F7F4EE]'}
+                          className={isCurrent ? 'bg-[#FDF8F2] dark:bg-[#B45309]/15' : 'hover:bg-[#F7F4EE] dark:bg-[#141416]'}
                         >
-                          <td className="py-3.5 px-4 font-medium text-[#18181B]">
+                          <td className="py-3.5 px-4 font-medium text-[#18181B] dark:text-[#EFECE6]">
                             <div className="flex items-center gap-2">
                               <span className="font-mono">#{idx + 1}</span>
                               {isLatest && (
-                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#EFEBE2] text-[#B45309]">
+                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#EFEBE2] dark:bg-[#26262A] text-[#B45309] dark:text-[#F59E0B]">
                                   Latest
                                 </span>
                               )}
                               {isCurrent && (
-                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#EDF5EE] text-[#15803D]">
+                                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#EDF5EE] dark:bg-[#15803D]/15 text-[#15803D] dark:text-[#4CC38A]">
                                   Viewing
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 font-mono font-semibold text-[#18181B] tabular-nums">
-                            {att.score} <span className="text-[#736E66] font-normal">/{att.total_marks}</span>
-                            <span className="ml-1.5 text-[#52504A] font-normal">
+                          <td className="py-3.5 px-4 font-mono font-semibold text-[#18181B] dark:text-[#EFECE6] tabular-nums">
+                            {att.score} <span className="text-[#736E66] dark:text-[#858179] font-normal">/{att.total_marks}</span>
+                            <span className="ml-1.5 text-[#52504A] dark:text-[#A6A29A] font-normal">
                               ({((att.score / att.total_marks) * 100).toFixed(1)}%)
                             </span>
                           </td>
                           <td className="py-3.5 px-4 font-mono tabular-nums">
-                            <span className="text-[#15803D]">+{att.correct_count}</span>
+                            <span className="text-[#15803D] dark:text-[#4CC38A]">+{att.correct_count}</span>
                             {' / '}
-                            <span className="text-[#B91C1C]">-{att.incorrect_count}</span>
-                            <span className="text-[#736E66] ml-1.5">({att.unattempted_count} unattempted)</span>
+                            <span className="text-[#B91C1C] dark:text-[#F87171]">-{att.incorrect_count}</span>
+                            <span className="text-[#736E66] dark:text-[#858179] ml-1.5">({att.unattempted_count} unattempted)</span>
                           </td>
-                          <td className="py-3.5 px-4 text-center font-mono font-medium text-[#15803D] tabular-nums">
+                          <td className="py-3.5 px-4 text-center font-mono font-medium text-[#15803D] dark:text-[#4CC38A] tabular-nums">
                             {att.accuracy_percentage}%
                           </td>
-                          <td className="py-3.5 px-4 text-center font-mono text-[#52504A] tabular-nums">
+                          <td className="py-3.5 px-4 text-center font-mono text-[#52504A] dark:text-[#A6A29A] tabular-nums">
                             {m}m {s}s
                           </td>
-                          <td className="py-3.5 px-4 text-[#52504A] font-mono tabular-nums">
+                          <td className="py-3.5 px-4 text-[#52504A] dark:text-[#A6A29A] font-mono tabular-nums">
                             {new Date(att.submitted_at).toLocaleDateString()} {new Date(att.submitted_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             {isCurrent ? (
-                              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D]">
+                              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D] dark:text-[#4CC38A]">
                                 <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Active
                               </span>
                             ) : (
@@ -504,17 +504,17 @@ export const TestResult: React.FC = () => {
             </div>
 
             <div className="academic-card p-6">
-              <h3 className="font-heading font-semibold text-base text-[#18181B] mb-1">
+              <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6] mb-1">
                 Section-wise accuracy &amp; marks
               </h3>
-              <p className="text-xs text-[#52504A] mb-4">
+              <p className="text-xs text-[#52504A] dark:text-[#A6A29A] mb-4">
                 Breakdown for attempt #{currentAttemptNumber} ({attempt.score}/{attempt.total_marks} marks)
               </p>
 
-              <div className="overflow-x-auto border border-[#18181B]/10 rounded-lg">
+              <div className="overflow-x-auto border border-[#18181B]/10 dark:border-white/10 rounded-lg">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-[#EFEBE2] text-[#52504A] font-medium border-b border-[#18181B]/10">
+                    <tr className="bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] font-medium border-b border-[#18181B]/10 dark:border-white/10">
                       <th className="py-3 px-4">Section</th>
                       <th className="py-3 px-4 text-center">Questions</th>
                       <th className="py-3 px-4 text-center">Attempted</th>
@@ -526,21 +526,21 @@ export const TestResult: React.FC = () => {
                   <tbody className="divide-y divide-[#18181B]/10">
                     {sectionAnalytics.map((sec, idx) => (
                       <tr key={idx}>
-                        <td className="py-3 px-4 font-medium text-[#18181B]">{sec.name}</td>
-                        <td className="py-3 px-4 text-center text-[#52504A] font-mono tabular-nums">{sec.total}</td>
-                        <td className="py-3 px-4 text-center text-[#52504A] font-mono tabular-nums">{sec.attempted}</td>
-                        <td className="py-3 px-4 text-center font-medium text-[#15803D] font-mono tabular-nums">+{sec.correct}</td>
-                        <td className="py-3 px-4 text-center font-medium text-[#B91C1C] font-mono tabular-nums">-{sec.incorrect}</td>
-                        <td className="py-3 px-4 text-right font-semibold text-[#18181B] font-mono tabular-nums">{sec.marks}</td>
+                        <td className="py-3 px-4 font-medium text-[#18181B] dark:text-[#EFECE6]">{sec.name}</td>
+                        <td className="py-3 px-4 text-center text-[#52504A] dark:text-[#A6A29A] font-mono tabular-nums">{sec.total}</td>
+                        <td className="py-3 px-4 text-center text-[#52504A] dark:text-[#A6A29A] font-mono tabular-nums">{sec.attempted}</td>
+                        <td className="py-3 px-4 text-center font-medium text-[#15803D] dark:text-[#4CC38A] font-mono tabular-nums">+{sec.correct}</td>
+                        <td className="py-3 px-4 text-center font-medium text-[#B91C1C] dark:text-[#F87171] font-mono tabular-nums">-{sec.incorrect}</td>
+                        <td className="py-3 px-4 text-right font-semibold text-[#18181B] dark:text-[#EFECE6] font-mono tabular-nums">{sec.marks}</td>
                       </tr>
                     ))}
-                    <tr className="bg-[#EFEBE2]/60 font-semibold border-t border-[#18181B]/15">
-                      <td className="py-3 px-4 text-[#18181B]">Total</td>
+                    <tr className="bg-[#EFEBE2] dark:bg-[#26262A]/60 font-semibold border-t border-[#18181B]/15">
+                      <td className="py-3 px-4 text-[#18181B] dark:text-[#EFECE6]">Total</td>
                       <td className="py-3 px-4 text-center font-mono tabular-nums">{attempt.total_questions}</td>
                       <td className="py-3 px-4 text-center font-mono tabular-nums">{attemptedCount}</td>
-                      <td className="py-3 px-4 text-center text-[#15803D] font-mono tabular-nums">+{attempt.correct_count}</td>
-                      <td className="py-3 px-4 text-center text-[#B91C1C] font-mono tabular-nums">-{attempt.incorrect_count}</td>
-                      <td className="py-3 px-4 text-right text-[#18181B] font-mono tabular-nums">{attempt.score}</td>
+                      <td className="py-3 px-4 text-center text-[#15803D] dark:text-[#4CC38A] font-mono tabular-nums">+{attempt.correct_count}</td>
+                      <td className="py-3 px-4 text-center text-[#B91C1C] dark:text-[#F87171] font-mono tabular-nums">-{attempt.incorrect_count}</td>
+                      <td className="py-3 px-4 text-right text-[#18181B] dark:text-[#EFECE6] font-mono tabular-nums">{attempt.score}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -561,7 +561,7 @@ export const TestResult: React.FC = () => {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${
                       solutionFilter === filter
                         ? 'bg-[#18181B] text-[#F7F4EE]'
-                        : 'bg-[#EFEBE2] text-[#52504A] hover:text-[#18181B]'
+                        : 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
                     }`}
                   >
                     {filter}
@@ -570,11 +570,11 @@ export const TestResult: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-[#52504A] font-medium">Section:</span>
+                <span className="text-[#52504A] dark:text-[#A6A29A] font-medium">Section:</span>
                 <select
                   value={solutionSectionFilter}
                   onChange={(e) => setSolutionSectionFilter(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg border border-[#18181B]/15 text-xs font-medium focus:outline-none focus:border-[#B45309] bg-[#F7F4EE]"
+                  className="px-3 py-1.5 rounded-lg border border-[#18181B]/15 text-xs font-medium focus:outline-none focus:border-[#B45309] bg-[#F7F4EE] dark:bg-[#141416]"
                 >
                   {sections.map((s) => (
                     <option key={s} value={s}>
@@ -587,7 +587,7 @@ export const TestResult: React.FC = () => {
 
             {filteredSolutionQuestions.length === 0 ? (
               <div className="text-center py-12 academic-card p-6">
-                <p className="text-sm text-[#52504A]">No questions match this filter.</p>
+                <p className="text-sm text-[#52504A] dark:text-[#A6A29A]">No questions match this filter.</p>
               </div>
             ) : (
               filteredSolutionQuestions.map((q) => {
@@ -599,28 +599,28 @@ export const TestResult: React.FC = () => {
 
                 return (
                   <div key={q.id} className="academic-card p-6 space-y-4">
-                    <div className="flex items-center justify-between gap-2 border-b border-[#18181B]/10 pb-3">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#18181B]/10 dark:border-white/10 pb-3">
                       <div className="flex items-center gap-2.5">
                         <span className="w-7 h-7 rounded-[6px] bg-[#18181B] text-[#F7F4EE] font-mono font-medium text-xs flex items-center justify-center tabular-nums">
                           {globalIdx + 1}
                         </span>
-                        <span className="text-xs font-medium text-[#52504A]">
+                        <span className="text-xs font-medium text-[#52504A] dark:text-[#A6A29A]">
                           {q.section_name || 'General'}
                         </span>
                       </div>
 
                       <div className="font-mono text-xs tabular-nums">
                         {!isAttempted ? (
-                          <span className="px-2.5 py-1 rounded-[5px] bg-[#EFEBE2] text-[#52504A]">
+                          <span className="px-2.5 py-1 rounded-[5px] bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A]">
                             Unattempted
                           </span>
                         ) : isCorrect ? (
-                          <span className="px-2.5 py-1 rounded-[5px] bg-[#EDF5EE] text-[#15803D] border border-[#15803D]/20 inline-flex items-center gap-1 font-medium">
+                          <span className="px-2.5 py-1 rounded-[5px] bg-[#EDF5EE] dark:bg-[#15803D]/15 text-[#15803D] dark:text-[#4CC38A] border border-[#15803D]/20 inline-flex items-center gap-1 font-medium">
                             <Check className="w-3.5 h-3.5" strokeWidth={1.75} />
                             <span>Correct (+{ans?.marks_awarded ?? (test.positive_marks || 1)})</span>
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-[5px] bg-[#FEF2F2] text-[#B91C1C] border border-[#B91C1C]/20 inline-flex items-center gap-1 font-medium">
+                          <span className="px-2.5 py-1 rounded-[5px] bg-[#FEF2F2] dark:bg-[#B91C1C]/15 text-[#B91C1C] dark:text-[#F87171] border border-[#B91C1C]/20 inline-flex items-center gap-1 font-medium">
                             <X className="w-3.5 h-3.5" strokeWidth={1.75} />
                             <span>Incorrect ({ans?.marks_awarded ?? -(test.negative_marks || 0.25)})</span>
                           </span>
@@ -628,12 +628,12 @@ export const TestResult: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="text-sm sm:text-base font-medium text-[#18181B] leading-relaxed whitespace-pre-line">
+                    <div className="text-sm sm:text-base font-medium text-[#18181B] dark:text-[#EFECE6] leading-relaxed whitespace-pre-line">
                       {q.question_text}
                     </div>
 
                     {q.question_image_url && (
-                      <div className="p-2 border border-[#18181B]/12 rounded-lg bg-[#F7F4EE] inline-block">
+                      <div className="p-2 border border-[#18181B]/12 dark:border-white/12 rounded-lg bg-[#F7F4EE] dark:bg-[#141416] inline-block">
                         <img src={q.question_image_url} alt="Question" className="max-h-52 rounded object-contain" />
                       </div>
                     )}
@@ -644,23 +644,23 @@ export const TestResult: React.FC = () => {
                         const isOfficialCorrect = q.correct_option_index === optIdx
                         const optImg = q.option_images?.[optIdx]?.trim()
 
-                        let borderClass = 'border-[#18181B]/12 bg-[#FCFBF8]'
-                        let badgeClass = 'bg-[#EFEBE2] text-[#52504A]'
+                        let borderClass = 'border-[#18181B]/12 dark:border-white/12 bg-[#FCFBF8] dark:bg-[#1C1C1F]'
+                        let badgeClass = 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A]'
                         let statusTag = null
 
                         if (isOfficialCorrect) {
-                          borderClass = 'border-[#15803D]/40 bg-[#EDF5EE] font-medium'
+                          borderClass = 'border-[#15803D]/40 bg-[#EDF5EE] dark:bg-[#15803D]/15 font-medium'
                           badgeClass = 'bg-[#15803D] text-white'
                           statusTag = (
-                            <span className="text-xs font-medium text-[#15803D] ml-auto flex items-center gap-1 shrink-0">
+                            <span className="text-xs font-medium text-[#15803D] dark:text-[#4CC38A] ml-auto flex items-center gap-1 shrink-0">
                               <Check className="w-3.5 h-3.5" strokeWidth={1.75} /> Correct answer
                             </span>
                           )
                         } else if (isChosen && !isCorrect) {
-                          borderClass = 'border-[#B91C1C]/40 bg-[#FEF2F2] font-medium'
+                          borderClass = 'border-[#B91C1C]/40 bg-[#FEF2F2] dark:bg-[#B91C1C]/15 font-medium'
                           badgeClass = 'bg-[#B91C1C] text-white'
                           statusTag = (
-                            <span className="text-xs font-medium text-[#B91C1C] ml-auto flex items-center gap-1 shrink-0">
+                            <span className="text-xs font-medium text-[#B91C1C] dark:text-[#F87171] ml-auto flex items-center gap-1 shrink-0">
                               <X className="w-3.5 h-3.5" strokeWidth={1.75} /> Your response
                             </span>
                           )
@@ -678,10 +678,10 @@ export const TestResult: React.FC = () => {
                             </span>
                             <div className="flex-1 space-y-2 min-w-0">
                               {opt && (
-                                <span className="text-[#18181B] leading-normal block">{opt}</span>
+                                <span className="text-[#18181B] dark:text-[#EFECE6] leading-normal block">{opt}</span>
                               )}
                               {optImg && (
-                                <div className="p-2 border border-[#18181B]/10 rounded-md bg-[#F7F4EE] inline-block max-w-full">
+                                <div className="p-2 border border-[#18181B]/10 dark:border-white/10 rounded-md bg-[#F7F4EE] dark:bg-[#141416] inline-block max-w-full">
                                   <img
                                     src={optImg}
                                     alt={`Option ${letters[optIdx]}`}
@@ -697,12 +697,12 @@ export const TestResult: React.FC = () => {
                     </div>
 
                     {q.explanation && (
-                      <div className="p-4 rounded-lg bg-[#FDF8F2] border border-[#B45309]/25 space-y-1 text-xs sm:text-sm">
-                        <div className="flex items-center gap-1.5 font-medium text-[#B45309]">
+                      <div className="p-4 rounded-lg bg-[#FDF8F2] dark:bg-[#B45309]/15 border border-[#B45309]/25 space-y-1 text-xs sm:text-sm">
+                        <div className="flex items-center gap-1.5 font-medium text-[#B45309] dark:text-[#F59E0B]">
                           <Lightbulb className="w-4 h-4" strokeWidth={1.5} />
                           <span>Explanation</span>
                         </div>
-                        <p className="text-[#52504A] leading-relaxed whitespace-pre-line pl-5">
+                        <p className="text-[#52504A] dark:text-[#A6A29A] leading-relaxed whitespace-pre-line pl-5">
                           {q.explanation}
                         </p>
                       </div>

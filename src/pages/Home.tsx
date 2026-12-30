@@ -134,29 +134,29 @@ const Home: React.FC = () => {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-16 md:pb-0">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-16 md:pb-0">
       {/* ── 1. HERO SECTION (Asymmetric Split + Interactive Workbench) ── */}
-      <section className="border-b border-[#18181B]/10">
+      <section className="border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-5 space-y-6">
-              <p className="font-mono text-xs text-[#736E66]">
+              <p className="font-mono text-xs text-[#736E66] dark:text-[#858179]">
                 Badarpur, New Delhi &bull; Campus &amp; Exam Portal
               </p>
 
-              <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] tracking-[-0.025em] leading-[1.08]">
+              <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] dark:text-[#EFECE6] tracking-[-0.025em] leading-[1.08]">
                 Where school foundation meets competitive readiness
               </h1>
 
-              <p className="text-base text-[#52504A] leading-relaxed max-w-lg">
+              <p className="text-base text-[#52504A] dark:text-[#A6A29A] leading-relaxed max-w-lg">
                 Classroom coaching for Classes 8th to 12th, timed CBT mock tests for SSC and Court exams, and precision typing practice in one quiet workspace.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   to="/tests"
-                  className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                  className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] dark:bg-[#EFECE6] dark:hover:bg-white text-[#F7F4EE] dark:text-[#141416] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150"
                 >
                   <span>Explore mock tests</span>
                   <ArrowRight className="w-4 h-4 text-[#D97706]" strokeWidth={1.5} />
@@ -164,7 +164,7 @@ const Home: React.FC = () => {
 
                 <Link
                   to="/courses"
-                  className="h-11 px-6 rounded-lg bg-[#FCFBF8] hover:bg-[#EFEBE2] text-[#18181B] text-sm font-medium border border-[#18181B]/15 inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                  className="h-11 px-6 rounded-lg bg-[#FCFBF8] hover:bg-[#EFEBE2] dark:bg-[#1C1C1F] dark:hover:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6] text-sm font-medium border border-[#18181B]/15 dark:border-white/12 inline-flex items-center justify-center gap-2 transition-colors duration-150"
                 >
                   <span>Browse courses</span>
                 </Link>
@@ -178,28 +178,28 @@ const Home: React.FC = () => {
           </div>
 
           {/* Grounded Platform Specs Strip */}
-          <div className="mt-12 sm:mt-16 pt-6 border-t border-[#18181B]/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-12 sm:mt-16 pt-6 border-t border-[#18181B]/10 dark:border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
-              <span className="block font-mono text-xs text-[#736E66]">School classes</span>
-              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+              <span className="block font-mono text-xs text-[#736E66] dark:text-[#858179]">School classes</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] dark:text-[#EFECE6] mt-1">
                 8th to 12th (PCB &amp; Arts)
               </span>
             </div>
             <div>
-              <span className="block font-mono text-xs text-[#736E66]">Exam simulation</span>
-              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+              <span className="block font-mono text-xs text-[#736E66] dark:text-[#858179]">Exam simulation</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] dark:text-[#EFECE6] mt-1">
                 Sectional CBT mock series
               </span>
             </div>
             <div>
-              <span className="block font-mono text-xs text-[#736E66]">Skill testing</span>
-              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+              <span className="block font-mono text-xs text-[#736E66] dark:text-[#858179]">Skill testing</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] dark:text-[#EFECE6] mt-1">
                 Net WPM, KDPH &amp; mistake diff
               </span>
             </div>
             <div>
-              <span className="block font-mono text-xs text-[#736E66]">Offline center</span>
-              <span className="block font-heading font-medium text-base text-[#18181B] mt-1">
+              <span className="block font-mono text-xs text-[#736E66] dark:text-[#858179]">Offline center</span>
+              <span className="block font-heading font-medium text-base text-[#18181B] dark:text-[#EFECE6] mt-1">
                 Hari Nagar Extn, Badarpur
               </span>
             </div>
@@ -208,22 +208,22 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── 2. FEATURED CBT MOCK TESTS ── */}
-      <section className="py-16 sm:py-20 bg-[#EFEBE2]/55 border-b border-[#18181B]/10">
+      <section className="py-16 sm:py-20 bg-[#EFEBE2]/55 dark:bg-[#1C1C1F]/60 border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#18181B]/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#18181B]/10 dark:border-white/10">
             <div>
-              <span className="font-mono text-xs text-[#B45309]">Online examination portal</span>
-              <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] mt-1">
+              <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Online examination portal</span>
+              <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] dark:text-[#EFECE6] mt-1">
                 All-India CBT mock test series
               </h2>
-              <p className="text-[#52504A] text-sm sm:text-base mt-2 max-w-xl">
+              <p className="text-[#52504A] dark:text-[#A6A29A] text-sm sm:text-base mt-2 max-w-xl">
                 Timed examinations with question palettes, negative marking rules, and complete answer-key breakdowns.
               </p>
             </div>
 
             <Link
               to="/tests"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#18181B] hover:text-[#B45309] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#18181B] dark:text-[#EFECE6] hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors shrink-0"
             >
               <span>View all mock tests</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -234,10 +234,10 @@ const Home: React.FC = () => {
             {loadingTests ? (
               [1, 2, 3].map((i) => (
                 <div key={i} className="academic-card p-6 animate-pulse space-y-4">
-                  <div className="h-4 bg-[#EFEBE2] rounded w-1/3" />
-                  <div className="h-6 bg-[#EFEBE2] rounded w-3/4" />
-                  <div className="h-12 bg-[#EFEBE2] rounded" />
-                  <div className="h-10 bg-[#EFEBE2] rounded-lg" />
+                  <div className="h-4 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-1/3" />
+                  <div className="h-6 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-3/4" />
+                  <div className="h-12 bg-[#EFEBE2] dark:bg-[#26262A] rounded" />
+                  <div className="h-10 bg-[#EFEBE2] dark:bg-[#26262A] rounded-lg" />
                 </div>
               ))
             ) : featuredTests.length > 0 ? (
@@ -248,34 +248,34 @@ const Home: React.FC = () => {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="font-mono text-xs text-[#52504A] px-2 py-0.5 rounded-[5px] bg-[#EFEBE2]">
+                      <span className="font-mono text-xs text-[#52504A] dark:text-[#A6A29A] px-2 py-0.5 rounded-[5px] bg-[#EFEBE2] dark:bg-[#26262A]">
                         {test.category || 'General'}
                       </span>
-                      <span className="font-mono text-xs font-medium text-[#15803D]">
+                      <span className="font-mono text-xs font-medium text-[#15803D] dark:text-[#4CC38A]">
                         {test.is_free ? 'Free' : `₹${test.price}`}
                       </span>
                     </div>
 
-                    <h3 className="font-heading font-semibold text-lg text-[#18181B] leading-snug mb-2">
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B] dark:text-[#EFECE6] leading-snug mb-2">
                       {test.title}
                     </h3>
 
-                    <p className="text-sm text-[#52504A] line-clamp-2 leading-relaxed mb-5">
+                    <p className="text-sm text-[#52504A] dark:text-[#A6A29A] line-clamp-2 leading-relaxed mb-5">
                       {test.description || 'Full-length computer-based mock exam adhering to current recruiting patterns.'}
                     </p>
 
-                    <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#18181B]/10 mb-5 font-mono tabular-nums">
+                    <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#18181B]/10 dark:border-white/10 mb-5 font-mono tabular-nums">
                       <div>
-                        <span className="block text-xs text-[#736E66]">Time</span>
-                        <span className="text-sm font-medium text-[#18181B]">{test.duration_minutes}m</span>
+                        <span className="block text-xs text-[#736E66] dark:text-[#858179]">Time</span>
+                        <span className="text-sm font-medium text-[#18181B] dark:text-[#EFECE6]">{test.duration_minutes}m</span>
                       </div>
                       <div>
-                        <span className="block text-xs text-[#736E66]">Marks</span>
-                        <span className="text-sm font-medium text-[#18181B]">{test.total_marks}</span>
+                        <span className="block text-xs text-[#736E66] dark:text-[#858179]">Marks</span>
+                        <span className="text-sm font-medium text-[#18181B] dark:text-[#EFECE6]">{test.total_marks}</span>
                       </div>
                       <div>
-                        <span className="block text-xs text-[#736E66]">Negative</span>
-                        <span className="text-sm font-medium text-[#18181B]">
+                        <span className="block text-xs text-[#736E66] dark:text-[#858179]">Negative</span>
+                        <span className="text-sm font-medium text-[#18181B] dark:text-[#EFECE6]">
                           {test.negative_marks > 0 ? `-${test.negative_marks}` : 'None'}
                         </span>
                       </div>
@@ -284,7 +284,7 @@ const Home: React.FC = () => {
 
                   <Link
                     to={`/tests/${test.id}`}
-                    className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] text-xs font-medium inline-flex items-center justify-between transition-colors duration-150"
+                    className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] dark:bg-[#EFECE6] dark:hover:bg-[#F59E0B] text-[#F7F4EE] dark:text-[#141416] dark:hover:text-white text-xs font-medium inline-flex items-center justify-between transition-colors duration-150"
                   >
                     <span>Attempt mock test</span>
                     <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -300,21 +300,21 @@ const Home: React.FC = () => {
                 <div key={idx} className="academic-card p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="font-mono text-xs text-[#52504A] px-2 py-0.5 rounded-[5px] bg-[#EFEBE2]">
+                      <span className="font-mono text-xs text-[#52504A] dark:text-[#A6A29A] px-2 py-0.5 rounded-[5px] bg-[#EFEBE2] dark:bg-[#26262A]">
                         {item.cat}
                       </span>
-                      <span className="font-mono text-xs text-[#736E66]">{item.time} &bull; {item.marks} marks</span>
+                      <span className="font-mono text-xs text-[#736E66] dark:text-[#858179]">{item.time} &bull; {item.marks} marks</span>
                     </div>
-                    <h3 className="font-heading font-semibold text-lg text-[#18181B] mb-2">
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B] dark:text-[#EFECE6] mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#52504A] mb-5 leading-relaxed">
+                    <p className="text-sm text-[#52504A] dark:text-[#A6A29A] mb-5 leading-relaxed">
                       Structured exam series with bilingual solutions, sectional breakdowns, and attempt history.
                     </p>
                   </div>
                   <Link
                     to="/tests"
-                    className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] text-xs font-medium inline-flex items-center justify-between transition-colors duration-150"
+                    className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] dark:bg-[#EFECE6] dark:hover:bg-[#F59E0B] text-[#F7F4EE] dark:text-[#141416] dark:hover:text-white text-xs font-medium inline-flex items-center justify-between transition-colors duration-150"
                   >
                     <span>Open mock tests</span>
                     <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -327,14 +327,14 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── 3. COURSE PATHWAYS (Booklet Index Layout) ── */}
-      <section className="py-16 sm:py-20 bg-[#F7F4EE] border-b border-[#18181B]/10">
+      <section className="py-16 sm:py-20 bg-[#F7F4EE] dark:bg-[#141416] border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-xs text-[#B45309]">Structured academic streams</span>
-            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] mt-1">
+            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Structured academic streams</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] dark:text-[#EFECE6] mt-1">
               Educational programs built for clarity
             </h2>
-            <p className="text-[#52504A] text-sm sm:text-base mt-2">
+            <p className="text-[#52504A] dark:text-[#A6A29A] text-sm sm:text-base mt-2">
               Three distinct tracks spanning school board subjects, competitive recruitment examinations, and practical computer literacy.
             </p>
           </div>
@@ -348,27 +348,27 @@ const Home: React.FC = () => {
                   className="academic-card p-6 sm:p-7 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#18181B]/10">
+                    <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#18181B]/10 dark:border-white/10">
                       <div className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 text-[#52504A]" strokeWidth={1.5} />
-                        <span className="font-mono text-xs text-[#736E66]">{cat.index}</span>
+                        <Icon className="w-4 h-4 text-[#52504A] dark:text-[#A6A29A]" strokeWidth={1.5} />
+                        <span className="font-mono text-xs text-[#736E66] dark:text-[#858179]">{cat.index}</span>
                       </div>
-                      <span className="text-xs font-medium text-[#B45309]">
+                      <span className="text-xs font-medium text-[#B45309] dark:text-[#F59E0B]">
                         {cat.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-heading font-semibold text-xl text-[#18181B] mb-2">
+                    <h3 className="font-heading font-semibold text-xl text-[#18181B] dark:text-[#EFECE6] mb-2">
                       {cat.title}
                     </h3>
-                    <p className="text-[#52504A] text-sm leading-relaxed mb-6">
+                    <p className="text-[#52504A] dark:text-[#A6A29A] text-sm leading-relaxed mb-6">
                       {cat.desc}
                     </p>
 
                     <div className="space-y-2.5 mb-8">
                       {cat.highlights.map((item) => (
-                        <div key={item} className="flex items-start gap-2.5 text-sm text-[#18181B]">
-                          <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" strokeWidth={1.5} />
+                        <div key={item} className="flex items-start gap-2.5 text-sm text-[#18181B] dark:text-[#EFECE6]">
+                          <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#4CC38A] shrink-0 mt-0.5" strokeWidth={1.5} />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -377,10 +377,10 @@ const Home: React.FC = () => {
 
                   <Link
                     to="/courses"
-                    className="inline-flex items-center justify-between w-full pt-4 border-t border-[#18181B]/10 text-sm font-medium text-[#18181B] hover:text-[#B45309] transition-colors group"
+                    className="inline-flex items-center justify-between w-full pt-4 border-t border-[#18181B]/10 dark:border-white/10 text-sm font-medium text-[#18181B] dark:text-[#EFECE6] hover:text-[#B45309] dark:hover:text-[#F59E0B] transition-colors group"
                   >
                     <span>View full syllabus and timings</span>
-                    <ArrowRight className="w-4 h-4 text-[#736E66] group-hover:text-[#B45309]" strokeWidth={1.5} />
+                    <ArrowRight className="w-4 h-4 text-[#736E66] dark:text-[#858179] group-hover:text-[#B45309] dark:group-hover:text-[#F59E0B]" strokeWidth={1.5} />
                   </Link>
                 </div>
               )
@@ -390,20 +390,20 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── 4. INSTITUTIONAL METHODOLOGY (Ledger List Layout, not generic Bento) ── */}
-      <section className="py-16 sm:py-20 bg-[#FCFBF8] border-b border-[#18181B]/10">
+      <section className="py-16 sm:py-20 bg-[#FCFBF8] dark:bg-[#1C1C1F]/40 border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4 space-y-3">
-              <span className="font-mono text-xs text-[#B45309]">Pedagogy &amp; tooling</span>
-              <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B]">
+              <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Pedagogy &amp; tooling</span>
+              <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] dark:text-[#EFECE6]">
                 Built for steady, measurable progress
               </h2>
-              <p className="text-sm text-[#52504A] leading-relaxed">
+              <p className="text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
                 Combining offline classroom discipline with computer-based examination software used across government recruitments.
               </p>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-[#18181B]/10 border-y border-[#18181B]/10">
+            <div className="lg:col-span-8 divide-y divide-[#18181B]/10 dark:divide-white/10 border-y border-[#18181B]/10 dark:border-white/10">
               {studyFeatures.map((feat) => {
                 const Icon = feat.icon
                 return (
@@ -412,13 +412,13 @@ const Home: React.FC = () => {
                     className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
                   >
                     <div className="sm:col-span-5 flex items-center gap-3">
-                      <span className="font-mono text-xs text-[#736E66] w-6 shrink-0">{feat.tag}</span>
-                      <Icon className="w-4 h-4 text-[#52504A] shrink-0" strokeWidth={1.5} />
-                      <h3 className="font-heading font-medium text-base text-[#18181B]">
+                      <span className="font-mono text-xs text-[#736E66] dark:text-[#858179] w-6 shrink-0">{feat.tag}</span>
+                      <Icon className="w-4 h-4 text-[#52504A] dark:text-[#A6A29A] shrink-0" strokeWidth={1.5} />
+                      <h3 className="font-heading font-medium text-base text-[#18181B] dark:text-[#EFECE6]">
                         {feat.title}
                       </h3>
                     </div>
-                    <p className="sm:col-span-7 text-sm text-[#52504A] leading-relaxed sm:pl-0 pl-9">
+                    <p className="sm:col-span-7 text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed sm:pl-0 pl-9">
                       {feat.desc}
                     </p>
                   </div>
@@ -517,11 +517,11 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── 6. LEARNING WORKFLOW (Factual Three-Stage Format) ── */}
-      <section className="py-16 sm:py-20 bg-[#F7F4EE] border-b border-[#18181B]/10">
+      <section className="py-16 sm:py-20 bg-[#F7F4EE] dark:bg-[#141416] border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <span className="font-mono text-xs text-[#B45309]">Study cadence</span>
-            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] mt-1">
+            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Study cadence</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] dark:text-[#EFECE6] mt-1">
               How students prepare at GLD Shikshalaya
             </h2>
           </div>
@@ -529,9 +529,9 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {trainingFlow.map((item) => (
               <div key={item.step} className="academic-card p-6 space-y-3">
-                <span className="font-mono text-xs text-[#736E66] block">{item.step}</span>
-                <h3 className="font-heading font-semibold text-lg text-[#18181B]">{item.title}</h3>
-                <p className="text-sm text-[#52504A] leading-relaxed">{item.detail}</p>
+                <span className="font-mono text-xs text-[#736E66] dark:text-[#858179] block">{item.step}</span>
+                <h3 className="font-heading font-semibold text-lg text-[#18181B] dark:text-[#EFECE6]">{item.title}</h3>
+                <p className="text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -539,13 +539,13 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── 7. CLOSING CTA ── */}
-      <section className="py-16 sm:py-20 bg-[#EFEBE2]">
+      <section className="py-16 sm:py-20 bg-[#EFEBE2] dark:bg-[#1C1C1F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl space-y-2">
-            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B]">
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#18181B] dark:text-[#EFECE6]">
               Visit our Badarpur campus or start practicing online
             </h2>
-            <p className="text-sm sm:text-base text-[#52504A] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
               Speak with faculty about upcoming school or competitive batches, or jump straight into a timed mock exam or typing drill.
             </p>
           </div>
@@ -553,13 +553,13 @@ const Home: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] text-sm font-medium inline-flex items-center justify-center transition-colors duration-150"
+              className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] dark:bg-[#EFECE6] dark:hover:bg-white text-[#F7F4EE] dark:text-[#141416] text-sm font-medium inline-flex items-center justify-center transition-colors duration-150"
             >
               Book campus counseling
             </Link>
             <Link
               to="/typing-tests/practice"
-              className="h-11 px-6 rounded-lg bg-[#FCFBF8] hover:bg-white text-[#18181B] text-sm font-medium border border-[#18181B]/15 inline-flex items-center justify-center transition-colors duration-150"
+              className="h-11 px-6 rounded-lg bg-[#FCFBF8] hover:bg-white dark:bg-[#26262A] dark:hover:bg-[#2E2E33] text-[#18181B] dark:text-[#EFECE6] text-sm font-medium border border-[#18181B]/15 dark:border-white/12 inline-flex items-center justify-center transition-colors duration-150"
             >
               Try free typing drill
             </Link>

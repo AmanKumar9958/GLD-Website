@@ -128,17 +128,17 @@ export const HeroWorkbenchPreview: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#FCFBF8] rounded-xl border border-[#18181B]/14 shadow-premium overflow-hidden">
+    <div className="bg-[#FCFBF8] dark:bg-[#1C1C1F] rounded-xl border border-[#18181B]/14 dark:border-white/12 shadow-premium overflow-hidden">
       {/* Workbench Window Header */}
-      <div className="bg-[#EFEBE2] border-b border-[#18181B]/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1 bg-[#FCFBF8] p-0.5 rounded-lg border border-[#18181B]/10">
+      <div className="bg-[#EFEBE2] dark:bg-[#26262A] border-b border-[#18181B]/10 dark:border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1 bg-[#FCFBF8] dark:bg-[#1C1C1F] p-0.5 rounded-lg border border-[#18181B]/10 dark:border-white/10">
           <button
             type="button"
             onClick={() => setActiveTab('cbt')}
             className={`px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
               activeTab === 'cbt'
-                ? 'bg-[#18181B] text-[#F7F4EE]'
-                : 'text-[#52504A] hover:text-[#18181B]'
+                ? 'bg-[#18181B] dark:bg-[#EFECE6] text-[#F7F4EE] dark:text-[#141416]'
+                : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:hover:text-[#EFECE6]'
             }`}
           >
             <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -153,8 +153,8 @@ export const HeroWorkbenchPreview: React.FC = () => {
             }}
             className={`px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
               activeTab === 'typing'
-                ? 'bg-[#18181B] text-[#F7F4EE]'
-                : 'text-[#52504A] hover:text-[#18181B]'
+                ? 'bg-[#18181B] dark:bg-[#EFECE6] text-[#F7F4EE] dark:text-[#141416]'
+                : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:hover:text-[#EFECE6]'
             }`}
           >
             <Keyboard className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -162,7 +162,7 @@ export const HeroWorkbenchPreview: React.FC = () => {
           </button>
         </div>
 
-        <span className="font-mono text-xs text-[#736E66]">
+        <span className="font-mono text-xs text-[#736E66] dark:text-[#858179]">
           Interactive sample preview
         </span>
       </div>
@@ -171,28 +171,28 @@ export const HeroWorkbenchPreview: React.FC = () => {
       {activeTab === 'cbt' ? (
         <div className="p-5 sm:p-6 space-y-5">
           {/* Exam Meta Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#18181B]/10">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#18181B]/10 dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono text-xs font-medium px-2 py-0.5 rounded bg-[#EFEBE2] text-[#18181B]">
+              <span className="font-mono text-xs font-medium px-2 py-0.5 rounded bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6]">
                 Q{qIdx + 1} / {DEMO_QUESTIONS.length}
               </span>
-              <span className="text-xs font-medium text-[#52504A]">
+              <span className="text-xs font-medium text-[#52504A] dark:text-[#A6A29A]">
                 {currentQ.section}
               </span>
             </div>
 
-            <div className="flex items-center gap-3 font-mono text-xs text-[#52504A] tabular-nums">
-              <span className="text-[#15803D]">+2.0</span>
-              <span className="text-[#B91C1C]">-0.5</span>
-              <span className="inline-flex items-center gap-1 text-[#18181B] font-medium">
-                <Clock className="w-3.5 h-3.5 text-[#B45309]" strokeWidth={1.5} />
+            <div className="flex items-center gap-3 font-mono text-xs text-[#52504A] dark:text-[#A6A29A] tabular-nums">
+              <span className="text-[#15803D] dark:text-[#4CC38A]">+2.0</span>
+              <span className="text-[#B91C1C] dark:text-[#F87171]">-0.5</span>
+              <span className="inline-flex items-center gap-1 text-[#18181B] dark:text-[#EFECE6] font-medium">
+                <Clock className="w-3.5 h-3.5 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
                 44:18
               </span>
             </div>
           </div>
 
           {/* Question Statement */}
-          <p className="text-sm sm:text-[15px] font-medium text-[#18181B] leading-relaxed">
+          <p className="text-sm sm:text-[15px] font-medium text-[#18181B] dark:text-[#EFECE6] leading-relaxed">
             {currentQ.prompt}
           </p>
 
@@ -204,19 +204,19 @@ export const HeroWorkbenchPreview: React.FC = () => {
               const isRight = idx === currentQ.correctIndex
               const showCorrection = keyVisible && (isRight || isChosen)
 
-              let boxStyle = 'bg-[#FCFBF8] border-[#18181B]/12 hover:border-[#18181B]/30 text-[#18181B]'
-              let tagStyle = 'bg-[#EFEBE2] text-[#52504A]'
+              let boxStyle = 'bg-[#FCFBF8] dark:bg-[#141416]/60 border-[#18181B]/12 dark:border-white/12 hover:border-[#18181B]/30 dark:hover:border-white/25 text-[#18181B] dark:text-[#EFECE6]'
+              let tagStyle = 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A]'
 
               if (showCorrection) {
                 if (isRight) {
-                  boxStyle = 'bg-[#EDF5EE] border-[#15803D]/40 text-[#18181B]'
+                  boxStyle = 'bg-[#EDF5EE] dark:bg-[#15803D]/15 border-[#15803D]/40 dark:border-[#4CC38A]/40 text-[#18181B] dark:text-[#EFECE6]'
                   tagStyle = 'bg-[#15803D] text-white'
                 } else if (isChosen) {
-                  boxStyle = 'bg-[#FEF2F2] border-[#B91C1C]/40 text-[#18181B]'
+                  boxStyle = 'bg-[#FEF2F2] dark:bg-[#B91C1C]/15 border-[#B91C1C]/40 dark:border-[#F87171]/40 text-[#18181B] dark:text-[#EFECE6]'
                   tagStyle = 'bg-[#B91C1C] text-white'
                 }
               } else if (isChosen) {
-                boxStyle = 'bg-[#FDF8F2] border-[#B45309] text-[#18181B]'
+                boxStyle = 'bg-[#FDF8F2] dark:bg-[#B45309]/15 border-[#B45309] dark:border-[#F59E0B] text-[#18181B] dark:text-[#EFECE6]'
                 tagStyle = 'bg-[#B45309] text-white'
               }
 
@@ -232,7 +232,7 @@ export const HeroWorkbenchPreview: React.FC = () => {
                   </span>
                   <span className="flex-1">{opt}</span>
                   {keyVisible && isRight && (
-                    <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0" strokeWidth={2} />
+                    <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4CC38A] shrink-0" strokeWidth={2} />
                   )}
                 </button>
               )
@@ -240,22 +240,22 @@ export const HeroWorkbenchPreview: React.FC = () => {
           </div>
 
           {keyVisible && (
-            <div className="p-3 rounded-lg bg-[#EFEBE2]/70 border border-[#18181B]/10 text-xs text-[#52504A] leading-relaxed">
-              <strong className="text-[#18181B]">Solution note:</strong> {currentQ.note}
+            <div className="p-3 rounded-lg bg-[#EFEBE2]/70 dark:bg-[#26262A] border border-[#18181B]/10 dark:border-white/10 text-xs text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
+              <strong className="text-[#18181B] dark:text-[#EFECE6]">Solution note:</strong> {currentQ.note}
             </div>
           )}
 
           {/* Palette & Action Bar */}
-          <div className="pt-3 border-t border-[#18181B]/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3 border-t border-[#18181B]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {DEMO_QUESTIONS.map((q, idx) => {
                 const answered = selectedMap[idx] !== null && selectedMap[idx] !== undefined
                 const marked = markedMap[idx]
                 const active = qIdx === idx
 
-                let pillCls = 'bg-[#EFEBE2] text-[#52504A] border-[#18181B]/12'
-                if (marked) pillCls = 'bg-[#FDF8F2] text-[#B45309] border-[#B45309]/40'
-                else if (answered) pillCls = 'bg-[#EDF5EE] text-[#15803D] border-[#15803D]/30'
+                let pillCls = 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] border-[#18181B]/12 dark:border-white/12'
+                if (marked) pillCls = 'bg-[#FDF8F2] dark:bg-[#B45309]/20 text-[#B45309] dark:text-[#F59E0B] border-[#B45309]/40'
+                else if (answered) pillCls = 'bg-[#EDF5EE] dark:bg-[#15803D]/20 text-[#15803D] dark:text-[#4CC38A] border-[#15803D]/30'
 
                 return (
                   <button
@@ -263,7 +263,7 @@ export const HeroWorkbenchPreview: React.FC = () => {
                     type="button"
                     onClick={() => setQIdx(idx)}
                     className={`w-7 h-7 rounded-[6px] border font-mono text-xs font-medium cursor-pointer ${pillCls} ${
-                      active ? 'ring-2 ring-[#18181B] ring-offset-1 ring-offset-[#FCFBF8]' : ''
+                      active ? 'ring-2 ring-[#18181B] dark:ring-[#EFECE6] ring-offset-1 ring-offset-[#FCFBF8] dark:ring-offset-[#1C1C1F]' : ''
                     }`}
                     title={`Sample question ${idx + 1}`}
                   >
@@ -277,8 +277,8 @@ export const HeroWorkbenchPreview: React.FC = () => {
                 onClick={() => setMarkedMap((prev) => ({ ...prev, [qIdx]: !isMarked }))}
                 className={`ml-1 px-2.5 py-1 rounded-[6px] border text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
                   isMarked
-                    ? 'bg-[#FDF8F2] border-[#B45309] text-[#B45309]'
-                    : 'bg-[#FCFBF8] border-[#18181B]/12 text-[#52504A] hover:text-[#18181B]'
+                    ? 'bg-[#FDF8F2] dark:bg-[#B45309]/20 border-[#B45309] dark:border-[#F59E0B] text-[#B45309] dark:text-[#F59E0B]'
+                    : 'bg-[#FCFBF8] dark:bg-[#26262A] border-[#18181B]/12 dark:border-white/12 text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:hover:text-[#EFECE6]'
                 }`}
               >
                 <Bookmark className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -290,7 +290,7 @@ export const HeroWorkbenchPreview: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowKey((prev) => ({ ...prev, [qIdx]: !keyVisible }))}
-                className="px-3 py-1.5 rounded-lg border border-[#18181B]/15 text-xs font-medium text-[#18181B] hover:bg-[#EFEBE2] transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-xs font-medium text-[#18181B] dark:text-[#EFECE6] hover:bg-[#EFEBE2] dark:hover:bg-[#26262A] transition-colors cursor-pointer"
               >
                 {keyVisible ? 'Hide key' : 'Check key'}
               </button>
