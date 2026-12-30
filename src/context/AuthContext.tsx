@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useMemo } from 'react'
+import React, { createContext, useContext, useEffect, useState, useMemo, useRef } from 'react'
 import { User, Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { DatabaseUser } from '../types/test'
@@ -30,6 +30,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<DatabaseUser | null>(null)
   const [loading, setLoading] = useState(true)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
+  const fetchedUserIdRef = useRef<string | null>(null)
+  const inFlightProfileRef = useRef<Promise<void> | null>(null)
 
   const openAuthModal = (_mode?: string) => {
     setIsAuthModalOpen(true)
@@ -39,58 +41,74 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsAuthModalOpen(false)
   }
 
-  // Fetch or sync profile in public.users table
-  const fetchProfile = async (currentUser: User) => {
-    try {
-      const { data, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('id', currentUser.id)
-        .maybeSingle()
+  // Fetch or sync profile in public.users table (deduplicated per user session)
+  const fetchProfile = async (currentUser: User, force = false) => {
+    if (!force && fetchedUserIdRef.current === currentUser.id) {
+      return
+    }
+    if (inFlightProfileRef.current) {
+      return inFlightProfileRef.current
+    }
 
-      const googleName =
-        currentUser.user_metadata?.full_name ||
-        currentUser.user_metadata?.name ||
-        currentUser.email?.split('@')[0] ||
-        'Student'
-
-      const googlePhoto =
-        currentUser.user_metadata?.avatar_url ||
-        currentUser.user_metadata?.picture ||
-        null
-
-      if (!error && data) {
-        // If data exists, update photo or name if missing
-        if (!data.photo_url && googlePhoto) {
-          await supabase.from('users').update({ photo_url: googlePhoto }).eq('id', currentUser.id)
-          data.photo_url = googlePhoto
-        }
-        setProfile(data)
-      } else {
-        // If profile doesn't exist, create it in public.users
-        const newProfile: Partial<DatabaseUser> = {
-          id: currentUser.id,
-          email: currentUser.email || '',
-          name: googleName,
-          role: 'student',
-          phone: currentUser.user_metadata?.phone || null,
-          photo_url: googlePhoto,
-        }
-        const { data: created } = await supabase
+    const run = async () => {
+      try {
+        const { data, error } = await supabase
           .from('users')
-          .upsert([newProfile])
-          .select()
+          .select('*')
+          .eq('id', currentUser.id)
           .maybeSingle()
 
-        if (created) {
-          setProfile(created)
+        const googleName =
+          currentUser.user_metadata?.full_name ||
+          currentUser.user_metadata?.name ||
+          currentUser.email?.split('@')[0] ||
+          'Student'
+
+        const googlePhoto =
+          currentUser.user_metadata?.avatar_url ||
+          currentUser.user_metadata?.picture ||
+          null
+
+        if (!error && data) {
+          // If data exists, update photo or name if missing
+          if (!data.photo_url && googlePhoto) {
+            await supabase.from('users').update({ photo_url: googlePhoto }).eq('id', currentUser.id)
+            data.photo_url = googlePhoto
+          }
+          setProfile(data)
+          fetchedUserIdRef.current = currentUser.id
         } else {
-          setProfile(newProfile as DatabaseUser)
+          // If profile doesn't exist, create it in public.users
+          const newProfile: Partial<DatabaseUser> = {
+            id: currentUser.id,
+            email: currentUser.email || '',
+            name: googleName,
+            role: 'student',
+            phone: currentUser.user_metadata?.phone || null,
+            photo_url: googlePhoto,
+          }
+          const { data: created } = await supabase
+            .from('users')
+            .upsert([newProfile])
+            .select()
+            .maybeSingle()
+
+          if (created) {
+            setProfile(created)
+          } else {
+            setProfile(newProfile as DatabaseUser)
+          }
+          fetchedUserIdRef.current = currentUser.id
         }
+      } catch (err) {
+        console.error('Error syncing user profile:', err)
+      } finally {
+        inFlightProfileRef.current = null
       }
-    } catch (err) {
-      console.error('Error syncing user profile:', err)
     }
+
+    inFlightProfileRef.current = run()
+    return inFlightProfileRef.current
   }
 
   useEffect(() => {
@@ -108,12 +126,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     })
 
     // 2. Auth state changes listener
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
       setSession(newSession)
       setUser(newSession?.user || null)
       if (newSession?.user) {
-        await fetchProfile(newSession.user)
+        if (event !== 'TOKEN_REFRESHED') {
+          await fetchProfile(newSession.user)
+        }
       } else {
+        fetchedUserIdRef.current = null
         setProfile(null)
       }
       setLoading(false)
