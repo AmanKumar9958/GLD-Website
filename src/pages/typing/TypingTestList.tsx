@@ -11,12 +11,11 @@ import {
   Keyboard,
 } from 'lucide-react'
 import {
-  fetchPublishedTypingTests,
-  fetchStudentTypingAttempts,
   grantTypingAttemptAccess,
 } from '../../services/typingService'
 import { TypingTest, TypingAttempt } from '../../types/typing'
 import { useAuth } from '../../context/AuthContext'
+import { usePublishedTypingTests, useStudentTypingAttempts } from '../../hooks/useAppQueries'
 
 const INITIAL_VISIBLE_PASSAGES = 4
 const LOAD_MORE_STEP = 4
@@ -25,9 +24,10 @@ export const TypingTestList: React.FC = () => {
   const navigate = useNavigate()
   const { user, openAuthModal } = useAuth()
 
-  const [tests, setTests] = useState<TypingTest[]>([])
-  const [attempts, setAttempts] = useState<TypingAttempt[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { data: tests = [], isLoading: testsLoading } = usePublishedTypingTests()
+  const { data: attempts = [], isLoading: attemptsLoading } = useStudentTypingAttempts(user?.id)
+  const isLoading = testsLoading || (Boolean(user) && attemptsLoading)
+
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [quickMinutes, setQuickMinutes] = useState(3)
@@ -36,26 +36,6 @@ export const TypingTestList: React.FC = () => {
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_PASSAGES)
   }, [selectedCategory, searchQuery])
-
-  useEffect(() => {
-    async function load() {
-      try {
-        setIsLoading(true)
-        const testsData = await fetchPublishedTypingTests()
-        setTests(testsData)
-
-        if (user) {
-          const attData = await fetchStudentTypingAttempts(user.id)
-          setAttempts(attData)
-        }
-      } catch (err) {
-        console.error('Failed to load typing tests:', err)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    load()
-  }, [user])
 
   const categories = useMemo(() => {
     const map = new Map<string, number>()
