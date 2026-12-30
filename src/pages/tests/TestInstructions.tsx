@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -11,36 +11,18 @@ import {
   ChevronRight,
   FileSpreadsheet
 } from 'lucide-react'
-import { fetchTestWithQuestions } from '../../services/testService'
-import { MockTest, TestQuestion } from '../../types/test'
 import { useAuth } from '../../context/AuthContext'
+import { useTestWithQuestions } from '../../hooks/useAppQueries'
 
 export const TestInstructions: React.FC = () => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { user, openAuthModal } = useAuth()
 
-  const [test, setTest] = useState<MockTest | null>(null)
-  const [questions, setQuestions] = useState<TestQuestion[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { data, isLoading } = useTestWithQuestions(id)
+  const test = data?.test ?? null
+  const questions = data?.questions ?? []
   const [hasAgreed, setHasAgreed] = useState(false)
-
-  useEffect(() => {
-    async function loadTest() {
-      if (!id) return
-      try {
-        setIsLoading(true)
-        const data = await fetchTestWithQuestions(id)
-        setTest(data.test)
-        setQuestions(data.questions)
-      } catch (err) {
-        console.error('Failed to load test instructions:', err)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    loadTest()
-  }, [id])
 
   const sectionBreakdown = useMemo(() => {
     const map: Record<string, number> = {}

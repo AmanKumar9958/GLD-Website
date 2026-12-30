@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -12,8 +12,7 @@ import {
   ClipboardCheck,
   Keyboard
 } from 'lucide-react'
-import { fetchPublishedTests } from '../services/testService'
-import { MockTest } from '../types/test'
+import { usePublishedTests } from '../hooks/useAppQueries'
 import { HeroWorkbenchPreview } from '../components/home/HeroWorkbenchPreview'
 
 const courseCategories = [
@@ -116,22 +115,8 @@ const trainingFlow = [
 ]
 
 const Home: React.FC = () => {
-  const [featuredTests, setFeaturedTests] = useState<MockTest[]>([])
-  const [loadingTests, setLoadingTests] = useState(true)
-
-  useEffect(() => {
-    async function getTests() {
-      try {
-        const tests = await fetchPublishedTests()
-        setFeaturedTests(tests.slice(0, 3))
-      } catch (err) {
-        console.error('Error fetching tests for homepage:', err)
-      } finally {
-        setLoadingTests(false)
-      }
-    }
-    getTests()
-  }, [])
+  const { data: publishedTests = [], isLoading: loadingTests } = usePublishedTests()
+  const featuredTests = publishedTests.slice(0, 3)
 
   return (
     <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-16 md:pb-0">

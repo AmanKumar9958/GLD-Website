@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Clock,
   ChevronLeft,
@@ -13,18 +14,20 @@ import {
   User as UserIcon,
   LayoutGrid
 } from 'lucide-react'
-import { fetchTestWithQuestions, submitTestAttempt, grantAttemptAccess } from '../../services/testService'
-import { MockTest, TestQuestion, StudentAnswerItem, QuestionStatus } from '../../types/test'
+import { submitTestAttempt, grantAttemptAccess } from '../../services/testService'
+import { StudentAnswerItem, QuestionStatus } from '../../types/test'
 import { useAuth } from '../../context/AuthContext'
+import { useTestWithQuestions, queryKeys } from '../../hooks/useAppQueries'
 
 export const ExamRoom: React.FC = () => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { user } = useAuth()
+  const queryClient = useQueryClient()
 
-  const [test, setTest] = useState<MockTest | null>(null)
-  const [questions, setQuestions] = useState<TestQuestion[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { data: testData, isLoading, isError } = useTestWithQuestions(id)
+  const test = testData?.test ?? null
+  const questions = testData?.questions ?? []
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [activeSection, setActiveSection] = useState<string>('')
@@ -32,7 +35,6 @@ export const ExamRoom: React.FC = () => {
   const [visitedQuestions, setVisitedQuestions] = useState<Record<string, boolean>>({})
 
   const [timeLeft, setTimeLeft] = useState<number>(0)
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false)
 
@@ -41,36 +43,39 @@ export const ExamRoom: React.FC = () => {
   const [pendingSectionSwitch, setPendingSectionSwitch] = useState<string | null>(null)
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const initializedTestIdRef = useRef<string | null>(null)
+
+  const submitMutation = useMutation({
+    mutationFn: submitTestAttempt,
+    onSuccess: (result) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.studentAttempts(user?.id) })
+      grantAttemptAccess(result.attemptId)
+      navigate(`/tests/result/${result.attemptId}`, { replace: true })
+    },
+    onError: (err: any) => {
+      alert('Failed to submit exam: ' + err.message)
+    },
+  })
+  const isSubmitting = submitMutation.isPending
 
   useEffect(() => {
-    async function init() {
-      if (!id) return
-      try {
-        setIsLoading(true)
-        const data = await fetchTestWithQuestions(id)
-        if (!data.test) {
-          throw new Error('Test not found or deleted')
-        }
-        setTest(data.test)
-        setQuestions(data.questions)
-
-        if (data.questions.length > 0) {
-          const firstSec = data.questions[0].section_name || 'General'
-          setActiveSection(firstSec)
-          setVisitedQuestions({ [data.questions[0].id]: true })
-        }
-
-        setTimeLeft(data.test.duration_minutes * 60)
-      } catch (err) {
-        console.error('Error loading exam:', err)
-        alert('Failed to load test questions. Redirecting to tests catalog.')
-        navigate('/tests')
-      } finally {
-        setIsLoading(false)
-      }
+    if (!isLoading && (isError || (id && !test))) {
+      alert('Failed to load test questions. Redirecting to tests catalog.')
+      navigate('/tests')
     }
-    init()
-  }, [id, navigate])
+  }, [isLoading, isError, id, test, navigate])
+
+  useEffect(() => {
+    if (!test || initializedTestIdRef.current === test.id) return
+    initializedTestIdRef.current = test.id
+
+    if (questions.length > 0) {
+      const firstSec = questions[0].section_name || 'General'
+      setActiveSection(firstSec)
+      setVisitedQuestions({ [questions[0].id]: true })
+    }
+    setTimeLeft(test.duration_minutes * 60)
+  }, [test, questions])
 
   useEffect(() => {
     if (timeLeft <= 0 || isLoading || isSubmitting) return
@@ -221,36 +226,27 @@ export const ExamRoom: React.FC = () => {
     setPendingSectionSwitch(null)
   }
 
-  const handleFinalSubmit = async () => {
-    if (!test || !user) return
-    setIsSubmitting(true)
+  const handleFinalSubmit = () => {
+    if (!test || !user || submitMutation.isPending) return
     setShowSubmitModal(false)
 
-    try {
-      const payloadAnswers: StudentAnswerItem[] = questions.map((q) => ({
-        question_id: q.id,
-        selected_option_index: answers[q.id]?.optionIndex ?? null,
-        is_marked_for_review: answers[q.id]?.isMarked ?? false,
-        time_spent_seconds: answers[q.id]?.timeSpent ?? 0,
-      }))
+    const payloadAnswers: StudentAnswerItem[] = questions.map((q) => ({
+      question_id: q.id,
+      selected_option_index: answers[q.id]?.optionIndex ?? null,
+      is_marked_for_review: answers[q.id]?.isMarked ?? false,
+      time_spent_seconds: answers[q.id]?.timeSpent ?? 0,
+    }))
 
-      const totalTimeSeconds = test.duration_minutes * 60 - timeLeft
+    const totalTimeSeconds = test.duration_minutes * 60 - timeLeft
 
-      const result = await submitTestAttempt({
-        testId: test.id,
-        userId: user.id,
-        studentName: user.user_metadata?.name || user.email?.split('@')[0] || 'Student',
-        studentEmail: user.email || '',
-        answers: payloadAnswers,
-        timeTakenSeconds: Math.max(1, totalTimeSeconds),
-      })
-
-      grantAttemptAccess(result.attemptId)
-      navigate(`/tests/result/${result.attemptId}`, { replace: true })
-    } catch (err: any) {
-      alert('Failed to submit exam: ' + err.message)
-      setIsSubmitting(false)
-    }
+    submitMutation.mutate({
+      testId: test.id,
+      userId: user.id,
+      studentName: user.user_metadata?.name || user.email?.split('@')[0] || 'Student',
+      studentEmail: user.email || '',
+      answers: payloadAnswers,
+      timeTakenSeconds: Math.max(1, totalTimeSeconds),
+    })
   }
 
   const handleAutoSubmit = () => {

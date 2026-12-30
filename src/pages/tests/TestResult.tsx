@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useEffect, useState, useMemo, useRef } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import confetti from 'canvas-confetti'
 import {
@@ -15,25 +15,80 @@ import {
   ChevronRight,
   Target
 } from 'lucide-react'
-import { fetchAttemptDetails, isAttemptAccessGranted, fetchStudentAttempts, grantAttemptAccess } from '../../services/testService'
-import { MockTest, TestQuestion, TestAttempt } from '../../types/test'
+import { isAttemptAccessGranted, grantAttemptAccess } from '../../services/testService'
 import { useAuth } from '../../context/AuthContext'
+import { useAttemptDetails, useStudentAttempts } from '../../hooks/useAppQueries'
 
 export const TestResult: React.FC = () => {
   const { attemptId } = useParams<{ attemptId: string }>()
   const navigate = useNavigate()
   const { user, loading: authLoading } = useAuth()
 
-  const [attempt, setAttempt] = useState<TestAttempt | null>(null)
-  const [test, setTest] = useState<MockTest | null>(null)
-  const [questions, setQuestions] = useState<TestQuestion[]>([])
-  const [allAttempts, setAllAttempts] = useState<TestAttempt[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [accessDeniedReason, setAccessDeniedReason] = useState<string | null>(null)
-
   const [activeTab, setActiveTab] = useState<'analysis' | 'solutions'>('analysis')
   const [solutionFilter, setSolutionFilter] = useState<'all' | 'correct' | 'incorrect' | 'unattempted'>('all')
   const [solutionSectionFilter, setSolutionSectionFilter] = useState('All')
+  const celebratedRef = useRef<string | null>(null)
+
+  const hasAccess = Boolean(attemptId && isAttemptAccessGranted(attemptId))
+  const canQuery = hasAccess && !authLoading && Boolean(user)
+
+  const {
+    data: detailsData,
+    isLoading: detailsLoading,
+    isError: detailsError,
+  } = useAttemptDetails(attemptId, canQuery)
+
+  const { data: userAttempts = [] } = useStudentAttempts(user?.id)
+
+  useEffect(() => {
+    if (!attemptId) {
+      navigate('/tests', { replace: true })
+    }
+  }, [attemptId, navigate])
+
+  const isOwner = Boolean(detailsData && user && detailsData.attempt.user_id === user.id)
+  const attempt = isOwner ? detailsData!.attempt : null
+  const test = isOwner ? detailsData!.test : null
+  const questions = isOwner ? detailsData!.questions : []
+
+  const allAttempts = useMemo(() => {
+    if (!attempt) return []
+    return userAttempts
+      .filter((a) => a.test_id === attempt.test_id)
+      .sort((a, b) => new Date(a.submitted_at).getTime() - new Date(b.submitted_at).getTime())
+  }, [userAttempts, attempt])
+
+  useEffect(() => {
+    if (!attempt || celebratedRef.current === attempt.id) return
+    celebratedRef.current = attempt.id
+    const pct = (attempt.score / attempt.total_marks) * 100
+    if (pct >= 40) {
+      confetti({
+        particleCount: 70,
+        spread: 65,
+        origin: { y: 0.6 },
+      })
+    }
+  }, [attempt])
+
+  const accessDeniedReason = useMemo(() => {
+    if (!attemptId) return null
+    if (!hasAccess) {
+      return 'Direct URL access is blocked to protect test integrity and prevent question sharing. Please open your results directly from the Examination History section.'
+    }
+    if (!authLoading && !user) {
+      return 'Please sign in to your student account to view this examination attempt.'
+    }
+    if (detailsData && user && detailsData.attempt.user_id !== user.id) {
+      return 'Access denied. You do not have permission to view another student attempt.'
+    }
+    if (detailsError) {
+      return 'Unable to load attempt details.'
+    }
+    return null
+  }, [attemptId, hasAccess, authLoading, user, detailsData, detailsError])
+
+  const isLoading = Boolean(attemptId) && hasAccess && (authLoading || (Boolean(user) && detailsLoading))
 
   // Anti-Copy and Content Protection
   useEffect(() => {
@@ -58,70 +113,6 @@ export const TestResult: React.FC = () => {
       window.removeEventListener('copy', preventCopy)
     }
   }, [])
-
-  useEffect(() => {
-    if (!attemptId) {
-      navigate('/tests', { replace: true })
-      return
-    }
-
-    if (!isAttemptAccessGranted(attemptId)) {
-      setAccessDeniedReason(
-        'Direct URL access is blocked to protect test integrity and prevent question sharing. Please open your results directly from the Examination History section.'
-      )
-      setIsLoading(false)
-      return
-    }
-
-    if (authLoading) return
-
-    if (!user) {
-      setAccessDeniedReason('Please sign in to your student account to view this examination attempt.')
-      setIsLoading(false)
-      return
-    }
-
-    async function load() {
-      try {
-        setIsLoading(true)
-        const data = await fetchAttemptDetails(attemptId!)
-
-        if (!user || data.attempt.user_id !== user.id) {
-          setAccessDeniedReason('Access denied. You do not have permission to view another student attempt.')
-          return
-        }
-
-        setAttempt(data.attempt)
-        setTest(data.test)
-        setQuestions(data.questions)
-
-        try {
-          const userAttempts = await fetchStudentAttempts(user.id)
-          const testAttempts = userAttempts
-            .filter((a) => a.test_id === data.attempt.test_id)
-            .sort((a, b) => new Date(a.submitted_at).getTime() - new Date(b.submitted_at).getTime())
-          setAllAttempts(testAttempts)
-        } catch (attErr) {
-          console.error('Failed to load all student attempts for test:', attErr)
-        }
-
-        const pct = (data.attempt.score / data.attempt.total_marks) * 100
-        if (pct >= 40) {
-          confetti({
-            particleCount: 70,
-            spread: 65,
-            origin: { y: 0.6 },
-          })
-        }
-      } catch (err) {
-        console.error('Failed to load attempt details:', err)
-        setAccessDeniedReason('Unable to load attempt details.')
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    load()
-  }, [attemptId, user, authLoading, navigate])
 
   const sections = useMemo(() => {
     const set = new Set(['All'])

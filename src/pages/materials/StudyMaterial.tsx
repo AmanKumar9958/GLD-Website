@@ -1,4 +1,5 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Search,
   Download,
@@ -9,11 +10,11 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import {
-  fetchPublishedDocuments,
   getSignedDocumentUrl,
 } from '../../services/studyMaterialService'
 import { StudentDocument } from '../../types/studyMaterial'
 import { useAuth } from '../../context/AuthContext'
+import { usePublishedDocuments, queryKeys } from '../../hooks/useAppQueries'
 
 function formatFileSize(bytes: number): string {
   const num = Number(bytes) || 0
@@ -37,28 +38,47 @@ function canInlinePreview(fileName: string, mimeType: string): boolean {
 
 export const StudyMaterial: React.FC = () => {
   const { user, openAuthModal } = useAuth()
+  const queryClient = useQueryClient()
 
-  const [documents, setDocuments] = useState<StudentDocument[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { data: documents = [], isLoading } = usePublishedDocuments()
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [activeDocId, setActiveDocId] = useState<string | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
 
-  useEffect(() => {
-    async function load() {
-      try {
-        setIsLoading(true)
-        const list = await fetchPublishedDocuments()
-        setDocuments(list)
-      } catch (err) {
-        console.error('Failed to load study material:', err)
-      } finally {
-        setIsLoading(false)
+  const accessDocumentMutation = useMutation({
+    mutationFn: ({ doc, downloadAsAttachment }: { doc: StudentDocument; downloadAsAttachment: boolean }) =>
+      getSignedDocumentUrl(doc, downloadAsAttachment),
+    onSuccess: (signedUrl, { doc, downloadAsAttachment }) => {
+      queryClient.setQueryData<StudentDocument[]>(queryKeys.publishedDocuments, (prev = []) =>
+        prev.map((item) =>
+          item.id === doc.id ? { ...item, download_count: (item.download_count || 0) + 1 } : item
+        )
+      )
+
+      if (downloadAsAttachment) {
+        const link = document.createElement('a')
+        link.href = signedUrl
+        link.download = doc.file_name
+        link.rel = 'noopener noreferrer'
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+      } else {
+        window.open(signedUrl, '_blank', 'noopener,noreferrer')
       }
-    }
-    load()
-  }, [])
+    },
+    onError: (err: any) => {
+      if (err?.message === 'AUTH_REQUIRED') {
+        openAuthModal()
+        return
+      }
+      setActionError(err?.message || 'Could not access document. Please try signing in again.')
+    },
+    onSettled: () => {
+      setActiveDocId(null)
+    },
+  })
 
   const categories = useMemo(() => {
     const map = new Map<string, number>()
@@ -91,36 +111,8 @@ export const StudyMaterial: React.FC = () => {
       return
     }
 
-    try {
-      setActiveDocId(doc.id)
-      const signedUrl = await getSignedDocumentUrl(doc, downloadAsAttachment)
-
-      setDocuments((prev) =>
-        prev.map((item) =>
-          item.id === doc.id ? { ...item, download_count: (item.download_count || 0) + 1 } : item
-        )
-      )
-
-      if (downloadAsAttachment) {
-        const link = document.createElement('a')
-        link.href = signedUrl
-        link.download = doc.file_name
-        link.rel = 'noopener noreferrer'
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-      } else {
-        window.open(signedUrl, '_blank', 'noopener,noreferrer')
-      }
-    } catch (err: any) {
-      if (err?.message === 'AUTH_REQUIRED') {
-        openAuthModal()
-        return
-      }
-      setActionError(err?.message || 'Could not access document. Please try signing in again.')
-    } finally {
-      setActiveDocId(null)
-    }
+    setActiveDocId(doc.id)
+    accessDocumentMutation.mutate({ doc, downloadAsAttachment })
   }
 
   return (

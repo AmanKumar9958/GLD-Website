@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useEffect, useState, useMemo, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import confetti from 'canvas-confetti'
 import {
@@ -11,15 +11,14 @@ import {
   FileText,
 } from 'lucide-react'
 import {
-  fetchTypingAttemptDetails,
-  fetchStudentTypingAttempts,
   isTypingAttemptAccessGranted,
   grantTypingAttemptAccess,
 } from '../../services/typingService'
-import { TypingAttempt, TypingTest, DiffTokenStatus } from '../../types/typing'
+import { DiffTokenStatus } from '../../types/typing'
 import { TypingSpeedChart } from '../../components/typing/TypingSpeedChart'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
+import { useTypingAttemptDetails, useStudentTypingAttempts } from '../../hooks/useAppQueries'
 
 export const TypingResult: React.FC = () => {
   const { attemptId } = useParams<{ attemptId: string }>()
@@ -27,73 +26,65 @@ export const TypingResult: React.FC = () => {
   const { user, loading: authLoading } = useAuth()
   const { isDark } = useTheme()
 
-  const [attempt, setAttempt] = useState<TypingAttempt | null>(null)
-  const [test, setTest] = useState<TypingTest | null>(null)
-  const [allAttempts, setAllAttempts] = useState<TypingAttempt[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [accessDeniedReason, setAccessDeniedReason] = useState<string | null>(null)
-
   const [activeTab, setActiveTab] = useState<'diff' | 'history'>('diff')
   const [tokenFilter, setTokenFilter] = useState<'all' | 'mistakes' | DiffTokenStatus>('all')
   const [showRawTyped, setShowRawTyped] = useState(false)
+  const celebratedRef = useRef<string | null>(null)
+
+  const hasAccess = Boolean(attemptId && isTypingAttemptAccessGranted(attemptId))
+  const canQuery = hasAccess && !authLoading && Boolean(user)
+
+  const {
+    data: detailsData,
+    isLoading: detailsLoading,
+    isError: detailsError,
+  } = useTypingAttemptDetails(attemptId, canQuery)
+
+  const { data: studentAttempts = [] } = useStudentTypingAttempts(user?.id)
 
   useEffect(() => {
     if (!attemptId) {
       navigate('/typing-tests', { replace: true })
-      return
     }
+  }, [attemptId, navigate])
 
-    if (!isTypingAttemptAccessGranted(attemptId)) {
-      setAccessDeniedReason(
-        'Direct URL access across windows is restricted. Open your typing report directly from the Examination Logbook.'
-      )
-      setIsLoading(false)
-      return
+  const isOwner = Boolean(detailsData && user && detailsData.attempt.user_id === user.id)
+  const attempt = isOwner ? detailsData!.attempt : null
+  const test = isOwner ? detailsData!.test : null
+
+  const allAttempts = useMemo(() => {
+    if (!attempt) return []
+    return studentAttempts
+      .filter((a) => a.typing_test_id === attempt.typing_test_id)
+      .sort((a, b) => new Date(a.submitted_at).getTime() - new Date(b.submitted_at).getTime())
+  }, [studentAttempts, attempt])
+
+  useEffect(() => {
+    if (!attempt || celebratedRef.current === attempt.id) return
+    celebratedRef.current = attempt.id
+    if (attempt.passed) {
+      confetti({ particleCount: 65, spread: 60, origin: { y: 0.6 } })
     }
+  }, [attempt])
 
-    if (authLoading) return
-
-    if (!user) {
-      setAccessDeniedReason('Please sign in to inspect your typing evaluation dossier.')
-      setIsLoading(false)
-      return
+  const accessDeniedReason = useMemo(() => {
+    if (!attemptId) return null
+    if (!hasAccess) {
+      return 'Direct URL access across windows is restricted. Open your typing report directly from the Examination Logbook.'
     }
-
-    async function load() {
-      try {
-        setIsLoading(true)
-        const data = await fetchTypingAttemptDetails(attemptId!)
-        if (!user || data.attempt.user_id !== user.id) {
-          setAccessDeniedReason('Access Denied. This typing record belongs to another candidate.')
-          return
-        }
-
-        setAttempt(data.attempt)
-        setTest(data.test)
-
-        try {
-          const studentAttempts = await fetchStudentTypingAttempts(user.id)
-          const forThisTest = studentAttempts
-            .filter((a) => a.typing_test_id === data.attempt.typing_test_id)
-            .sort((a, b) => new Date(a.submitted_at).getTime() - new Date(b.submitted_at).getTime())
-          setAllAttempts(forThisTest)
-        } catch (err) {
-          console.error('Failed to load typing attempt history:', err)
-        }
-
-        if (data.attempt.passed) {
-          confetti({ particleCount: 65, spread: 60, origin: { y: 0.6 } })
-        }
-      } catch (err) {
-        console.error('Failed to load typing result:', err)
-        setAccessDeniedReason('Unable to load typing attempt details.')
-      } finally {
-        setIsLoading(false)
-      }
+    if (!authLoading && !user) {
+      return 'Please sign in to inspect your typing evaluation dossier.'
     }
+    if (detailsData && user && detailsData.attempt.user_id !== user.id) {
+      return 'Access Denied. This typing record belongs to another candidate.'
+    }
+    if (detailsError) {
+      return 'Unable to load typing attempt details.'
+    }
+    return null
+  }, [attemptId, hasAccess, authLoading, user, detailsData, detailsError])
 
-    load()
-  }, [attemptId, user, authLoading, navigate])
+  const isLoading = Boolean(attemptId) && hasAccess && (authLoading || (Boolean(user) && detailsLoading))
 
   const filteredTokens = useMemo(() => {
     const tokens = attempt?.mistake_breakdown || []

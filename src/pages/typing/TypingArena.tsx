@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Keyboard,
   RotateCcw,
@@ -15,12 +16,10 @@ import {
   LogIn,
 } from 'lucide-react'
 import {
-  fetchTypingTestById,
   submitTypingAttempt,
   grantTypingAttemptAccess,
 } from '../../services/typingService'
 import {
-  TypingTest,
   TypingEvaluationResult,
   WpmTimelinePoint,
 } from '../../types/typing'
@@ -31,6 +30,7 @@ import {
 } from '../../utils/typingEvaluator'
 import { TypingSpeedChart } from '../../components/typing/TypingSpeedChart'
 import { useAuth } from '../../context/AuthContext'
+import { useTypingTestById, queryKeys } from '../../hooks/useAppQueries'
 
 const PRACTICE_PASSAGES = [
   {
@@ -64,12 +64,26 @@ export const TypingArena: React.FC = () => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const { user, loading: authLoading, openAuthModal } = useAuth()
+  const queryClient = useQueryClient()
 
   const isPracticeMode = !id
 
-  const [examTest, setExamTest] = useState<TypingTest | null>(null)
-  const [isLoading, setIsLoading] = useState(!isPracticeMode)
-  const [loadError, setLoadError] = useState<string | null>(null)
+  const {
+    data: fetchedExamTest,
+    isLoading: queryLoading,
+    isError: queryError,
+    error: queryErrorObj,
+  } = useTypingTestById(id, !isPracticeMode)
+
+  const examTest = isPracticeMode ? null : (fetchedExamTest ?? null)
+  const isLoading = !isPracticeMode && queryLoading
+  const loadError = !isPracticeMode && !queryLoading
+    ? queryError
+      ? (queryErrorObj as Error)?.message || 'Failed to load typing test.'
+      : !fetchedExamTest
+      ? 'Typing test not found or no longer published.'
+      : null
+    : null
 
   const initialPracticeMins = Math.min(30, Math.max(1, Number(searchParams.get('duration')) || 3))
   const [practiceDurationMins, setPracticeDurationMins] = useState<number>(initialPracticeMins)
@@ -85,7 +99,6 @@ export const TypingArena: React.FC = () => {
   const [typedText, setTypedText] = useState<string>('')
   const [hasStarted, setHasStarted] = useState<boolean>(false)
   const [isFinished, setIsFinished] = useState<boolean>(false)
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [isFocused, setIsFocused] = useState<boolean>(true)
   const [blockedKeyNotice, setBlockedKeyNotice] = useState<string | null>(null)
@@ -108,31 +121,29 @@ export const TypingArena: React.FC = () => {
   const finishingRef = useRef<boolean>(false)
   const tabPressedAtRef = useRef<number>(0)
 
+  const submitTypingMutation = useMutation({
+    mutationFn: submitTypingAttempt,
+    onSuccess: ({ attemptId }) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.studentTypingAttempts(user?.id) })
+      grantTypingAttemptAccess(attemptId)
+      navigate(`/typing-tests/result/${attemptId}`, { replace: true })
+    },
+    onError: (err: any) => {
+      console.error('Failed to save typing attempt:', err)
+      setSubmitError(err?.message || 'Failed to save your result. Click Retry Save below.')
+      finishingRef.current = false
+    },
+  })
+  const isSubmitting = submitTypingMutation.isPending
+
   useEffect(() => {
-    if (isPracticeMode || !id) return
-    async function load() {
-      try {
-        setIsLoading(true)
-        setLoadError(null)
-        const test = await fetchTypingTestById(id!)
-        if (!test) {
-          setLoadError('Typing test not found or no longer published.')
-          return
-        }
-        setExamTest(test)
-        if (test.exam_mode === 'exam_strict' && !test.highlight_live_errors) {
-          setViewMode('split')
-        } else {
-          setViewMode('flow')
-        }
-      } catch (err: any) {
-        setLoadError(err?.message || 'Failed to load typing test.')
-      } finally {
-        setIsLoading(false)
-      }
+    if (!examTest) return
+    if (examTest.exam_mode === 'exam_strict' && !examTest.highlight_live_errors) {
+      setViewMode('split')
+    } else {
+      setViewMode('flow')
     }
-    load()
-  }, [id, isPracticeMode])
+  }, [examTest])
 
   const effectivePassage = useMemo(() => {
     const raw = isPracticeMode
@@ -247,43 +258,32 @@ export const TypingArena: React.FC = () => {
         return
       }
 
-      try {
-        setIsSubmitting(true)
-        setSubmitError(null)
-        const { attemptId } = await submitTypingAttempt({
-          typingTestId: examTest.id,
-          userId: user.id,
-          grossWpm: evaluation.grossWpm,
-          netWpm: evaluation.netWpm,
-          accuracyPercentage: evaluation.accuracyPercentage,
-          wordAccuracyPercentage: evaluation.wordAccuracyPercentage,
-          errorPercentage: evaluation.errorPercentage,
-          kdph: evaluation.kdph,
-          totalKeystrokes: evaluation.totalKeystrokes,
-          correctKeystrokes: evaluation.correctKeystrokes,
-          incorrectKeystrokes: evaluation.incorrectKeystrokes,
-          backspaceCount: evaluation.backspaceCount,
-          fullMistakes: evaluation.fullMistakes,
-          halfMistakes: evaluation.halfMistakes,
-          omittedWords: evaluation.omittedWords,
-          extraWords: evaluation.extraWords,
-          matchedWords: evaluation.matchedWords,
-          evaluatedWords: evaluation.evaluatedWords,
-          timeTakenSeconds: finalElapsed,
-          typedText: currentTyped,
-          mistakeBreakdown: evaluation.tokens,
-          wpmTimeline: finalTimeline,
-          passed: evaluation.passed,
-        })
-        grantTypingAttemptAccess(attemptId)
-        navigate(`/typing-tests/result/${attemptId}`, { replace: true })
-      } catch (err: any) {
-        console.error('Failed to save typing attempt:', err)
-        setSubmitError(err?.message || 'Failed to save your result. Click Retry Save below.')
-        finishingRef.current = false
-      } finally {
-        setIsSubmitting(false)
-      }
+      setSubmitError(null)
+      submitTypingMutation.mutate({
+        typingTestId: examTest.id,
+        userId: user.id,
+        grossWpm: evaluation.grossWpm,
+        netWpm: evaluation.netWpm,
+        accuracyPercentage: evaluation.accuracyPercentage,
+        wordAccuracyPercentage: evaluation.wordAccuracyPercentage,
+        errorPercentage: evaluation.errorPercentage,
+        kdph: evaluation.kdph,
+        totalKeystrokes: evaluation.totalKeystrokes,
+        correctKeystrokes: evaluation.correctKeystrokes,
+        incorrectKeystrokes: evaluation.incorrectKeystrokes,
+        backspaceCount: evaluation.backspaceCount,
+        fullMistakes: evaluation.fullMistakes,
+        halfMistakes: evaluation.halfMistakes,
+        omittedWords: evaluation.omittedWords,
+        extraWords: evaluation.extraWords,
+        matchedWords: evaluation.matchedWords,
+        evaluatedWords: evaluation.evaluatedWords,
+        timeTakenSeconds: finalElapsed,
+        typedText: currentTyped,
+        mistakeBreakdown: evaluation.tokens,
+        wpmTimeline: finalTimeline,
+        passed: evaluation.passed,
+      })
     },
     [
       isFinished,
@@ -297,7 +297,7 @@ export const TypingArena: React.FC = () => {
       isPracticeMode,
       examTest,
       user,
-      navigate,
+      submitTypingMutation,
     ]
   )
 

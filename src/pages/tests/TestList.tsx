@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Search,
@@ -9,39 +9,21 @@ import {
   ChevronRight,
   Keyboard
 } from 'lucide-react'
-import { fetchPublishedTests, fetchStudentAttempts, grantAttemptAccess } from '../../services/testService'
+import { grantAttemptAccess } from '../../services/testService'
 import { MockTest, TestAttempt } from '../../types/test'
 import { useAuth } from '../../context/AuthContext'
+import { usePublishedTests, useStudentAttempts } from '../../hooks/useAppQueries'
 
 export const TestList: React.FC = () => {
   const navigate = useNavigate()
   const { user, openAuthModal } = useAuth()
 
-  const [tests, setTests] = useState<MockTest[]>([])
-  const [attempts, setAttempts] = useState<TestAttempt[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { data: tests = [], isLoading: testsLoading } = usePublishedTests()
+  const { data: attempts = [], isLoading: attemptsLoading } = useStudentAttempts(user?.id)
+  const isLoading = testsLoading || (Boolean(user) && attemptsLoading)
+
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        setIsLoading(true)
-        const testsData = await fetchPublishedTests()
-        setTests(testsData)
-
-        if (user) {
-          const attemptsData = await fetchStudentAttempts(user.id)
-          setAttempts(attemptsData)
-        }
-      } catch (err) {
-        console.error('Failed to load tests:', err)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-    loadData()
-  }, [user])
 
   const categories = useMemo(() => {
     const map = new Map<string, number>()
