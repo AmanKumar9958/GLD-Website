@@ -284,7 +284,7 @@ export const ExamRoom: React.FC = () => {
   const isLowTime = timeLeft <= 300
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] flex flex-col select-none text-[#18181B] font-sans">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex flex-col select-none text-[#18181B] dark:text-[#EFECE6] font-sans">
       {/* ── FOCUSED DARK TOP EXAM HEADER ── */}
       <header className="bg-[#141416] text-[#EFECE6] px-4 sm:px-6 h-14 flex items-center justify-between border-b border-white/10 sticky top-0 z-40">
         <div className="flex items-center gap-3 min-w-0">
@@ -334,8 +334,8 @@ export const ExamRoom: React.FC = () => {
       </header>
 
       {/* ── SECTION TABS ROW ── */}
-      <div className="bg-[#FCFBF8] border-b border-[#18181B]/10 px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <span className="font-mono text-xs text-[#736E66] whitespace-nowrap mr-1">
+      <div className="bg-[#FCFBF8] dark:bg-[#1C1C1F] border-b border-[#18181B]/10 dark:border-white/10 px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span className="font-mono text-xs text-[#736E66] dark:text-[#858179] whitespace-nowrap mr-1">
           Sections:
         </span>
         {sections.map((sec) => {
@@ -348,7 +348,7 @@ export const ExamRoom: React.FC = () => {
               className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-[#18181B] text-[#F7F4EE]'
-                  : 'bg-[#EFEBE2] text-[#52504A] hover:text-[#18181B]'
+                  : 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6]'
               }`}
             >
               {sec} ({count})
@@ -363,28 +363,28 @@ export const ExamRoom: React.FC = () => {
         <div className="lg:col-span-8 academic-card flex flex-col min-h-[560px]">
           {currentQuestion ? (
             <>
-              <div className="p-4 sm:px-6 border-b border-[#18181B]/10 flex items-center justify-between bg-[#EFEBE2]/55 rounded-t-xl">
-                <span className="font-heading font-semibold text-sm sm:text-base text-[#18181B] tabular-nums">
+              <div className="p-4 sm:px-6 border-b border-[#18181B]/10 dark:border-white/10 flex items-center justify-between bg-[#EFEBE2] dark:bg-[#26262A]/55 rounded-t-xl">
+                <span className="font-heading font-semibold text-sm sm:text-base text-[#18181B] dark:text-[#EFECE6] tabular-nums">
                   Question {currentIndex + 1} of {questions.length}
                 </span>
 
                 <div className="flex items-center gap-2 font-mono text-xs tabular-nums">
-                  <span className="px-2 py-0.5 rounded-[5px] bg-[#EDF5EE] text-[#15803D] border border-[#15803D]/20 font-medium">
+                  <span className="px-2 py-0.5 rounded-[5px] bg-[#EDF5EE] dark:bg-[#15803D]/15 text-[#15803D] dark:text-[#4CC38A] border border-[#15803D]/20 font-medium">
                     +{currentQuestion.positive_marks ?? test.positive_marks}
                   </span>
-                  <span className="px-2 py-0.5 rounded-[5px] bg-[#FEF2F2] text-[#B91C1C] border border-[#B91C1C]/20 font-medium">
+                  <span className="px-2 py-0.5 rounded-[5px] bg-[#FEF2F2] dark:bg-[#B91C1C]/15 text-[#B91C1C] dark:text-[#F87171] border border-[#B91C1C]/20 font-medium">
                     -{currentQuestion.negative_marks ?? test.negative_marks}
                   </span>
                 </div>
               </div>
 
               <div className="p-5 sm:p-6 flex-1 space-y-4">
-                <div className="text-sm sm:text-base font-medium text-[#18181B] leading-relaxed whitespace-pre-line">
+                <div className="text-sm sm:text-base font-medium text-[#18181B] dark:text-[#EFECE6] leading-relaxed whitespace-pre-line">
                   {currentQuestion.question_text}
                 </div>
 
                 {currentQuestion.question_image_url && (
-                  <div className="p-3 border border-[#18181B]/12 rounded-lg bg-[#F7F4EE] inline-block">
+                  <div className="p-3 border border-[#18181B]/12 dark:border-white/12 rounded-lg bg-[#F7F4EE] dark:bg-[#141416] inline-block">
                     <img
                       src={currentQuestion.question_image_url}
                       alt="Question diagram"
@@ -405,27 +405,27 @@ export const ExamRoom: React.FC = () => {
                         onClick={() => handleSelectOption(optIdx)}
                         className={`p-3.5 sm:p-4 rounded-lg border transition-colors cursor-pointer flex items-start gap-3.5 min-h-[48px] ${
                           isSelected
-                            ? 'bg-[#FDF8F2] border-[#B45309]'
-                            : 'bg-[#FCFBF8] border-[#18181B]/12 hover:border-[#18181B]/25 hover:bg-[#F7F4EE]'
+                            ? 'bg-[#FDF8F2] dark:bg-[#B45309]/15 border-[#B45309]'
+                            : 'bg-[#FCFBF8] dark:bg-[#1C1C1F] border-[#18181B]/12 dark:border-white/12 hover:border-[#18181B]/25 hover:bg-[#F7F4EE] dark:bg-[#141416]'
                         }`}
                       >
                         <div
                           className={`w-7 h-7 rounded-[6px] flex items-center justify-center font-mono font-semibold text-xs shrink-0 mt-0.5 transition-colors ${
                             isSelected
                               ? 'bg-[#B45309] text-white'
-                              : 'bg-[#EFEBE2] text-[#52504A]'
+                              : 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A]'
                           }`}
                         >
                           {letters[optIdx]}
                         </div>
                         <div className="flex-1 space-y-2 min-w-0">
                           {opt && (
-                            <div className="text-xs sm:text-sm font-medium text-[#18181B] leading-normal">
+                            <div className="text-xs sm:text-sm font-medium text-[#18181B] dark:text-[#EFECE6] leading-normal">
                               {opt}
                             </div>
                           )}
                           {optImg && (
-                            <div className="p-2 border border-[#18181B]/10 rounded-md bg-[#F7F4EE] inline-block max-w-full">
+                            <div className="p-2 border border-[#18181B]/10 dark:border-white/10 rounded-md bg-[#F7F4EE] dark:bg-[#141416] inline-block max-w-full">
                               <img
                                 src={optImg}
                                 alt={`Option ${letters[optIdx]}`}
@@ -441,7 +441,7 @@ export const ExamRoom: React.FC = () => {
               </div>
 
               {/* Action Bar */}
-              <div className="p-4 border-t border-[#18181B]/10 bg-[#EFEBE2]/55 rounded-b-xl flex flex-wrap items-center justify-between gap-2.5">
+              <div className="p-4 border-t border-[#18181B]/10 dark:border-white/10 bg-[#EFEBE2] dark:bg-[#26262A]/55 rounded-b-xl flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleMarkForReviewAndNext}
@@ -453,7 +453,7 @@ export const ExamRoom: React.FC = () => {
 
                   <button
                     onClick={handleClearResponse}
-                    className="h-9 px-3 rounded-lg bg-[#FCFBF8] hover:bg-[#EFEBE2] text-[#52504A] border border-[#18181B]/15 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-9 px-3 rounded-lg bg-[#FCFBF8] dark:bg-[#1C1C1F] hover:bg-[#EFEBE2] dark:bg-[#26262A] text-[#52504A] dark:text-[#A6A29A] border border-[#18181B]/15 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>Clear</span>
@@ -464,7 +464,7 @@ export const ExamRoom: React.FC = () => {
                   <button
                     disabled={currentIndex === 0}
                     onClick={() => navigateToQuestion(currentIndex - 1)}
-                    className="h-9 px-3.5 rounded-lg bg-[#FCFBF8] hover:bg-[#EFEBE2] text-[#18181B] border border-[#18181B]/15 disabled:opacity-40 text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="h-9 px-3.5 rounded-lg bg-[#FCFBF8] dark:bg-[#1C1C1F] hover:bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6] border border-[#18181B]/15 disabled:opacity-40 text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
                     <span>Previous</span>
@@ -491,7 +491,7 @@ export const ExamRoom: React.FC = () => {
               </div>
             </>
           ) : (
-            <div className="p-12 text-center text-[#736E66] text-sm">No question selected.</div>
+            <div className="p-12 text-center text-[#736E66] dark:text-[#858179] text-sm">No question selected.</div>
           )}
         </div>
 
@@ -502,45 +502,45 @@ export const ExamRoom: React.FC = () => {
               <UserIcon className="w-4 h-4 text-[#D97706]" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-semibold text-[#18181B] truncate">
+              <div className="text-xs font-semibold text-[#18181B] dark:text-[#EFECE6] truncate">
                 {user?.user_metadata?.name || user?.email?.split('@')[0] || 'Candidate'}
               </div>
-              <div className="text-xs text-[#736E66] truncate">{user?.email}</div>
+              <div className="text-xs text-[#736E66] dark:text-[#858179] truncate">{user?.email}</div>
             </div>
           </div>
 
           <div className="academic-card p-5 space-y-4">
-            <h4 className="font-mono text-xs font-medium text-[#52504A] border-b border-[#18181B]/10 pb-2.5">
+            <h4 className="font-mono text-xs font-medium text-[#52504A] dark:text-[#A6A29A] border-b border-[#18181B]/10 dark:border-white/10 pb-2.5">
               Question palette &bull; {activeSection}
             </h4>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#EDF5EE] border border-[#15803D]/20">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#EDF5EE] dark:bg-[#15803D]/15 border border-[#15803D]/20">
                 <span className="w-5 h-5 rounded-[4px] bg-[#15803D] text-white font-mono text-[11px] flex items-center justify-center tabular-nums">
                   {summary.answered}
                 </span>
-                <span className="font-medium text-[#18181B]">Answered</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Answered</span>
               </div>
 
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#FEF2F2] border border-[#B91C1C]/20">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#FEF2F2] dark:bg-[#B91C1C]/15 border border-[#B91C1C]/20">
                 <span className="w-5 h-5 rounded-[4px] bg-[#B91C1C] text-white font-mono text-[11px] flex items-center justify-center tabular-nums">
                   {summary.notAnswered}
                 </span>
-                <span className="font-medium text-[#18181B]">Unanswered</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Unanswered</span>
               </div>
 
               <div className="flex items-center gap-2 p-2 rounded-lg bg-purple-50 border border-purple-700/20">
                 <span className="w-5 h-5 rounded-[4px] bg-purple-700 text-white font-mono text-[11px] flex items-center justify-center tabular-nums">
                   {summary.marked}
                 </span>
-                <span className="font-medium text-[#18181B]">Marked</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Marked</span>
               </div>
 
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#EFEBE2] border border-[#18181B]/12">
-                <span className="w-5 h-5 rounded-[4px] bg-[#D6D1C7] text-[#18181B] font-mono text-[11px] flex items-center justify-center tabular-nums">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] border border-[#18181B]/12 dark:border-white/12">
+                <span className="w-5 h-5 rounded-[4px] bg-[#D6D1C7] text-[#18181B] dark:text-[#EFECE6] font-mono text-[11px] flex items-center justify-center tabular-nums">
                   {summary.notVisited}
                 </span>
-                <span className="font-medium text-[#18181B]">Not visited</span>
+                <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Not visited</span>
               </div>
             </div>
 
@@ -551,7 +551,7 @@ export const ExamRoom: React.FC = () => {
                   const isCurrent = globalIdx === currentIndex
                   const status = getQuestionStatus(q.id)
 
-                  let bgClass = 'bg-[#EFEBE2] text-[#18181B] border-[#18181B]/15 hover:bg-[#E5E0D5]'
+                  let bgClass = 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6] border-[#18181B]/15 hover:bg-[#E5E0D5]'
                   if (status === 'answered' || status === 'marked_and_answered') {
                     bgClass = 'bg-[#15803D] text-white border-[#15803D]'
                   } else if (status === 'marked') {
@@ -575,7 +575,7 @@ export const ExamRoom: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#18181B]/10">
+            <div className="pt-3 border-t border-[#18181B]/10 dark:border-white/10">
               <button
                 onClick={() => setShowSubmitModal(true)}
                 disabled={isSubmitting}
@@ -592,14 +592,14 @@ export const ExamRoom: React.FC = () => {
       {/* MOBILE PALETTE DRAWER */}
       {mobilePaletteOpen && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end bg-[#141416]/60 lg:hidden">
-          <div className="bg-[#FCFBF8] rounded-t-2xl p-5 max-h-[80vh] overflow-y-auto border-t border-[#18181B]/15 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#18181B]/10 pb-3">
-              <h4 className="font-heading font-semibold text-sm text-[#18181B]">
+          <div className="bg-[#FCFBF8] dark:bg-[#1C1C1F] rounded-t-2xl p-5 max-h-[80vh] overflow-y-auto border-t border-[#18181B]/15 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#18181B]/10 dark:border-white/10 pb-3">
+              <h4 className="font-heading font-semibold text-sm text-[#18181B] dark:text-[#EFECE6]">
                 Question palette &bull; {activeSection}
               </h4>
               <button
                 onClick={() => setMobilePaletteOpen(false)}
-                className="p-1.5 rounded-lg text-[#52504A] hover:text-[#18181B] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:text-[#EFECE6] cursor-pointer"
               >
                 <X size={18} strokeWidth={1.5} />
               </button>
@@ -611,7 +611,7 @@ export const ExamRoom: React.FC = () => {
                 const isCurrent = globalIdx === currentIndex
                 const status = getQuestionStatus(q.id)
 
-                let bgClass = 'bg-[#EFEBE2] text-[#18181B]'
+                let bgClass = 'bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6]'
                 if (status === 'answered' || status === 'marked_and_answered') {
                   bgClass = 'bg-[#15803D] text-white'
                 } else if (status === 'marked') {
@@ -634,7 +634,7 @@ export const ExamRoom: React.FC = () => {
               })}
             </div>
 
-            <div className="pt-3 border-t border-[#18181B]/10">
+            <div className="pt-3 border-t border-[#18181B]/10 dark:border-white/10">
               <button
                 onClick={() => {
                   setMobilePaletteOpen(false)
@@ -656,16 +656,16 @@ export const ExamRoom: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141416]/60">
           <div className="academic-card p-6 max-w-md w-full shadow-elevated space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-lg bg-[#EFEBE2] text-[#B45309]">
+              <div className="p-2.5 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] text-[#B45309] dark:text-[#F59E0B]">
                 <HelpCircle className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="font-heading font-semibold text-base text-[#18181B]">Switch section?</h3>
-                <p className="text-xs text-[#52504A]">Navigating to: {pendingSectionSwitch}</p>
+                <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6]">Switch section?</h3>
+                <p className="text-xs text-[#52504A] dark:text-[#A6A29A]">Navigating to: {pendingSectionSwitch}</p>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#52504A] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
               Your selected answers in the current section are saved automatically.
             </p>
 
@@ -675,7 +675,7 @@ export const ExamRoom: React.FC = () => {
                   setShowSectionSwitchModal(false)
                   setPendingSectionSwitch(null)
                 }}
-                className="h-9 px-4 rounded-lg border border-[#18181B]/15 text-[#18181B] text-xs font-medium hover:bg-[#EFEBE2] cursor-pointer"
+                className="h-9 px-4 rounded-lg border border-[#18181B]/15 text-[#18181B] dark:text-[#EFECE6] text-xs font-medium hover:bg-[#EFEBE2] dark:bg-[#26262A] cursor-pointer"
               >
                 Stay here
               </button>
@@ -695,42 +695,42 @@ export const ExamRoom: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141416]/60">
           <div className="academic-card p-6 max-w-md w-full shadow-elevated space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-lg bg-[#EDF5EE] text-[#15803D]">
+              <div className="p-2.5 rounded-lg bg-[#EDF5EE] dark:bg-[#15803D]/15 text-[#15803D] dark:text-[#4CC38A]">
                 <CheckCircle2 className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="font-heading font-semibold text-base text-[#18181B]">Final test submission</h3>
-                <p className="text-xs text-[#52504A]">Review your attempt summary before submitting.</p>
+                <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6]">Final test submission</h3>
+                <p className="text-xs text-[#52504A] dark:text-[#A6A29A]">Review your attempt summary before submitting.</p>
               </div>
             </div>
 
-            <div className="bg-[#EFEBE2]/70 p-4 rounded-lg border border-[#18181B]/10 grid grid-cols-2 gap-3 text-xs font-mono">
+            <div className="bg-[#EFEBE2] dark:bg-[#26262A]/70 p-4 rounded-lg border border-[#18181B]/10 dark:border-white/10 grid grid-cols-2 gap-3 text-xs font-mono">
               <div>
-                <span className="text-[#736E66]">Total questions</span>
-                <p className="font-semibold text-[#18181B] text-sm tabular-nums">{questions.length}</p>
+                <span className="text-[#736E66] dark:text-[#858179]">Total questions</span>
+                <p className="font-semibold text-[#18181B] dark:text-[#EFECE6] text-sm tabular-nums">{questions.length}</p>
               </div>
               <div>
-                <span className="text-[#736E66]">Answered</span>
-                <p className="font-semibold text-[#15803D] text-sm tabular-nums">{summary.answered}</p>
+                <span className="text-[#736E66] dark:text-[#858179]">Answered</span>
+                <p className="font-semibold text-[#15803D] dark:text-[#4CC38A] text-sm tabular-nums">{summary.answered}</p>
               </div>
               <div>
-                <span className="text-[#736E66]">Marked for review</span>
+                <span className="text-[#736E66] dark:text-[#858179]">Marked for review</span>
                 <p className="font-semibold text-purple-700 text-sm tabular-nums">{summary.marked}</p>
               </div>
               <div>
-                <span className="text-[#736E66]">Unanswered</span>
-                <p className="font-semibold text-[#B91C1C] text-sm tabular-nums">{summary.notAnswered + summary.notVisited}</p>
+                <span className="text-[#736E66] dark:text-[#858179]">Unanswered</span>
+                <p className="font-semibold text-[#B91C1C] dark:text-[#F87171] text-sm tabular-nums">{summary.notAnswered + summary.notVisited}</p>
               </div>
             </div>
 
-            <p className="text-xs text-[#52504A] leading-normal">
+            <p className="text-xs text-[#52504A] dark:text-[#A6A29A] leading-normal">
               Once submitted, this examination attempt closes and generates your scorecard immediately.
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setShowSubmitModal(false)}
-                className="h-9 px-4 rounded-lg border border-[#18181B]/15 text-[#18181B] text-xs font-medium hover:bg-[#EFEBE2] cursor-pointer"
+                className="h-9 px-4 rounded-lg border border-[#18181B]/15 text-[#18181B] dark:text-[#EFECE6] text-xs font-medium hover:bg-[#EFEBE2] dark:bg-[#26262A] cursor-pointer"
               >
                 Return to exam
               </button>

@@ -204,16 +204,16 @@ const Courses: React.FC = () => {
   const CategoryIcon = currentCategory.icon
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20 md:pb-12">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-20 md:pb-12">
       {/* ── HEADER SECTION ── */}
-      <section className="py-12 sm:py-16 border-b border-[#18181B]/10">
+      <section className="py-12 sm:py-16 border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
-            <span className="font-mono text-xs text-[#B45309]">Academic catalog 2026</span>
-            <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] tracking-tight leading-tight">
+            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Academic catalog 2026</span>
+            <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] dark:text-[#EFECE6] tracking-tight leading-tight">
               Curriculum built for conceptual clarity
             </h1>
-            <p className="text-[#52504A] text-base leading-relaxed">
+            <p className="text-[#52504A] dark:text-[#A6A29A] text-base leading-relaxed">
               Structured coaching programs across school education, competitive government examinations, and practical computer training.
             </p>
           </div>
@@ -221,7 +221,7 @@ const Courses: React.FC = () => {
       </section>
 
       {/* ── STICKY CATEGORY FILTER TABS (Deterministic top-16 matching 64px Navbar) ── */}
-      <section className="sticky top-16 z-30 bg-[#F7F4EE]/95 backdrop-blur-sm border-b border-[#18181B]/10">
+      <section className="sticky top-16 z-30 bg-[#F7F4EE]/95 dark:bg-[#141416]/95 backdrop-blur-sm border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
             {courseCategories.map((cat) => {
@@ -233,15 +233,15 @@ const Courses: React.FC = () => {
                   onClick={() => setActiveTab(cat.id)}
                   className={`relative py-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer ${
                     isActive
-                      ? 'text-[#18181B]'
-                      : 'text-[#52504A] hover:text-[#18181B]'
+                      ? 'text-[#18181B] dark:text-[#EFECE6]'
+                      : 'text-[#52504A] dark:text-[#A6A29A] hover:text-[#18181B] dark:hover:text-[#EFECE6]'
                   }`}
                 >
-                  <Icon size={16} strokeWidth={1.5} className={isActive ? 'text-[#B45309]' : 'text-[#736E66]'} />
+                  <Icon size={16} strokeWidth={1.5} className={isActive ? 'text-[#B45309] dark:text-[#F59E0B]' : 'text-[#736E66] dark:text-[#858179]'} />
                   <span>{cat.title}</span>
-                  <span className="font-mono text-xs text-[#736E66]">{cat.courses.length}</span>
+                  <span className="font-mono text-xs text-[#736E66] dark:text-[#858179]">{cat.courses.length}</span>
                   {isActive && (
-                    <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#B45309]" />
+                    <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#B45309] dark:bg-[#F59E0B]" />
                   )}
                 </button>
               )
@@ -254,17 +254,17 @@ const Courses: React.FC = () => {
       <section className="py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category Summary Header */}
-          <div className="p-6 rounded-xl bg-[#EFEBE2]/65 border border-[#18181B]/10 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-6 rounded-xl bg-[#EFEBE2]/65 dark:bg-[#1C1C1F] border border-[#18181B]/10 dark:border-white/10 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-lg bg-[#FCFBF8] border border-[#18181B]/12 text-[#18181B] shrink-0">
+              <div className="p-2.5 rounded-lg bg-[#FCFBF8] dark:bg-[#26262A] border border-[#18181B]/12 dark:border-white/12 text-[#18181B] dark:text-[#EFECE6] shrink-0">
                 <CategoryIcon size={18} strokeWidth={1.5} />
               </div>
               <div>
-                <span className="font-mono text-xs text-[#B45309]">{currentCategory.badge}</span>
-                <h2 className="font-heading font-semibold text-2xl text-[#18181B] mt-0.5">
+                <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">{currentCategory.badge}</span>
+                <h2 className="font-heading font-semibold text-2xl text-[#18181B] dark:text-[#EFECE6] mt-0.5">
                   {currentCategory.title}
                 </h2>
-                <p className="text-[#52504A] text-sm mt-1 max-w-2xl leading-relaxed">
+                <p className="text-[#52504A] dark:text-[#A6A29A] text-sm mt-1 max-w-2xl leading-relaxed">
                   {currentCategory.summary}
                 </p>
               </div>
@@ -272,7 +272,7 @@ const Courses: React.FC = () => {
 
             <Link
               to="/contact"
-              className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] font-medium text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 self-start md:self-auto"
+              className="h-10 px-4 rounded-lg bg-[#18181B] hover:bg-[#27272A] dark:bg-[#EFECE6] dark:hover:bg-white text-[#F7F4EE] dark:text-[#141416] font-medium text-xs inline-flex items-center justify-center gap-2 transition-colors shrink-0 self-start md:self-auto"
             >
               <span>Book batch inquiry</span>
               <ArrowRight size={15} strokeWidth={1.5} />
@@ -288,53 +288,53 @@ const Courses: React.FC = () => {
               >
                 <div className="flex-1 space-y-4">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                    <span className="px-2.5 py-1 rounded-[6px] bg-[#EFEBE2] text-[#18181B]">
+                    <span className="px-2.5 py-1 rounded-[6px] bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6]">
                       {course.duration}
                     </span>
-                    <span className="px-2.5 py-1 rounded-[6px] bg-[#EDF5EE] text-[#15803D] border border-[#15803D]/20">
+                    <span className="px-2.5 py-1 rounded-[6px] bg-[#EDF5EE] dark:bg-[#15803D]/15 text-[#15803D] dark:text-[#4CC38A] border border-[#15803D]/20 dark:border-[#4CC38A]/25">
                       {course.mode}
                     </span>
-                    <span className="px-2.5 py-1 rounded-[6px] bg-[#FDF8F2] text-[#B45309] border border-[#B45309]/25">
+                    <span className="px-2.5 py-1 rounded-[6px] bg-[#FDF8F2] dark:bg-[#B45309]/15 text-[#B45309] dark:text-[#F59E0B] border border-[#B45309]/25 dark:border-[#F59E0B]/25">
                       {course.batch}
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#18181B] leading-snug">
+                  <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#18181B] dark:text-[#EFECE6] leading-snug">
                     {course.name}
                   </h3>
 
-                  <p className="text-[#52504A] text-sm leading-relaxed max-w-3xl">
+                  <p className="text-[#52504A] dark:text-[#A6A29A] text-sm leading-relaxed max-w-3xl">
                     {course.description}
                   </p>
 
                   <div className="pt-2">
-                    <p className="text-xs font-medium text-[#736E66] mb-2.5">
+                    <p className="text-xs font-medium text-[#736E66] dark:text-[#858179] mb-2.5">
                       Core syllabus &amp; focus areas
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#18181B]">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#18181B] dark:text-[#EFECE6]">
                       {course.curriculum.map((c) => (
                         <div key={c} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" strokeWidth={1.75} />
+                          <Check className="w-4 h-4 text-[#15803D] dark:text-[#4CC38A] shrink-0 mt-0.5" strokeWidth={1.75} />
                           <span>{c}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-2 text-xs text-[#52504A]">
-                    <span className="font-medium text-[#18181B]">Recommended for: </span>
+                  <div className="pt-2 text-xs text-[#52504A] dark:text-[#A6A29A]">
+                    <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Recommended for: </span>
                     {course.recommendedFor}
                   </div>
                 </div>
 
                 {/* Right Action Box */}
-                <div className="w-full lg:w-64 p-5 rounded-xl bg-[#EFEBE2]/60 border border-[#18181B]/10 space-y-4 flex flex-col justify-between self-stretch">
+                <div className="w-full lg:w-64 p-5 rounded-xl bg-[#EFEBE2]/60 dark:bg-[#26262A]/70 border border-[#18181B]/10 dark:border-white/10 space-y-4 flex flex-col justify-between self-stretch">
                   <div>
-                    <p className="font-mono text-xs text-[#736E66]">Offline classroom</p>
-                    <h4 className="font-heading font-semibold text-base text-[#18181B] mt-1">
+                    <p className="font-mono text-xs text-[#736E66] dark:text-[#858179]">Offline classroom</p>
+                    <h4 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6] mt-1">
                       Small batch intake
                     </h4>
-                    <p className="text-xs text-[#52504A] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#52504A] dark:text-[#A6A29A] mt-1 leading-relaxed">
                       Visit the campus or call to check upcoming batch schedules and seat availability.
                     </p>
                   </div>
@@ -342,13 +342,13 @@ const Courses: React.FC = () => {
                   <div className="space-y-2 pt-2">
                     <Link
                       to="/contact"
-                      className="h-10 w-full rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] font-medium text-xs flex items-center justify-center transition-colors"
+                      className="h-10 w-full rounded-lg bg-[#18181B] hover:bg-[#27272A] dark:bg-[#EFECE6] dark:hover:bg-white text-[#F7F4EE] dark:text-[#141416] font-medium text-xs flex items-center justify-center transition-colors"
                     >
                       Enroll in this course
                     </Link>
                     <Link
                       to="/tests"
-                      className="h-10 w-full rounded-lg bg-[#FCFBF8] border border-[#18181B]/15 text-[#18181B] font-medium text-xs flex items-center justify-center hover:bg-[#EFEBE2] transition-colors"
+                      className="h-10 w-full rounded-lg bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/15 dark:border-white/15 text-[#18181B] dark:text-[#EFECE6] font-medium text-xs flex items-center justify-center hover:bg-[#EFEBE2] dark:hover:bg-[#2E2E33] transition-colors"
                     >
                       Practice CBT mock
                     </Link>
@@ -361,13 +361,13 @@ const Courses: React.FC = () => {
       </section>
 
       {/* ── INSTITUTION QUALITY PILLARS ── */}
-      <section className="py-14 bg-[#FCFBF8] border-t border-[#18181B]/10">
+      <section className="py-14 bg-[#FCFBF8] dark:bg-[#1C1C1F]/40 border-t border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mb-10">
-            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B]">
+            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] dark:text-[#EFECE6]">
               Academic commitments
             </h2>
-            <p className="text-[#52504A] text-sm mt-2">
+            <p className="text-[#52504A] dark:text-[#A6A29A] text-sm mt-2">
               Consistent instruction, quiet classrooms, and structured test feedback.
             </p>
           </div>
@@ -376,12 +376,12 @@ const Courses: React.FC = () => {
             {features.map((feat) => {
               const Icon = feat.icon
               return (
-                <div key={feat.title} className="p-5 rounded-xl bg-[#F7F4EE] border border-[#18181B]/10 space-y-2.5">
-                  <Icon size={18} strokeWidth={1.5} className="text-[#B45309]" />
-                  <h3 className="font-heading font-semibold text-base text-[#18181B]">
+                <div key={feat.title} className="p-5 rounded-xl bg-[#F7F4EE] dark:bg-[#1C1C1F] border border-[#18181B]/10 dark:border-white/10 space-y-2.5">
+                  <Icon size={18} strokeWidth={1.5} className="text-[#B45309] dark:text-[#F59E0B]" />
+                  <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6]">
                     {feat.title}
                   </h3>
-                  <p className="text-xs text-[#52504A] leading-relaxed">
+                  <p className="text-xs text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
                     {feat.desc}
                   </p>
                 </div>
@@ -392,19 +392,19 @@ const Courses: React.FC = () => {
       </section>
 
       {/* ── BOTTOM CALL TO ACTION ── */}
-      <section className="py-14 bg-[#EFEBE2] border-t border-[#18181B]/10">
+      <section className="py-14 bg-[#EFEBE2] dark:bg-[#1C1C1F] border-t border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="font-heading font-semibold text-2xl text-[#18181B]">
+            <h2 className="font-heading font-semibold text-2xl text-[#18181B] dark:text-[#EFECE6]">
               Need guidance choosing the right batch
             </h2>
-            <p className="text-[#52504A] text-sm">
+            <p className="text-[#52504A] dark:text-[#A6A29A] text-sm">
               Speak directly with our faculty for board and competitive course timings.
             </p>
           </div>
           <Link
             to="/contact"
-            className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#F7F4EE] font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
+            className="h-11 px-6 rounded-lg bg-[#18181B] hover:bg-[#27272A] dark:bg-[#EFECE6] dark:hover:bg-white text-[#F7F4EE] dark:text-[#141416] font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0"
           >
             <span>Schedule counseling</span>
             <ArrowRight size={16} strokeWidth={1.5} />

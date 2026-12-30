@@ -8,6 +8,7 @@ import Contact from './pages/Contact'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Footer from './components/layout/Footer'
 import { AuthProvider } from './context/AuthContext'
+import { ThemeProvider } from './context/ThemeContext'
 import { AuthModal } from './components/auth/AuthModal'
 import { TestList } from './pages/tests/TestList'
 import { TestInstructions } from './pages/tests/TestInstructions'
@@ -34,7 +35,7 @@ const AppContent: React.FC = () => {
     location.pathname.startsWith('/typing-tests/practice')
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#18181B]">
+    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#18181B] dark:bg-[#141416] dark:text-[#EFECE6]">
       <ScrollToTop />
       {!isExam && <Navbar />}
       <main className="flex-1">
@@ -63,9 +64,11 @@ const AppContent: React.FC = () => {
 
 const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

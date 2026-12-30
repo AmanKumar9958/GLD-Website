@@ -32,7 +32,7 @@ export const AuthModal: React.FC = () => {
         className="fixed inset-0 bg-[#141416]/60 backdrop-blur-xs"
       />
 
-      <div className="relative w-full max-w-md bg-[#FCFBF8] rounded-2xl shadow-elevated border border-[#18181B]/12 overflow-hidden z-10">
+      <div className="relative w-full max-w-md bg-[#FCFBF8] dark:bg-[#1C1C1F] rounded-2xl shadow-elevated border border-[#18181B]/12 dark:border-white/12 overflow-hidden z-10">
         {/* Header */}
         <div className="bg-[#141416] text-[#EFECE6] p-6 relative border-b border-white/10">
           <button
@@ -65,7 +65,7 @@ export const AuthModal: React.FC = () => {
         {/* Body */}
         <div className="p-6 space-y-5">
           {errorMsg && (
-            <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#B91C1C]/20 text-[#B91C1C] text-xs flex items-center gap-2.5">
+            <div className="p-3 rounded-lg bg-[#FEF2F2] dark:bg-[#B91C1C]/15 border border-[#B91C1C]/20 dark:border-[#F87171]/30 text-[#B91C1C] dark:text-[#F87171] text-xs flex items-center gap-2.5">
               <AlertCircle className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
               <span>{errorMsg}</span>
             </div>
@@ -75,11 +75,11 @@ export const AuthModal: React.FC = () => {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isLoading}
-            className="w-full h-11 flex items-center justify-center gap-3 px-4 rounded-lg bg-[#FCFBF8] hover:bg-[#EFEBE2] text-[#18181B] font-medium text-sm border border-[#18181B]/20 transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full h-11 flex items-center justify-center gap-3 px-4 rounded-lg bg-[#FCFBF8] dark:bg-[#26262A] hover:bg-[#EFEBE2] dark:hover:bg-[#2E2E33] text-[#18181B] dark:text-[#EFECE6] font-medium text-sm border border-[#18181B]/20 dark:border-white/15 transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             {isLoading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#18181B]" strokeWidth={1.5} />
+                <Loader2 className="w-4 h-4 animate-spin text-[#18181B] dark:text-[#EFECE6]" strokeWidth={1.5} />
                 <span>Connecting to Google...</span>
               </>
             ) : (
@@ -107,22 +107,22 @@ export const AuthModal: React.FC = () => {
             )}
           </button>
 
-          <div className="pt-4 border-t border-[#18181B]/10 space-y-2.5 text-xs text-[#52504A]">
+          <div className="pt-4 border-t border-[#18181B]/10 dark:border-white/10 space-y-2.5 text-xs text-[#52504A] dark:text-[#A6A29A]">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#736E66] shrink-0" strokeWidth={1.5} />
+              <ShieldCheck className="w-4 h-4 text-[#736E66] dark:text-[#858179] shrink-0" strokeWidth={1.5} />
               <span>Single sign-in across desktop browser and mobile app</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Smartphone className="w-4 h-4 text-[#736E66] shrink-0" strokeWidth={1.5} />
+              <Smartphone className="w-4 h-4 text-[#736E66] dark:text-[#858179] shrink-0" strokeWidth={1.5} />
               <span>Syncs attempt history with the GLD Android App</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#736E66] shrink-0" strokeWidth={1.5} />
+              <CheckCircle2 className="w-4 h-4 text-[#736E66] dark:text-[#858179] shrink-0" strokeWidth={1.5} />
               <span>Tracks marks, typing speed, and answer key breakdowns</span>
             </div>
           </div>
 
-          <p className="text-xs text-[#736E66] text-center leading-normal pt-1">
+          <p className="text-xs text-[#736E66] dark:text-[#858179] text-center leading-normal pt-1">
             By continuing, you agree to GLD Shikshalaya&apos;s Terms of Service and Privacy Policy.
           </p>
         </div>

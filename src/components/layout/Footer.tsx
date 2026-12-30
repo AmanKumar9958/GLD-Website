@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Youtube, Instagram, Facebook, MapPin, Phone } from 'lucide-react'
+import { Youtube, Send, MapPin, Phone } from 'lucide-react'
 
 const Footer: React.FC = () => {
   const quickLinks = [
@@ -21,9 +21,8 @@ const Footer: React.FC = () => {
   ]
 
   const socialLinks = [
-    { icon: Youtube, url: 'https://www.youtube.com/@GLDinstitution', label: 'YouTube' },
-    { icon: Instagram, url: 'https://instagram.com', label: 'Instagram' },
-    { icon: Facebook, url: 'https://facebook.com', label: 'Facebook' }
+    { icon: Youtube, url: 'https://youtube.com/@gldianknights?si=ls5oy-6R9teSI1fA', label: 'YouTube' },
+    { icon: Send, url: 'https://t.me/gldinstitutionEnglish', label: 'Telegram' }
   ]
 
   return (

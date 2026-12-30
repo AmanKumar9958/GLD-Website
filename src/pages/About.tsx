@@ -57,16 +57,16 @@ const About: React.FC = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#18181B] pt-16 pb-20 md:pb-12">
+    <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-20 md:pb-12">
       {/* ── HEADER ── */}
-      <section className="py-12 sm:py-16 border-b border-[#18181B]/10">
+      <section className="py-12 sm:py-16 border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
-            <span className="font-mono text-xs text-[#B45309]">The GLD Shikshalaya story</span>
-            <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] tracking-tight leading-tight">
+            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">The GLD Shikshalaya story</span>
+            <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#18181B] dark:text-[#EFECE6] tracking-tight leading-tight">
               An academic institution built on discipline and direct mentorship
             </h1>
-            <p className="text-[#52504A] text-base leading-relaxed">
+            <p className="text-[#52504A] dark:text-[#A6A29A] text-base leading-relaxed">
               GLD Shikshalaya focuses on structured learning, personal accountability in small batches, and practical examination tools rather than oversized crowded classrooms.
             </p>
           </div>
@@ -74,11 +74,11 @@ const About: React.FC = () => {
       </section>
 
       {/* ── CORE PILLARS ── */}
-      <section className="py-14 sm:py-16 border-b border-[#18181B]/10">
+      <section className="py-14 sm:py-16 border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <span className="font-mono text-xs text-[#B45309]">Our foundation</span>
-            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Our foundation</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] dark:text-[#EFECE6] mt-1">
               Guiding principles of our campus
             </h2>
           </div>
@@ -89,12 +89,12 @@ const About: React.FC = () => {
               return (
                 <div key={p.title} className="academic-card p-6 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
-                    <Icon className="w-5 h-5 text-[#B45309]" strokeWidth={1.5} />
-                    <h3 className="font-heading font-semibold text-lg text-[#18181B]">
+                    <Icon className="w-5 h-5 text-[#B45309] dark:text-[#F59E0B]" strokeWidth={1.5} />
+                    <h3 className="font-heading font-semibold text-lg text-[#18181B] dark:text-[#EFECE6]">
                       {p.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-[#52504A] leading-relaxed">
+                  <p className="text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
                     {p.description}
                   </p>
                 </div>
@@ -105,27 +105,27 @@ const About: React.FC = () => {
       </section>
 
       {/* ── JOURNEY TIMELINE (Preserving 2014 until verified) ── */}
-      <section className="py-14 sm:py-16 bg-[#FCFBF8] border-b border-[#18181B]/10">
+      <section className="py-14 sm:py-16 bg-[#FCFBF8] dark:bg-[#1C1C1F]/40 border-b border-[#18181B]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <span className="font-mono text-xs text-[#B45309]">Institutional milestones</span>
-            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] mt-1">
+            <span className="font-mono text-xs text-[#B45309] dark:text-[#F59E0B]">Institutional milestones</span>
+            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#18181B] dark:text-[#EFECE6] mt-1">
               How GLD Shikshalaya evolved
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {milestones.map((m) => (
-              <div key={m.year} className="p-6 rounded-xl bg-[#F7F4EE] border border-[#18181B]/10 flex flex-col justify-between space-y-4">
+              <div key={m.year} className="p-6 rounded-xl bg-[#F7F4EE] dark:bg-[#1C1C1F] border border-[#18181B]/10 dark:border-white/10 flex flex-col justify-between space-y-4">
                 <div>
-                  <span className="font-mono text-2xl font-semibold text-[#B45309] block mb-2">
+                  <span className="font-mono text-2xl font-semibold text-[#B45309] dark:text-[#F59E0B] block mb-2">
                     {m.year}
                   </span>
-                  <h3 className="font-heading font-semibold text-base text-[#18181B]">
+                  <h3 className="font-heading font-semibold text-base text-[#18181B] dark:text-[#EFECE6]">
                     {m.title}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-[#52504A] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
                   {m.description}
                 </p>
               </div>
