@@ -28,8 +28,16 @@ export async function fetchFromRedisEdge<T>(
       }
     )
 
-    if (error || !data || data.data === undefined) {
+    if (error || !data || data.data === undefined || data.data === null) {
       return null
+    }
+
+    if (typeof data.data === 'string') {
+      try {
+        return JSON.parse(data.data) as T
+      } catch {
+        return null
+      }
     }
 
     return data.data

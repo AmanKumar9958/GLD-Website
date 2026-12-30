@@ -116,7 +116,7 @@ const trainingFlow = [
 
 const Home: React.FC = () => {
   const { data: publishedTests = [], isLoading: loadingTests } = usePublishedTests()
-  const featuredTests = publishedTests.slice(0, 3)
+  const featuredTests = Array.isArray(publishedTests) ? publishedTests.slice(0, 3) : []
 
   return (
     <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] text-[#18181B] dark:text-[#EFECE6] pt-16 pb-16 md:pb-0">
