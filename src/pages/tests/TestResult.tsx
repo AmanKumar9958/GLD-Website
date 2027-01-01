@@ -209,10 +209,43 @@ export const TestResult: React.FC = () => {
 
   if (isLoading || !attempt || !test) {
     return (
-      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#18181B] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-[#52504A] dark:text-[#A6A29A]">Generating performance scorecard...</p>
+      <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] pt-16 pb-20 animate-pulse">
+        {/* Header Skeleton */}
+        <section className="py-8 bg-[#FCFBF8] dark:bg-[#1C1C1F] border-b border-[#18181B]/10 dark:border-white/10">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] shrink-0" />
+              <div className="space-y-2">
+                <div className="h-3.5 w-36 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                <div className="h-7 w-64 sm:w-80 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+              </div>
+            </div>
+            <div className="h-10 w-40 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+          </div>
+        </section>
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          {/* 4 KPI Score Cards Skeleton */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="academic-card p-5 space-y-2.5">
+                <div className="h-3 w-20 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                <div className="h-8 w-24 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                <div className="h-3 w-16 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+              </div>
+            ))}
+          </div>
+
+          {/* Analysis Table Skeleton */}
+          <div className="academic-card p-6 space-y-4">
+            <div className="flex gap-4 border-b border-[#18181B]/10 dark:border-white/10 pb-3">
+              <div className="h-5 w-28 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+              <div className="h-5 w-28 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            </div>
+            {[1, 2, 3].map((r) => (
+              <div key={r} className="h-10 w-full rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            ))}
+          </div>
         </div>
       </div>
     )

@@ -69,10 +69,53 @@ export const TestInstructions: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="pt-24 pb-20 min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#18181B] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-[#52504A] dark:text-[#A6A29A]">Loading examination guidelines...</p>
+      <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] pt-16 pb-20 animate-pulse">
+        {/* Header Skeleton */}
+        <section className="py-8 border-b border-[#18181B]/10 dark:border-white/10 bg-[#FCFBF8] dark:bg-[#1C1C1F]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-start gap-3.5">
+            <div className="w-8 h-8 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] shrink-0 mt-0.5" />
+            <div className="space-y-2.5 flex-1">
+              <div className="h-3.5 w-32 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+              <div className="h-7 w-2/3 max-w-md rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            </div>
+          </div>
+        </section>
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          {/* 4-Spec Strip Skeleton */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#18181B]/12 dark:border-white/12 rounded-xl bg-[#FCFBF8] dark:bg-[#1C1C1F] divide-y sm:divide-y-0 sm:divide-x divide-[#18181B]/10 dark:divide-white/10">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="p-4 flex items-center gap-3">
+                <div className="w-4 h-4 rounded bg-[#EFEBE2] dark:bg-[#26262A] shrink-0" />
+                <div className="space-y-1.5 flex-1">
+                  <div className="h-3 w-14 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-4 w-20 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Section Breakdown Skeleton */}
+          <div className="academic-card p-6 space-y-4">
+            <div className="h-5 w-44 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="space-y-3 pt-2">
+              {[1, 2, 3].map((row) => (
+                <div key={row} className="flex items-center justify-between py-2 border-b border-[#18181B]/10 dark:border-white/10">
+                  <div className="h-4 w-1/3 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-4 w-16 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-4 w-16 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Guidelines Card Skeleton */}
+          <div className="academic-card p-6 space-y-3">
+            <div className="h-5 w-48 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="h-3.5 w-full rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="h-3.5 w-5/6 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="h-3.5 w-4/5 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+          </div>
         </div>
       </div>
     )

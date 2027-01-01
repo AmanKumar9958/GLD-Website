@@ -326,15 +326,29 @@ export const TypingTestList: React.FC = () => {
         )}
 
         {isLoading && (
-          <div className="divide-y divide-[#18181B]/10">
+          <div className="divide-y divide-[#18181B]/10 dark:divide-white/10 border-b border-[#18181B]/12 dark:border-white/12">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="py-6 px-4 animate-pulse flex items-center justify-between gap-6">
-                <div className="space-y-2.5 flex-1">
-                  <div className="h-3 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-28" />
-                  <div className="h-5 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-2/3" />
-                  <div className="h-3 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-1/2" />
+              <div key={n} className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-4 items-center px-3 sm:px-4 py-6 animate-pulse">
+                <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-2">
+                  <div className="h-4 w-24 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-5 w-20 rounded-[5px] bg-[#EFEBE2] dark:bg-[#26262A]" />
                 </div>
-                <div className="h-9 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-32" />
+                <div className="lg:col-span-5 space-y-2">
+                  <div className="h-5 w-3/4 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-3.5 w-5/6 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
+                <div className="lg:col-span-3 grid grid-cols-3 gap-3">
+                  {[1, 2, 3].map((col) => (
+                    <div key={col} className="space-y-1.5">
+                      <div className="h-3 w-10 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                      <div className="h-4 w-12 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                    </div>
+                  ))}
+                </div>
+                <div className="lg:col-span-2 flex lg:justify-end items-center gap-3">
+                  <div className="hidden lg:block h-3.5 w-10 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="w-full lg:w-24 h-10 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
               </div>
             ))}
           </div>

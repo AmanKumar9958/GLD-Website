@@ -270,12 +270,53 @@ export const ExamRoom: React.FC = () => {
 
   if (isLoading || !test) {
     return (
-      <div className="min-h-screen bg-[#141416] flex items-center justify-center text-[#EFECE6]">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#D97706] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-[#A6A29A]">
-            Initializing examination room...
-          </p>
+      <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] flex flex-col animate-pulse">
+        {/* Top Exam Header Skeleton */}
+        <header className="bg-[#141416] px-4 sm:px-6 h-14 flex items-center justify-between border-b border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-md bg-[#26262A]" />
+            <div className="space-y-1.5">
+              <div className="h-3.5 w-40 sm:w-56 rounded bg-[#26262A]" />
+              <div className="h-2.5 w-28 rounded bg-[#26262A] hidden sm:block" />
+            </div>
+          </div>
+          <div className="h-7 w-20 rounded-lg bg-[#26262A]" />
+          <div className="h-8 w-24 rounded-lg bg-[#26262A]" />
+        </header>
+
+        {/* Section Tabs Skeleton */}
+        <div className="bg-[#FCFBF8] dark:bg-[#1C1C1F] border-b border-[#18181B]/10 dark:border-white/10 px-4 sm:px-6 py-2.5 flex items-center gap-2">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-6 w-24 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+          ))}
+        </div>
+
+        {/* Main CBT Question + Palette Skeleton */}
+        <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 academic-card p-6 space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[#18181B]/10 dark:border-white/10">
+              <div className="h-5 w-28 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+              <div className="h-5 w-20 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            </div>
+            <div className="space-y-2.5">
+              <div className="h-4 w-full rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+              <div className="h-4 w-5/6 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            </div>
+            <div className="space-y-3 pt-2">
+              {[1, 2, 3, 4].map((opt) => (
+                <div key={opt} className="h-12 w-full rounded-lg border border-[#18181B]/10 dark:border-white/10 bg-[#F7F4EE] dark:bg-[#26262A]/60" />
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden lg:block lg:col-span-4 academic-card p-5 space-y-4">
+            <div className="h-4 w-32 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="grid grid-cols-5 gap-2">
+              {Array.from({ length: 15 }).map((_, idx) => (
+                <div key={idx} className="h-9 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     )

@@ -531,9 +531,43 @@ export const TypingArena: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#141416] text-[#A8A49B] flex flex-col items-center justify-center gap-3">
-        <div className="w-7 h-7 border-2 border-white/20 border-t-[#C2410C] rounded-full animate-spin" />
-        <p className="font-mono text-xs uppercase tracking-[0.16em]">Loading Specimen...</p>
+      <div
+        className={`min-h-screen flex flex-col animate-pulse ${
+          darkTheme ? 'bg-[#141416]' : 'bg-[#F7F4EE]'
+        }`}
+      >
+        <header
+          className={`border-b px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4 ${
+            darkTheme ? 'border-white/10' : 'border-[#1C1C1F]/12'
+          }`}
+        >
+          <div className="flex items-center gap-4">
+            <div className={`h-4 w-20 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+            <div className={`h-4 w-44 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+          </div>
+          <div className="flex items-center gap-3">
+            <div className={`h-7 w-16 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+            <div className={`h-7 w-16 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+          </div>
+        </header>
+
+        <div className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-10 space-y-6">
+          <div className="flex items-center justify-between">
+            <div className={`h-8 w-28 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+            <div className={`h-6 w-36 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+          </div>
+
+          <div
+            className={`p-6 sm:p-8 rounded-xl border space-y-3.5 ${
+              darkTheme ? 'bg-[#1C1C1F] border-white/10' : 'bg-[#FCFBF8] border-[#18181B]/12'
+            }`}
+          >
+            <div className={`h-4 w-full rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+            <div className={`h-4 w-11/12 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+            <div className={`h-4 w-full rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+            <div className={`h-4 w-4/5 rounded ${darkTheme ? 'bg-[#26262A]' : 'bg-[#EFEBE2]'}`} />
+          </div>
+        </div>
       </div>
     )
   }
