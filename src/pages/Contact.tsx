@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import {
   Mail,
   Phone,
   MapPin,
   Send,
+  Loader2,
   CheckCircle2
 } from 'lucide-react'
 
@@ -15,6 +16,17 @@ const Contact: React.FC = () => {
     message: ''
   })
   const [submitted, setSubmitted] = useState(false)
+  const [whatsappState, setWhatsappState] = useState<'idle' | 'loading' | 'sent'>('idle')
+  const timersRef = useRef<number[]>([])
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id))
+    timersRef.current = []
+  }
+
+  useEffect(() => {
+    return () => clearTimers()
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -23,9 +35,28 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    clearTimers()
     const msg = `Hello GLD Shikshalaya, My name is ${formData.name}. I am interested in ${formData.courseInterest}. ${formData.message}`
     window.open(`https://wa.me/919999302537?text=${encodeURIComponent(msg)}`, '_blank')
+
     setSubmitted(true)
+    setWhatsappState('loading')
+
+    const sentTimer = window.setTimeout(() => {
+      setWhatsappState('sent')
+    }, 650)
+
+    const resetTimer = window.setTimeout(() => {
+      setWhatsappState('idle')
+    }, 2300)
+
+    timersRef.current.push(sentTimer, resetTimer)
+  }
+
+  const handleReset = () => {
+    clearTimers()
+    setWhatsappState('idle')
+    setSubmitted(false)
   }
 
   const contactInfo = [
@@ -137,97 +168,121 @@ const Contact: React.FC = () => {
                 </p>
               </div>
 
-              {submitted ? (
-                <div className="p-6 rounded-xl bg-[#EDF5EE] dark:bg-[#15803D]/15 border border-[#15803D]/25 dark:border-[#4CC38A]/30 text-center space-y-3">
-                  <CheckCircle2 className="w-10 h-10 text-[#15803D] dark:text-[#4CC38A] mx-auto" strokeWidth={1.5} />
-                  <h3 className="font-heading font-semibold text-lg text-[#18181B] dark:text-[#EFECE6]">Inquiry prepared</h3>
-                  <p className="text-xs text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
-                    Your inquiry details have been opened in WhatsApp. You can also reach us directly at +91 9999302537.
-                  </p>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label htmlFor="name" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
+                    Student or parent name *
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Full name"
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] placeholder-[#736E66] dark:placeholder-[#858179] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
+                    WhatsApp or phone number *
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 98765 43210"
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] placeholder-[#736E66] dark:placeholder-[#858179] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="courseInterest" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
+                    Program interested in *
+                  </label>
+                  <select
+                    id="courseInterest"
+                    name="courseInterest"
+                    value={formData.courseInterest}
+                    onChange={handleChange}
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
+                  >
+                    <option value="Academics (8th-10th All Subjects)">Class 8th to 10th (All Subjects)</option>
+                    <option value="Academics (11th-12th PCB)">Class 11th &amp; 12th (Science PCB)</option>
+                    <option value="Academics (11th-12th Arts)">Class 11th &amp; 12th (Arts Stream)</option>
+                    <option value="CBT Mock Test Series (Court & SSC)">Competitive CBT Mock Test Series</option>
+                    <option value="Computer Applications (DCA / ADCA)">Computer Applications (DCA / ADCA)</option>
+                    <option value="Spoken English & Communication">Spoken English &amp; Personality</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
+                    Query or message (optional)
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Ask about batch timings or syllabus..."
+                    rows={4}
+                    className="w-full p-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] placeholder-[#736E66] dark:placeholder-[#858179] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={whatsappState === 'loading'}
+                  className={`w-full h-11 px-6 rounded-lg font-medium text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:cursor-wait ${
+                    whatsappState === 'sent'
+                      ? 'bg-[#15803D] text-white dark:bg-[#15803D] dark:text-white'
+                      : 'text-[#F7F4EE] dark:text-[#141416] bg-[#18181B] dark:bg-[#EFECE6] hover:bg-[#B45309] dark:hover:bg-[#F59E0B] dark:hover:text-white'
+                  }`}
+                >
+                  {whatsappState === 'loading' ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.75} />
+                      <span>Sending...</span>
+                    </>
+                  ) : whatsappState === 'sent' ? (
+                    <>
+                      <Send className="w-4 h-4 animate-send-launch" strokeWidth={1.75} />
+                      <span>Sent</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" strokeWidth={1.5} />
+                      <span>Send inquiry on WhatsApp</span>
+                    </>
+                  )}
+                </button>
+              </form>
+
+              {submitted && (
+                <div className="p-4 rounded-xl bg-[#EDF5EE] dark:bg-[#15803D]/15 border border-[#15803D]/25 dark:border-[#4CC38A]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-[#15803D] dark:text-[#4CC38A] shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <div>
+                      <h3 className="font-heading font-semibold text-sm text-[#18181B] dark:text-[#EFECE6]">Inquiry prepared</h3>
+                      <p className="text-xs text-[#52504A] dark:text-[#A6A29A] leading-relaxed">
+                        Opened in WhatsApp. You can also reach us at +91 9999302537.
+                      </p>
+                    </div>
+                  </div>
                   <button
-                    onClick={() => setSubmitted(false)}
-                    className="h-9 px-4 rounded-lg bg-[#18181B] dark:bg-[#EFECE6] text-[#F7F4EE] dark:text-[#141416] text-xs font-medium cursor-pointer"
+                    type="button"
+                    onClick={handleReset}
+                    className="h-8 px-3.5 rounded-lg bg-[#18181B] dark:bg-[#EFECE6] text-[#F7F4EE] dark:text-[#141416] text-xs font-medium shrink-0 cursor-pointer"
                   >
                     Send another query
                   </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label htmlFor="name" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
-                      Student or parent name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Full name"
-                      className="w-full h-11 px-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] placeholder-[#736E66] dark:placeholder-[#858179] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="phone" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
-                      WhatsApp or phone number *
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+91 98765 43210"
-                      className="w-full h-11 px-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] placeholder-[#736E66] dark:placeholder-[#858179] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="courseInterest" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
-                      Program interested in *
-                    </label>
-                    <select
-                      id="courseInterest"
-                      name="courseInterest"
-                      value={formData.courseInterest}
-                      onChange={handleChange}
-                      className="w-full h-11 px-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
-                    >
-                      <option value="Academics (8th-10th All Subjects)">Class 8th to 10th (All Subjects)</option>
-                      <option value="Academics (11th-12th PCB)">Class 11th &amp; 12th (Science PCB)</option>
-                      <option value="Academics (11th-12th Arts)">Class 11th &amp; 12th (Arts Stream)</option>
-                      <option value="CBT Mock Test Series (Court & SSC)">Competitive CBT Mock Test Series</option>
-                      <option value="Computer Applications (DCA / ADCA)">Computer Applications (DCA / ADCA)</option>
-                      <option value="Spoken English & Communication">Spoken English &amp; Personality</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-1.5">
-                      Query or message (optional)
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Ask about batch timings or syllabus..."
-                      rows={4}
-                      className="w-full p-3.5 rounded-lg border border-[#18181B]/15 dark:border-white/15 text-sm text-[#18181B] dark:text-[#EFECE6] placeholder-[#736E66] dark:placeholder-[#858179] focus:outline-none focus:border-[#B45309] dark:focus:border-[#F59E0B] bg-[#F7F4EE] dark:bg-[#141416]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full h-11 px-6 rounded-lg font-medium text-sm text-[#F7F4EE] dark:text-[#141416] bg-[#18181B] dark:bg-[#EFECE6] hover:bg-[#B45309] dark:hover:bg-[#F59E0B] dark:hover:text-white transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <Send className="w-4 h-4" strokeWidth={1.5} />
-                    <span>Send inquiry on WhatsApp</span>
-                  </button>
-                </form>
               )}
             </div>
           </div>

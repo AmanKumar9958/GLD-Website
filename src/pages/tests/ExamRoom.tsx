@@ -566,7 +566,7 @@ export const ExamRoom: React.FC = () => {
                 <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Unanswered</span>
               </div>
 
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-purple-50 border border-purple-700/20">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-700/20 dark:border-purple-400/25">
                 <span className="w-5 h-5 rounded-[4px] bg-purple-700 text-white font-mono text-[11px] flex items-center justify-center tabular-nums">
                   {summary.marked}
                 </span>
@@ -574,7 +574,7 @@ export const ExamRoom: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 p-2 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] border border-[#18181B]/12 dark:border-white/12">
-                <span className="w-5 h-5 rounded-[4px] bg-[#D6D1C7] text-[#18181B] dark:text-[#EFECE6] font-mono text-[11px] flex items-center justify-center tabular-nums">
+                <span className="w-5 h-5 rounded-[4px] bg-[#D6D1C7] dark:bg-[#3A3A40] text-[#18181B] dark:text-[#EFECE6] font-mono text-[11px] flex items-center justify-center tabular-nums">
                   {summary.notVisited}
                 </span>
                 <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Not visited</span>

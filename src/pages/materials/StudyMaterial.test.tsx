@@ -122,4 +122,25 @@ describe('StudyMaterial', () => {
 
     openSpy.mockRestore()
   })
+
+  it('shows downloading and downloaded states when downloading a document', async () => {
+    const user = userEvent.setup()
+    mockUser = { id: 'u1' }
+
+    let resolveUrl!: (value: string) => void
+    mockGetSignedDocumentUrl.mockImplementation(
+      () =>
+        new Promise<string>((resolve) => {
+          resolveUrl = resolve
+        })
+    )
+
+    renderMaterial()
+
+    await user.click(screen.getAllByRole('button', { name: /^download$/i })[0])
+    expect(screen.getByRole('button', { name: /downloading\.\.\./i })).toBeDisabled()
+
+    resolveUrl('https://example.com/signed.pdf')
+    expect(await screen.findByRole('button', { name: /^downloaded$/i })).toBeInTheDocument()
+  })
 })

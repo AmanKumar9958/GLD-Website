@@ -231,20 +231,20 @@ export const TestInstructions: React.FC = () => {
           <div className="pt-4 border-t border-[#18181B]/10 dark:border-white/10">
             <p className="text-xs font-medium text-[#18181B] dark:text-[#EFECE6] mb-3">Question palette status legend</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#EDF5EE] border border-[#15803D]/20">
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#EDF5EE] dark:bg-[#15803D]/15 border border-[#15803D]/20 dark:border-[#4CC38A]/25">
                 <span className="w-6 h-6 rounded-[5px] bg-[#15803D] text-white font-mono font-medium flex items-center justify-center">1</span>
                 <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Answered</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FEF2F2] border border-[#B91C1C]/20">
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FEF2F2] dark:bg-[#B91C1C]/15 border border-[#B91C1C]/20 dark:border-[#F87171]/25">
                 <span className="w-6 h-6 rounded-[5px] bg-[#B91C1C] text-white font-mono font-medium flex items-center justify-center">2</span>
                 <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Not answered</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-purple-50 border border-purple-700/20">
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-700/20 dark:border-purple-400/25">
                 <span className="w-6 h-6 rounded-[5px] bg-purple-700 text-white font-mono font-medium flex items-center justify-center">3</span>
                 <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Marked review</span>
               </div>
               <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A] border border-[#18181B]/12 dark:border-white/12">
-                <span className="w-6 h-6 rounded-[5px] bg-[#D6D1C7] text-[#18181B] dark:text-[#EFECE6] font-mono font-medium flex items-center justify-center">4</span>
+                <span className="w-6 h-6 rounded-[5px] bg-[#D6D1C7] dark:bg-[#3A3A40] text-[#18181B] dark:text-[#EFECE6] font-mono font-medium flex items-center justify-center">4</span>
                 <span className="font-medium text-[#18181B] dark:text-[#EFECE6]">Not visited</span>
               </div>
             </div>

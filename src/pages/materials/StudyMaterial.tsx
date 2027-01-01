@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useRef, useEffect } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Search,
@@ -8,6 +8,8 @@ import {
   Lock,
   FolderOpen,
   AlertCircle,
+  Loader2,
+  Check,
 } from 'lucide-react'
 import {
   getSignedDocumentUrl,
@@ -44,7 +46,18 @@ export const StudyMaterial: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [activeDocId, setActiveDocId] = useState<string | null>(null)
+  const [activeAction, setActiveAction] = useState<'view' | 'download' | null>(null)
+  const [downloadedDocId, setDownloadedDocId] = useState<string | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
+  const downloadTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (downloadTimerRef.current) {
+        window.clearTimeout(downloadTimerRef.current)
+      }
+    }
+  }, [])
 
   const accessDocumentMutation = useMutation({
     mutationFn: ({ doc, downloadAsAttachment }: { doc: StudentDocument; downloadAsAttachment: boolean }) =>
@@ -64,6 +77,14 @@ export const StudyMaterial: React.FC = () => {
         document.body.appendChild(link)
         link.click()
         document.body.removeChild(link)
+
+        if (downloadTimerRef.current) {
+          window.clearTimeout(downloadTimerRef.current)
+        }
+        setDownloadedDocId(doc.id)
+        downloadTimerRef.current = window.setTimeout(() => {
+          setDownloadedDocId((current) => (current === doc.id ? null : current))
+        }, 1800)
       } else {
         window.open(signedUrl, '_blank', 'noopener,noreferrer')
       }
@@ -77,6 +98,7 @@ export const StudyMaterial: React.FC = () => {
     },
     onSettled: () => {
       setActiveDocId(null)
+      setActiveAction(null)
     },
   })
 
@@ -112,6 +134,7 @@ export const StudyMaterial: React.FC = () => {
     }
 
     setActiveDocId(doc.id)
+    setActiveAction(downloadAsAttachment ? 'download' : 'view')
     accessDocumentMutation.mutate({ doc, downloadAsAttachment })
   }
 
@@ -252,7 +275,10 @@ export const StudyMaterial: React.FC = () => {
             <div className="divide-y divide-[#18181B]/10 border-b border-[#18181B]/12 dark:border-white/12">
               {filteredDocuments.map((doc) => {
                 const ext = getFileExtension(doc.file_name, doc.mime_type)
-                const isDownloading = activeDocId === doc.id
+                const isDocBusy = activeDocId === doc.id
+                const isViewing = isDocBusy && activeAction === 'view'
+                const isDownloading = isDocBusy && activeAction === 'download'
+                const isDownloaded = downloadedDocId === doc.id && !isDocBusy
                 const previewable = canInlinePreview(doc.file_name, doc.mime_type)
 
                 return (
@@ -300,27 +326,47 @@ export const StudyMaterial: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleAccessDocument(doc, false)}
-                          disabled={isDownloading}
+                          disabled={isDocBusy}
                           className="h-9 px-3 rounded-lg border border-[#18181B]/15 bg-[#FCFBF8] dark:bg-[#1C1C1F] hover:bg-[#EFEBE2] dark:bg-[#26262A] text-[#18181B] dark:text-[#EFECE6] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                           title={user ? 'Open in new tab' : 'Sign in to preview'}
                         >
-                          <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          <span>View</span>
+                          {isViewing ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
+                          ) : (
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          )}
+                          <span>{isViewing ? 'Opening...' : 'View'}</span>
                         </button>
                       )}
 
                       <button
                         type="button"
                         onClick={() => handleAccessDocument(doc, true)}
-                        disabled={isDownloading}
-                        className="flex-1 lg:flex-none h-9 px-4 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] dark:bg-[#EFECE6] dark:hover:bg-[#F59E0B] dark:text-[#141416] dark:hover:text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                        disabled={isDocBusy}
+                        className={`group/dl relative overflow-hidden flex-1 lg:flex-none h-9 px-4 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-75 ${
+                          isDownloaded
+                            ? 'bg-[#15803D] text-white dark:bg-[#15803D] dark:text-white'
+                            : 'bg-[#18181B] hover:bg-[#B45309] text-[#F7F4EE] dark:bg-[#EFECE6] dark:hover:bg-[#F59E0B] dark:text-[#141416] dark:hover:text-white'
+                        }`}
                       >
                         {!user ? (
                           <Lock className="w-3.5 h-3.5 text-[#D97706]" strokeWidth={1.5} />
+                        ) : isDownloading ? (
+                          <Download className="w-3.5 h-3.5 animate-download-nudge" strokeWidth={1.75} />
+                        ) : isDownloaded ? (
+                          <Check className="w-3.5 h-3.5 animate-check-pop" strokeWidth={2} />
                         ) : (
-                          <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          <Download className="w-3.5 h-3.5 transition-transform duration-150 group-hover/dl:translate-y-0.5" strokeWidth={1.5} />
                         )}
-                        <span>{isDownloading ? 'Opening...' : 'Download'}</span>
+                        <span>
+                          {isDownloading ? 'Downloading...' : isDownloaded ? 'Downloaded' : 'Download'}
+                        </span>
+                        {isDownloading && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-0 left-0 h-[2px] w-1/2 bg-[#D97706] dark:bg-[#B45309] animate-download-progress"
+                          />
+                        )}
                       </button>
                     </div>
                   </div>
