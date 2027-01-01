@@ -233,11 +233,27 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {loadingTests ? (
               [1, 2, 3].map((i) => (
-                <div key={i} className="academic-card p-6 animate-pulse space-y-4">
-                  <div className="h-4 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-1/3" />
-                  <div className="h-6 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-3/4" />
-                  <div className="h-12 bg-[#EFEBE2] dark:bg-[#26262A] rounded" />
-                  <div className="h-10 bg-[#EFEBE2] dark:bg-[#26262A] rounded-lg" />
+                <div key={i} className="academic-card p-6 animate-pulse flex flex-col justify-between space-y-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="h-5 bg-[#EFEBE2] dark:bg-[#26262A] rounded-[5px] w-20" />
+                      <div className="h-4 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-12" />
+                    </div>
+                    <div className="h-6 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-4/5 mb-2.5" />
+                    <div className="space-y-2 mb-5">
+                      <div className="h-3.5 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-full" />
+                      <div className="h-3.5 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-3/4" />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#18181B]/10 dark:border-white/10">
+                      {[1, 2, 3].map((col) => (
+                        <div key={col} className="space-y-1.5">
+                          <div className="h-3 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-10" />
+                          <div className="h-4 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-12" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="h-10 bg-[#EFEBE2] dark:bg-[#26262A] rounded-lg w-full" />
                 </div>
               ))
             ) : featuredTests.length > 0 ? (

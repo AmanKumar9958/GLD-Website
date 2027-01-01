@@ -110,9 +110,44 @@ export const TypingResult: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#141416] flex flex-col items-center justify-center gap-3 text-[#A6A29A]">
-        <div className="w-8 h-8 border-2 border-white/20 border-t-[#C2410C] rounded-full animate-spin" />
-        <p className="font-mono text-xs">Compiling evaluation dossier...</p>
+      <div className="min-h-screen bg-[#F7F4EE] dark:bg-[#141416] pt-16 pb-20 animate-pulse">
+        {/* Dark Telemetry Dossier Header Skeleton */}
+        <section className="bg-[#141416] border-b border-white/10 py-8 sm:py-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
+              <div className="flex items-start gap-3.5">
+                <div className="w-8 h-8 rounded-lg bg-[#26262A]" />
+                <div className="space-y-2">
+                  <div className="h-3.5 w-32 rounded bg-[#26262A]" />
+                  <div className="h-7 w-56 sm:w-80 rounded bg-[#26262A]" />
+                </div>
+              </div>
+              <div className="h-10 w-32 rounded-lg bg-[#26262A]" />
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-4 grid grid-cols-2 gap-6">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="space-y-2">
+                    <div className="h-3 w-16 rounded bg-[#26262A]" />
+                    <div className="h-10 w-24 rounded bg-[#26262A]" />
+                  </div>
+                ))}
+              </div>
+              <div className="lg:col-span-8 h-44 rounded-lg bg-[#1C1C1F] border border-white/10" />
+            </div>
+          </div>
+        </section>
+
+        {/* Diff Body Skeleton */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
+          <div className="h-9 w-64 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+          <div className="bg-[#FCFBF8] dark:bg-[#1C1C1F] border border-[#18181B]/12 dark:border-white/12 rounded-xl p-6 space-y-3">
+            <div className="h-4 w-full rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="h-4 w-11/12 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+            <div className="h-4 w-4/5 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+          </div>
+        </div>
       </div>
     )
   }

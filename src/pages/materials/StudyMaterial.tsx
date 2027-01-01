@@ -209,14 +209,26 @@ export const StudyMaterial: React.FC = () => {
 
         {/* Loading */}
         {isLoading && (
-          <div className="divide-y divide-[#18181B]/10 border-y border-[#18181B]/10 dark:border-white/10">
+          <div className="divide-y divide-[#18181B]/10 dark:divide-white/10 border-y border-[#18181B]/10 dark:border-white/10">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="py-5 px-4 animate-pulse flex items-center justify-between gap-4">
-                <div className="space-y-2 flex-1">
-                  <div className="h-3 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-24" />
-                  <div className="h-5 bg-[#EFEBE2] dark:bg-[#26262A] rounded w-2/3" />
+              <div key={n} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-3 sm:px-4 py-5 animate-pulse">
+                <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-2">
+                  <div className="h-5 w-14 rounded-[5px] bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-3.5 w-24 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
                 </div>
-                <div className="h-9 bg-[#EFEBE2] dark:bg-[#26262A] rounded-lg w-28" />
+                <div className="lg:col-span-6 space-y-2">
+                  <div className="h-5 w-2/3 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-3.5 w-5/6 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-3 w-40 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
+                <div className="lg:col-span-2 flex lg:flex-col gap-2">
+                  <div className="h-3.5 w-16 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-3.5 w-20 rounded bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
+                <div className="lg:col-span-2 flex items-center lg:justify-end gap-2">
+                  <div className="h-9 w-16 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+                  <div className="h-9 flex-1 lg:flex-none lg:w-28 rounded-lg bg-[#EFEBE2] dark:bg-[#26262A]" />
+                </div>
               </div>
             ))}
           </div>
