@@ -1,10 +1,14 @@
 import { supabase } from '../lib/supabase'
+import { fetchFromRedisEdge } from '../lib/edgeCache'
 import { MockTest, TestQuestion, TestAttempt, StudentAnswerItem } from '../types/test'
 
 /**
  * Fetch all published tests with question counts
  */
 export async function fetchPublishedTests(): Promise<MockTest[]> {
+  const cached = await fetchFromRedisEdge<MockTest[]>('published_tests')
+  if (cached) return cached
+
   const { data: tests, error } = await supabase
     .from('mock_tests')
     .select('*')
@@ -58,6 +62,12 @@ export async function fetchTestById(testId: string): Promise<MockTest | null> {
 export async function fetchTestWithQuestions(
   testId: string,
 ): Promise<{ test: MockTest | null; questions: TestQuestion[] }> {
+  const cached = await fetchFromRedisEdge<{ test: MockTest | null; questions: TestQuestion[] }>(
+    'test_with_questions',
+    { testId }
+  )
+  if (cached) return cached
+
   const { data: test, error: tErr } = await supabase
     .from('mock_tests')
     .select('*')

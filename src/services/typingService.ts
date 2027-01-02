@@ -1,10 +1,14 @@
 import { supabase } from '../lib/supabase'
+import { fetchFromRedisEdge } from '../lib/edgeCache'
 import { TypingTest, TypingAttempt, DiffToken, WpmTimelinePoint } from '../types/typing'
 
 /**
  * Fetch all published typing tests
  */
 export async function fetchPublishedTypingTests(): Promise<TypingTest[]> {
+  const cached = await fetchFromRedisEdge<TypingTest[]>('published_typing_tests')
+  if (cached) return cached
+
   const { data, error } = await supabase
     .from('typing_tests')
     .select('*')
@@ -22,6 +26,9 @@ export async function fetchPublishedTypingTests(): Promise<TypingTest[]> {
  * Fetch a single typing test by ID
  */
 export async function fetchTypingTestById(testId: string): Promise<TypingTest | null> {
+  const cached = await fetchFromRedisEdge<TypingTest | null>('typing_test', { testId })
+  if (cached) return cached
+
   const { data, error } = await supabase
     .from('typing_tests')
     .select('*')
