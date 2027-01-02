@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import { fetchFromRedisEdge } from '../lib/edgeCache'
 import { StudentDocument } from '../types/studyMaterial'
 
 const BUCKET_NAME = 'student-documents'
@@ -7,6 +8,9 @@ const BUCKET_NAME = 'student-documents'
  * Fetch all published study material documents (catalog visible publicly; downloads require login)
  */
 export async function fetchPublishedDocuments(): Promise<StudentDocument[]> {
+  const cached = await fetchFromRedisEdge<StudentDocument[]>('published_documents')
+  if (cached) return cached
+
   const { data, error } = await supabase
     .from('student_documents')
     .select('*')
